@@ -1,0 +1,2 @@
+source C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light/build/gdbinit/symbols
+source C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light/build/gdbinit/connect

@@ -1,0 +1,232 @@
+{
+	"backtrace" : 4,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_custom_target",
+			"__ldgen_create_target",
+			"idf_build_executable",
+			"project"
+		],
+		"files" : 
+		[
+			"C:/Espressif/frameworks/esp-idf-v5.5/tools/cmake/ldgen.cmake",
+			"C:/Espressif/frameworks/esp-idf-v5.5/tools/cmake/build.cmake",
+			"C:/Espressif/frameworks/esp-idf-v5.5/tools/cmake/project.cmake",
+			"CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 3
+			},
+			{
+				"command" : 3,
+				"file" : 3,
+				"line" : 32,
+				"parent" : 0
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 972,
+				"parent" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 734,
+				"parent" : 2
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 200,
+				"parent" : 3
+			}
+		]
+	},
+	"dependencies" : 
+	[
+		{
+			"id" : "__idf_esp_diag_data_store::@d60e274ae3dcbe4ba4fb"
+		},
+		{
+			"id" : "__idf_esp_diagnostics::@0285fd758d796880daef"
+		},
+		{
+			"id" : "__idf_esp_insights::@102772ea96fcbd2098d3"
+		},
+		{
+			"id" : "__idf_app_insights::@9fd3331d92461f86fa5f"
+		},
+		{
+			"id" : "__idf_app_storage::@0172cfa10f438df6b6ef"
+		},
+		{
+			"id" : "__idf_espressif__network_provisioning::@9d30ffbf270e53102124"
+		},
+		{
+			"id" : "__idf_espressif__rmaker_common::@c6b174d45560089ccfa0"
+		},
+		{
+			"id" : "__idf_json_generator::@7945e21732932f05bbad"
+		},
+		{
+			"id" : "__idf_json_parser::@5ad0479e8e1d959fbc7e"
+		},
+		{
+			"id" : "__idf_espressif__mdns::@d92204a997f34ad8e688"
+		},
+		{
+			"id" : "__idf_espressif__esp_daylight::@a01601cc9b4ce65f0988"
+		},
+		{
+			"id" : "__idf_esp_schedule::@82ee23bddf70c8e6e39e"
+		},
+		{
+			"id" : "__idf_espressif__cbor::@b48c68098eeb87457809"
+		},
+		{
+			"id" : "__idf_espressif__esp-serial-flasher::@af5f6187507f6c3e241e"
+		},
+		{
+			"id" : "__idf_espressif__esp_secure_cert_mgr::@2137c484516755352d0e"
+		},
+		{
+			"id" : "__idf_espressif__esp_rcp_update::@a90eb9c1c3a68c22d521"
+		},
+		{
+			"id" : "__idf_esp_rainmaker::@2cd898ef66cbe9e73f80"
+		},
+		{
+			"id" : "__idf_qrcode::@06ab2bc757193655625b"
+		},
+		{
+			"id" : "__idf_app_wifi::@e1ed082bf0c1f62f24b3"
+		},
+		{
+			"id" : "__idf_unity::@fec746937506b5690992"
+		},
+		{
+			"id" : "__idf_bt::@0a9ab9982b985d43ed2a"
+		},
+		{
+			"id" : "__idf_console::@4311ed8d271cc0ee1422"
+		},
+		{
+			"id" : "__idf_cmock::@38f9eb59693b7394f54c"
+		},
+		{
+			"id" : "__idf_esp_driver_cam::@d005630ea6316acc7c7d"
+		},
+		{
+			"id" : "__idf_esp_eth::@68140d310044213ed0bc"
+		},
+		{
+			"id" : "__idf_esp_hid::@15df40e16a5d8775dd9b"
+		},
+		{
+			"id" : "__idf_nvs_sec_provider::@06580cba064af97f59fd"
+		},
+		{
+			"id" : "__idf_rt::@c044be52929cb104e3c1"
+		},
+		{
+			"id" : "__idf_spiffs::@df881b71474064c86689"
+		},
+		{
+			"id" : "__idf_wifi_provisioning::@9d7e7ffe1b15746c1098"
+		},
+		{
+			"id" : "__idf_main::@7368607ed66887415643"
+		},
+		{
+			"id" : "__idf_button::@4e15bdd2084979f3b8e2"
+		},
+		{
+			"id" : "__idf_ws2812::@04dd089837261c00bf8f"
+		},
+		{
+			"id" : "__idf_esp_https_server::@a47490a9e49b7eabdb18"
+		},
+		{
+			"id" : "__idf_esp_lcd::@d5a84597e1633c9ab0d3"
+		},
+		{
+			"id" : "__idf_protocomm::@d76d01c8dec06205e1fc"
+		},
+		{
+			"id" : "__idf_protobuf-c::@b14513c4bd859268ec22"
+		},
+		{
+			"id" : "__idf_esp_local_ctrl::@d6aad58d2946e56208ef"
+		},
+		{
+			"id" : "__idf_fatfs::@75ac1d9b25dacc8cc9e7"
+		},
+		{
+			"id" : "__idf_wear_levelling::@cb21b0d7c0815cff11c6"
+		},
+		{
+			"id" : "__idf_mqtt::@c1ab2c6a99226d1f4b56"
+		},
+		{
+			"id" : "__idf_json::@c78a8bdc820334f01148"
+		},
+		{
+			"id" : "__idf_riscv::@5eeb1a2ca709d020776e"
+		},
+		{
+			"id" : "__idf_app_trace::@dd7eb3aa23293586d3b8"
+		}
+	],
+	"id" : "__ldgen_output_sections.ld::@6890427a1f51a3e7e1df",
+	"name" : "__ldgen_output_sections.ld",
+	"paths" : 
+	{
+		"build" : ".",
+		"source" : "."
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "",
+			"sourceIndexes" : 
+			[
+				0
+			]
+		},
+		{
+			"name" : "CMake Rules",
+			"sourceIndexes" : 
+			[
+				1,
+				2
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 4,
+			"isGenerated" : true,
+			"path" : "build/CMakeFiles/__ldgen_output_sections.ld",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/CMakeFiles/__ldgen_output_sections.ld.rule",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/esp-idf/esp_system/ld/sections.ld.rule",
+			"sourceGroupIndex" : 1
+		}
+	],
+	"type" : "UTILITY"
+}

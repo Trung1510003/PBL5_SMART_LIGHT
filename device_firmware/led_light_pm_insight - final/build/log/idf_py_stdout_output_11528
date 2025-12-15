@@ -1,0 +1,1035 @@
+Command: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:\Espressif\frameworks\esp-idf-v5.5\tools/idf_monitor.py -p com4 -b 115200 --toolchain-prefix riscv32-esp-elf- --target esp32c3 --revision 3 --decode-panic backtrace C:\Espressif\frameworks\esp-idf-v5.5\examples\book-esp32c3-iot-projects-main\device_firmware\led_light_pm_insight - Copy\build\7_insights.elf C:\Espressif\frameworks\esp-idf-v5.5\examples\book-esp32c3-iot-projects-main\device_firmware\led_light_pm_insight - Copy\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe' 'C:\Espressif\frameworks\esp-idf-v5.5\tools\idf.py' '-p' 'com4'
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x1 (POWERON),boot:0xd (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (30) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (30) boot: compile time Dec 13 2025 22:34:51[0m
+[0;32mI (30) boot: chip revision: v0.3[0m
+[0;32mI (30) boot: efuse block revision: v1.1[0m
+[0;32mI (34) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (38) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (45) boot: Enabling RNG early entropy source...[0m
+[0;32mI (50) boot: Partition Table:[0m
+[0;32mI (52) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 sec_cert         unknown          3f 06 0000d000 00003000[0m
+[0;32mI (65) boot:  1 nvs              WiFi data        01 02 00010000 00006000[0m
+[0;32mI (72) boot:  2 otadata          OTA data         01 00 00016000 00002000[0m
+[0;32mI (78) boot:  3 phy_init         RF data          01 01 00018000 00001000[0m
+[0;32mI (85) boot:  4 ota_0            OTA app          00 10 00020000 001c0000[0m
+[0;32mI (91) boot:  5 ota_1            OTA app          00 11 001e0000 001c0000[0m
+[0;32mI (98) boot:  6 fctry            WiFi data        01 02 003a0000 00006000[0m
+[0;32mI (104) boot:  7 coredump         Unknown data     01 03 003a6000 00010000[0m
+[0;32mI (111) boot: End of partition table[0m
+[0;32mI (114) esp_image: segment 0: paddr=00020020 vaddr=3c130020 size=54368h (344936) map[0m
+[0;32mI (177) esp_image: segment 1: paddr=00074390 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (179) esp_image: segment 2: paddr=0007783c vaddr=40380000 size=087dch ( 34780) load[0m
+[0;32mI (187) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=126ddch (1207772) map[0m
+[0;32mI (381) esp_image: segment 4: paddr=001a6e04 vaddr=403887dc size=14ce0h ( 85216) load[0m
+[0;32mI (396) esp_image: segment 5: paddr=001bbaec vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (406) boot: Loaded app from partition at offset 0x20000[0m
+[0;32mI (406) boot: Disabling RNG early entropy source...[0m
+[0;32mI (416) cpu_start: Unicore app[0m
+[0;32mI (424) cpu_start: Pro cpu start user code[0m
+[0;32mI (424) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (424) app_init: Application information:[0m
+[0;32mI (424) app_init: Project name:     7_insights[0m
+[0;32mI (428) app_init: App version:      v5.5[0m
+[0;32mI (432) app_init: Compile time:     Dec 13 2025 22:34:08[0m
+[0;32mI (437) app_init: ELF file SHA256:  825ab34ff...[0m
+[0;32mI (441) app_init: ESP-IDF:          v5.5[0m
+[0;32mI (445) efuse_init: Min chip rev:     v0.3[0m
+[0;32mI (449) efuse_init: Max chip rev:     v1.99 [0m
+[0;32mI (453) efuse_init: Chip rev:         v0.3[0m
+[0;32mI (457) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (463) heap_init: At 3FCA82D0 len 00017D30 (95 KiB): RAM[0m
+[0;32mI (468) heap_init: At 3FCC0000 len 0001C710 (113 KiB): Retention RAM[0m
+[0;32mI (474) heap_init: At 3FCDC710 len 00002950 (10 KiB): Retention RAM[0m
+[0;32mI (480) heap_init: At 500018AC len 0000073C (1 KiB): RTCRAM[0m
+[0;32mI (486) spi_flash: detected chip: generic[0m
+[0;32mI (489) spi_flash: flash io: dio[0m
+[0;33mW (492) rmt(legacy): legacy driver is deprecated, please migrate to `driver/rmt_tx.h` and/or `driver/rmt_rx.h`[0m
+[0;32mI (502) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (508) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (515) esp_core_dump_flash: Init core dump to flash[0m
+[0;32mI (520) esp_core_dump_flash: Found partition 'coredump' @ 3a6000 65536 bytes[0m
+[0;32mI (537) coexist: coex firmware version: 831ec70[0m
+[0;32mI (538) coexist: coexist rom version 9387209[0m
+[0;32mI (538) main_task: Started on CPU0[0m
+[0;32mI (538) main_task: Calling app_main()[0m
+[0;32mI (540) rainmaker_insight: app_main[0m
+[0;32mI (554) pm: Frequency switching config: CPU_MAX: 80, APB_MAX: 80, APB_MIN: 10, Light sleep: ENABLED[0m
+[0;32mI (556) ws2812_led: WS2812 initialized with 64 LEDs.[0m
+[0;32mI (587) pp: pp rom version: 9387209[0m
+[0;32mI (588) net80211: net80211 rom version: 9387209[0m
+[0;32mI (589) wifi:wifi driver task: 3fcb21f0, prio:23, stack:6656, core=0[0m
+[0;32mI (599) wifi:wifi firmware version: f3dbad7[0m
+[0;32mI (600) wifi:wifi certification version: v7.0[0m
+[0;32mI (600) wifi:config NVS flash: enabled[0m
+[0;32mI (601) wifi:config nano formatting: disabled[0m
+[0;32mI (605) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (610) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (614) wifi:Init management short buffer num: 32[0m
+[0;32mI (619) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (623) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (627) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (631) wifi:Init static rx buffer num: 10[0m
+[0;32mI (635) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (640) wifi_init: rx ba win: 6[0m
+[0;32mI (641) wifi_init: accept mbox: 6[0m
+[0;32mI (644) wifi_init: tcpip mbox: 32[0m
+[0;32mI (647) wifi_init: udp mbox: 6[0m
+[0;32mI (650) wifi_init: tcp mbox: 6[0m
+[0;32mI (653) wifi_init: tcp tx win: 5760[0m
+[0;32mI (656) wifi_init: tcp rx win: 5760[0m
+[0;32mI (659) wifi_init: tcp mss: 1440[0m
+[0;32mI (662) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (666) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (677) esp_rmaker_work_queue: Work Queue created.[0m
+[0;32mI (685) esp_mqtt_glue: AWS PPI: ?Platform=APN3|A0|RM|EX00|RMDev|1x0|84F7030A5AB0[0m
+[0;32mI (686) esp_mqtt_glue: Initialising MQTT[0m
+[0;32mI (686) esp_rmaker_mqtt_budget: MQTT Budgeting initialised. Default: 100, Max: 1024, Revive count: 1, Revive period: 5[0m
+[0;32mI (696) esp_rmaker_node: Node ID ----- 84F7030A5AB0[0m
+[0;32mI (702) esp_rmaker_ota_using_params: OTA enabled with Params[0m
+[0;32mI (706) esp_rmaker_ota: OTA state = 2[0m
+[0;32mI (709) esp_rmaker_time: Initializing SNTP. Using the SNTP server: pool.ntp.org[0m
+[0;32mI (719) esp_rmaker_time_service: Time service enabled[0m
+[0;32mI (721) esp_rmaker_time: SNTP already initialized.[0m
+[0;33mW (726) app_insights: Event loop creation failed with ESP_ERR_INVALID_STATE. Proceeding since it must have been created elsewhere.[0m
+[0;33mW (737) app_insights: Nodes with Self Claiming may not be accessible for Insights.[0m
+[0;32mI (747) heap_metrics: free:0x217cc lfb:0x1c000 min_free_ever:0x217c8[0m
+[0;32mI (751) esp_insights: =========================================[0m
+[0;32mI (756) esp_insights: Insights enabled for Node ID 84F7030A5AB0[0m
+[0;32mI (761) esp_insights: =========================================[0m
+[1;31mE (767) insights_cmd_resp: Please enable CONFIG_ESP_INSIGHTS_CMD_RESP_ENABLED=y, line 672[0m
+[1;31mE (775) app_insights: Failed to enabled insights command response[0m
+[0;32mI (781) rainmaker_insight: Registering custom metrics[0m
+[0;32mI (786) rainmaker_insight: [METRIC] light/light_power=1[0m
+[0;32mI (792) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=5[0m
+[0;32mI (797) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=0[0m
+[0;32mI (803) esp_rmaker_time: SNTP already initialized.[0m
+[0;32mI (807) esp_rmaker_core: Starting RainMaker Work Queue task[0m
+[0;32mI (812) esp_rmaker_work_queue: RainMaker Work Queue task started.[0m
+[0;32mI (819) network_prov_scheme_ble: BT memory released[0m
+[0;32mI (823) app_wifi: Already provisioned, starting Wi-Fi STA[0m
+[0;32mI (828) network_prov_scheme_ble: BTDM memory released[0m
+[0;32mI (834) phy_init: phy_version 1201,bae5dd99,Mar  3 2025,15:36:21[0m
+[0;32mI (877) wifi:mode : sta (84:f7:03:0a:5a:b0)[0m
+[0;32mI (878) wifi:enable tsf[0m
+[0;32mI (3292) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (3294) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (3298) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (3305) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (3438) wifi:connected with Be Mong, aid = 13, channel 6, BW20, bssid = 24:0b:2a:d8:76:33[0m
+[0;32mI (3438) wifi:security: WPA2-PSK, phy: bgn, rssi: -34[0m
+[0;32mI (3442) wifi:pm start, type: 1[0m
+
+[0;32mI (3443) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (3451) wifi:set rx beacon pti, rx_bcn_pti: 14, bcn_timeout: 25000, mt_pti: 14, mt_time: 10000[0m
+[0;32mI (3460) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (3485) wifi:<ba-add>idx:0 (ifx:0, 24:0b:2a:d8:76:33), tid:7, ssn:2, winSize:64[0m
+[0;32mI (3487) wifi:<ba-add>idx:1 (ifx:0, 24:0b:2a:d8:76:33), tid:0, ssn:2, winSize:64[0m
+[0;32mI (4488) app_wifi: Connected with IP Address:192.168.2.68[0m
+[0;32mI (4488) esp_netif_handlers: sta ip: 192.168.2.68, mask: 255.255.255.0, gw: 192.168.2.1[0m
+[0;32mI (4491) esp_rmaker_cmd_resp: Enabling Command-Response Module.[0m
+[0;32mI (4496) esp_rmaker_node: Node attribute cmd-resp created[0m
+[0;32mI (4501) esp_rmaker_param_cmd_resp: Enabling parameter command-response functionality[0m
+[0;32mI (4508) esp_rmaker_param_cmd_resp: Allocated 2048 bytes for command response buffer[0m
+[0;32mI (4516) esp_rmaker_common_cmd_resp: Registered command 1[0m
+[0;32mI (4521) esp_rmaker_param_cmd_resp: Registered standard set params command handler (id=1)[0m
+[0;32mI (4529) esp_mqtt_glue: Connecting to mqtt.rainmaker.espressif.com[0m
+[0;32mI (4535) esp_rmaker_core: Waiting for MQTT connection[0m
+[0;32mI (4541) rainmaker_insight: [00] Hello world![0m
+[0;32mI (9544) rainmaker_insight: [01] Hello world![0m
+[0;32mI (14544) rainmaker_insight: [02] Hello world![0m
+[0;33mW (18148) esp-tls: Failed to open new connection in specified timeout[0m
+[1;31mE (18148) transport_base: Failed to open a new connection[0m
+[1;31mE (18151) mqtt_client: Error transport connect[0m
+[1;31mE (18153) esp_mqtt_glue: MQTT_EVENT_ERROR[0m
+[0;33mW (18156) esp_mqtt_glue: MQTT Disconnected. Will try reconnecting in a while...[0m
+[0;32mI (19546) rainmaker_insight: [03] Hello world![0m
+[0;32mI (24547) rainmaker_insight: [04] Hello world![0m
+[0;32mI (27163) wifi:state: run -> init (0x0)[0m
+[0;32mI (27164) wifi:pm stop, total sleep time: 19421615 us / 22117444 us[0m
+
+[0;32mI (27165) wifi:<ba-del>idx:1, tid:0[0m
+[0;32mI (27165) wifi:<ba-del>idx:0, tid:7[0m
+[0;32mI (27169) wifi:new:<6,0>, old:<6,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (27177) app_wifi: Disconnected. Connecting to the AP again...[0m
+[0;32mI (27217) wifi:flush txq[0m
+[0;32mI (27217) wifi:stop sw txq[0m
+[0;32mI (27218) wifi:lmac stop hw txq[0m
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40380768
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (35) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (35) boot: compile time Dec 13 2025 22:34:51[0m
+[0;32mI (35) boot: chip revision: v0.3[0m
+[0;32mI (35) boot: efuse block revision: v1.1[0m
+[0;32mI (39) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (42) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (54) boot: Partition Table:[0m
+[0;32mI (57) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (63) boot:  0 sec_cert         unknown          3f 06 0000d000 00003000[0m
+[0;32mI (70) boot:  1 nvs              WiFi data        01 02 00010000 00006000[0m
+[0;32mI (76) boot:  2 otadata          OTA data         01 00 00016000 00002000[0m
+[0;32mI (83) boot:  3 phy_init         RF data          01 01 00018000 00001000[0m
+[0;32mI (89) boot:  4 ota_0            OTA app          00 10 00020000 001c0000[0m
+[0;32mI (96) boot:  5 ota_1            OTA app          00 11 001e0000 001c0000[0m
+[0;32mI (102) boot:  6 fctry            WiFi data        01 02 003a0000 00006000[0m
+[0;32mI (109) boot:  7 coredump         Unknown data     01 03 003a6000 00010000[0m
+[0;32mI (116) boot: End of partition table[0m
+[0;32mI (119) esp_image: segment 0: paddr=00020020 vaddr=3c130020 size=54368h (344936) map[0m
+[0;32mI (181) esp_image: segment 1: paddr=00074390 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (184) esp_image: segment 2: paddr=0007783c vaddr=40380000 size=087dch ( 34780) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=126ddch (1207772) map[0m
+[0;32mI (385) esp_image: segment 4: paddr=001a6e04 vaddr=403887dc size=14ce0h ( 85216) load[0m
+[0;32mI (401) esp_image: segment 5: paddr=001bbaec vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (410) boot: Loaded app from partition at offset 0x20000[0m
+[0;32mI (411) boot: Disabling RNG early entropy source...[0m
+[0;32mI (421) cpu_start: Unicore app[0m
+[0;32mI (429) cpu_start: Pro cpu start user code[0m
+[0;32mI (429) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (429) app_init: Application information:[0m
+[0;32mI (429) app_init: Project name:     7_insights[0m
+[0;32mI (433) app_init: App version:      v5.5[0m
+[0;32mI (437) app_init: Compile time:     Dec 13 2025 22:34:08[0m
+[0;32mI (442) app_init: ELF file SHA256:  825ab34ff...[0m
+[0;32mI (446) app_init: ESP-IDF:          v5.5[0m
+[0;32mI (450) efuse_init: Min chip rev:     v0.3[0m
+[0;32mI (454) efuse_init: Max chip rev:     v1.99 [0m
+[0;32mI (458) efuse_init: Chip rev:         v0.3[0m
+[0;32mI (462) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (468) heap_init: At 3FCA82D0 len 00017D30 (95 KiB): RAM[0m
+[0;32mI (473) heap_init: At 3FCC0000 len 0001C710 (113 KiB): Retention RAM[0m
+[0;32mI (479) heap_init: At 3FCDC710 len 00002950 (10 KiB): Retention RAM[0m
+[0;32mI (485) heap_init: At 500018AC len 0000073C (1 KiB): RTCRAM[0m
+[0;32mI (491) spi_flash: detected chip: generic[0m
+[0;32mI (494) spi_flash: flash io: dio[0m
+[0;33mW (497) rmt(legacy): legacy driver is deprecated, please migrate to `driver/rmt_tx.h` and/or `driver/rmt_rx.h`[0m
+[0;32mI (507) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (513) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (519) esp_core_dump_flash: Init core dump to flash[0m
+[0;32mI (524) esp_core_dump_flash: Found partition 'coredump' @ 3a6000 65536 bytes[0m
+[0;32mI (542) coexist: coex firmware version: 831ec70[0m
+[0;32mI (543) coexist: coexist rom version 9387209[0m
+[0;32mI (543) main_task: Started on CPU0[0m
+[0;32mI (543) main_task: Calling app_main()[0m
+[0;32mI (545) rainmaker_insight: app_main[0m
+[0;32mI (553) pm: Frequency switching config: CPU_MAX: 80, APB_MAX: 80, APB_MIN: 10, Light sleep: ENABLED[0m
+[0;32mI (558) ws2812_led: WS2812 initialized with 64 LEDs.[0m
+[0;32mI (588) pp: pp rom version: 9387209[0m
+[0;32mI (589) net80211: net80211 rom version: 9387209[0m
+[0;32mI (591) wifi:wifi driver task: 3fcb1fe8, prio:23, stack:6656, core=0[0m
+[0;32mI (596) wifi:wifi firmware version: f3dbad7[0m
+[0;32mI (596) wifi:wifi certification version: v7.0[0m
+[0;32mI (599) wifi:config NVS flash: enabled[0m
+[0;32mI (602) wifi:config nano formatting: disabled[0m
+[0;32mI (606) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (611) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (615) wifi:Init management short buffer num: 32[0m
+[0;32mI (620) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (624) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (628) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (632) wifi:Init static rx buffer num: 10[0m
+[0;32mI (636) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (640) wifi_init: rx ba win: 6[0m
+[0;32mI (642) wifi_init: accept mbox: 6[0m
+[0;32mI (645) wifi_init: tcpip mbox: 32[0m
+[0;32mI (648) wifi_init: udp mbox: 6[0m
+[0;32mI (651) wifi_init: tcp mbox: 6[0m
+[0;32mI (654) wifi_init: tcp tx win: 5760[0m
+[0;32mI (657) wifi_init: tcp rx win: 5760[0m
+[0;32mI (660) wifi_init: tcp mss: 1440[0m
+[0;32mI (663) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (667) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (678) esp_rmaker_work_queue: Work Queue created.[0m
+[0;32mI (686) esp_mqtt_glue: AWS PPI: ?Platform=APN3|A0|RM|EX00|RMDev|1x0|84F7030A5AB0[0m
+[0;32mI (687) esp_mqtt_glue: Initialising MQTT[0m
+[0;32mI (687) esp_rmaker_mqtt_budget: MQTT Budgeting initialised. Default: 100, Max: 1024, Revive count: 1, Revive period: 5[0m
+[0;32mI (697) esp_rmaker_node: Node ID ----- 84F7030A5AB0[0m
+[0;32mI (704) esp_rmaker_ota_using_params: OTA enabled with Params[0m
+[0;32mI (708) esp_rmaker_ota: OTA state = 2[0m
+[0;32mI (710) esp_rmaker_time: Initializing SNTP. Using the SNTP server: pool.ntp.org[0m
+[0;32mI (718) esp_rmaker_time_service: Time service enabled[0m
+[0;32mI (722) esp_rmaker_time: SNTP already initialized.[0m
+[0;33mW (729) app_insights: Event loop creation failed with ESP_ERR_INVALID_STATE. Proceeding since it must have been created elsewhere.[0m
+[0;33mW (738) app_insights: Nodes with Self Claiming may not be accessible for Insights.[0m
+[0;32mI (747) esp_insights: RTC Store configuration changed. Discarding previous data from RTC buffers[0m
+[0;32mI (755) heap_metrics: free:0x21974 lfb:0x1c000 min_free_ever:0x21958[0m
+[0;32mI (761) esp_insights: =========================================[0m
+[0;32mI (765) esp_insights: Insights enabled for Node ID 84F7030A5AB0[0m
+[0;32mI (771) esp_insights: =========================================[0m
+[1;31mE (776) insights_cmd_resp: Please enable CONFIG_ESP_INSIGHTS_CMD_RESP_ENABLED=y, line 672[0m
+[1;31mE (784) app_insights: Failed to enabled insights command response[0m
+[0;32mI (790) rainmaker_insight: Registering custom metrics[0m
+[0;32mI (795) rainmaker_insight: [METRIC] light/light_power=1[0m
+[0;32mI (802) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=4[0m
+[0;32mI (806) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=0[0m
+[0;32mI (812) esp_rmaker_time: SNTP already initialized.[0m
+[0;32mI (817) esp_rmaker_core: Starting RainMaker Work Queue task[0m
+[0;32mI (822) esp_rmaker_work_queue: RainMaker Work Queue task started.[0m
+[0;32mI (829) network_prov_scheme_ble: BT memory released[0m
+[0;32mI (832) app_wifi: Starting provisioning[0m
+[0;32mI (839) phy_init: phy_version 1201,bae5dd99,Mar  3 2025,15:36:21[0m
+[0;33mW (842) phy_init: failed to load RF calibration data (0x1102), falling back to full calibration[0m
+[0;32mI (883) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(2)[0m
+[0;32mI (897) wifi:mode : sta (84:f7:03:0a:5a:b0)[0m
+[0;32mI (897) wifi:enable tsf[0m
+[0;32mI (898) app_driver: Light OFF (WS2812)[0m
+[0;32mI (901) app-pm: already release[0m
+[0;32mI (904) BLE_INIT: BT controller compile version [4713a69][0m
+[0;33mW (906) BLE_INIT: light sleep mode will not be able to apply when bluetooth is enabled.[0m
+[0;32mI (912) BLE_INIT: Feature Config, ADV:1, BLE_50:1, DTM:1, SCAN:1, CCA:0, SMP:1, CONNECT:1[0m
+[0;32mI (920) BLE_INIT: Bluetooth MAC: 84:f7:03:0a:5a:b2[0m
+[0;32mI (928) protocomm_nimble: BLE Host Task Started[0m
+[0;32mI (933) NimBLE: GAP procedure initiated: stop advertising.[0m
+
+[0;32mI (936) NimBLE: GAP procedure initiated: advertise; [0m
+[0;32mI (938) NimBLE: disc_mode=2[0m
+[0;32mI (941) NimBLE:  adv_channel_map=0 own_addr_type=0 adv_filter_policy=0 adv_itvl_min=256 adv_itvl_max=256[0m
+[0;32mI (950) NimBLE: [0m
+
+[0;32mI (954) network_prov_mgr: Provisioning started with service name : PROV_3e7762 [0m
+[0;32mI (959) app_wifi: Provisioning started[0m
+[0;32mI (962) app_wifi: Scan this QR code from the ESP RainMaker phone app for Provisioning.[0m
+[0;32mI (970) QRCODE: Encoding below text with ECC LVL 0 & QR Code Version 10[0m
+[0;32mI (976) QRCODE: {"ver":"v1","name":"PROV_3e7762","pop":"45c2856f","transport":"ble"}[0m
+                                      
+  █▀▀▀▀▀█ ▀▀▀█▄█   █▄▄▀█▄ ▀ █▀▀▀▀▀█   
+  █ ███ █  ▀▄█ █▄ ▀▄█ ▄█▄ ▄ █ ███ █   
+  █ ▀▀▀ █  ▄▀█▀▄▀ ▀▄▄▀▄█▀▄  █ ▀▀▀ █   
+  ▀▀▀▀▀▀▀ █▄▀ █▄█▄█ █▄▀ █▄█ ▀▀▀▀▀▀▀   
+  ██ ██ ▀▄ ▀▄ ▀▄ ▄▀▀▀██ ▀▄▄ ▀▄▄ ▄▄▀   
+  ▀▀█  █▀▄ ▀  ▀▀▀▀▄█  █ █▀ █  ▄█▄█▀   
+  ▀█▀ ▀ ▀▀▄██ ▄▄██▄ ▀▀▄ █  ▄▀█ ▀▄▄▀   
+   █ █ ▀▀▄▄█▀ ▄ ▄█▄▀▄█▄ █▄▀▄▄█  ▄     
+  ▄  ▀█ ▀▀▀▄ █▀▀ █▀▄▄▄▀ ▄█  ███▄ ██   
+  █▄▄  ▄▀█▄█▄▄▀▄███ ▄▀█ ▀█ █▀▀ ▀▄▄▀   
+  ▄▀▀█▄█▀▀▄▄█▀▄▄█▄▀▀█▄█▄█▀▀█ ▀▄ ▄▀    
+  █ █▀ ▀▀▄ ███▄  ▀█▄█▄▀▀█▀█ ▄█ ▀▄▄█   
+  ▀▀  ▀▀▀▀▄ █▀▀▄▄██▄█▀█ ▀██▀▀▀█▄▄▀    
+  █▀▀▀▀▀█   ▄█▀▀▀██ ▄▀▄ █▄█ ▀ █ ▄ ▄   
+  █ ███ █ █▄ ▄█▀▀█▀▄█▄▄ ▀██▀▀▀▀▄▄▀▀   
+  █ ▀▀▀ █ ▄█▀▀ ▄█▀█ █▀ ▀▀███▄▀█ █▄█   
+  ▀▀▀▀▀▀▀ ▀▀ ▀  ▀▀ ▀     ▀▀▀▀▀▀       
+                                      
+
+[0;32mI (1218) app_wifi: If QR code is not visible, open this URL in a browser:[0m
+https://rainmaker.espressif.com/qrcode.html?data={"ver":"v1","name":"PROV_3e7762","pop":"45c2856f","transport":"ble"}
+[0;32mI (1235) app_wifi: Provisioning Started. Name: PROV_3e7762, POP: 45c2856f[0m
+[0;32mI (18523) protocomm_nimble: mtu update event; conn_handle=1 cid=4 mtu=256[0m
+[0;32mI (30812) rainmaker_insight: [METRIC] light/light_power=1[0m
+[0;32mI (30815) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=0[0m
+[0;32mI (30816) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=92[0m
+[0;32mI (60819) rainmaker_insight: [METRIC] light/light_power=1[0m
+[0;32mI (60822) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=0[0m
+[0;32mI (60823) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=94[0m
+[0;32mI (81382) esp_rmaker_user_mapping: Received request for node details[0m
+[0;32mI (81383) esp_rmaker_user_mapping: Got user_id = Google_QWWZeY5WgykNV3nspUfFQy, secret_key = 580604f5-ba26-43d5-b562-6b07daf27f3e[0m
+[0;32mI (81389) esp_rmaker_user_mapping: Sending status SUCCESS[0m
+[0;33mW (81809) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (81834) app_wifi: Received Wi-Fi credentials[0m
+	SSID: GALAXY NOTE
+	Password: hoangngo.
+[0;32mI (87840) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (87841) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (87847) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (87853) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (87901) wifi:connected with GALAXY NOTE, aid = 1, channel 6, BW20, bssid = 96:07:84:e5:a0:0f[0m
+[0;32mI (87902) wifi:security: WPA2-PSK, phy: bgn, rssi: -41[0m
+[0;32mI (87913) wifi:pm start, type: 1[0m
+
+[0;32mI (87913) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (87915) wifi:set rx beacon pti, rx_bcn_pti: 14, bcn_timeout: 25000, mt_pti: 14, mt_time: 10000[0m
+[0;32mI (87941) wifi:dp: 2, bi: 102400, li: 4, scale listen interval from 307200 us to 409600 us[0m
+[0;32mI (87942) wifi:AP's beacon interval = 102400 us, DTIM period = 2[0m
+[0;32mI (87946) wifi:<ba-add>idx:0 (ifx:0, 96:07:84:e5:a0:0f), tid:0, ssn:0, winSize:64[0m
+[0;32mI (88974) app_wifi: Connected with IP Address:192.168.255.146[0m
+[0;32mI (88975) esp_netif_handlers: sta ip: 192.168.255.146, mask: 255.255.255.0, gw: 192.168.255.60[0m
+[0;32mI (88977) network_prov_mgr: STA Got IP[0m
+[0;32mI (88981) app_wifi: Provisioning successful[0m
+[0;32mI (88985) esp_rmaker_cmd_resp: Enabling Command-Response Module.[0m
+[0;32mI (88990) esp_rmaker_node: Node attribute cmd-resp created[0m
+[0;32mI (88995) esp_rmaker_param_cmd_resp: Enabling parameter command-response functionality[0m
+[0;32mI (89003) esp_rmaker_param_cmd_resp: Allocated 2048 bytes for command response buffer[0m
+[0;32mI (89011) esp_rmaker_common_cmd_resp: Registered command 1[0m
+[0;32mI (89016) esp_rmaker_param_cmd_resp: Registered standard set params command handler (id=1)[0m
+[0;32mI (89024) esp_mqtt_glue: Connecting to mqtt.rainmaker.espressif.com[0m
+[0;32mI (89030) esp_rmaker_core: Waiting for MQTT connection[0m
+[0;32mI (89035) rainmaker_insight: [00] Hello world![0m
+[0;32mI (90505) NimBLE: GAP procedure initiated: stop advertising.[0m
+
+[0;32mI (90506) NimBLE: GAP procedure initiated: stop advertising.[0m
+
+[0;32mI (90507) NimBLE: GAP procedure initiated: terminate connection; conn_handle=1 hci_reason=19[0m
+
+[1;31mE (90644) protocomm_nimble: Error setting advertisement data; rc = 30[0m
+[0;32mI (90649) network_prov_mgr: Provisioning stopped[0m
+[0;32mI (90650) network_prov_scheme_ble: BTDM memory released[0m
+[0;32mI (90659) wifi:[ADDBA]RX DELBA, reason:39, delete tid:0, initiator:0(recipient)[0m
+[0;32mI (90826) rainmaker_insight: [METRIC] light/light_power=1[0m
+[0;32mI (90829) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=0[0m
+[0;32mI (90830) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=94[0m
+[0;32mI (94039) rainmaker_insight: [01] Hello world![0m
+[0;32mI (97111) wifi:[ADDBA]RX DELBA, reason:39, delete tid:0, initiator:0(recipient)[0m
+[0;32mI (98194) esp-x509-crt-bundle: Certificate validated[0m
+[0;32mI (99222) rainmaker_insight: [02] Hello world![0m
+[0;32mI (102381) wifi:[ADDBA]RX DELBA, reason:39, delete tid:0, initiator:0(recipient)[0m
+[0;32mI (103032) esp_mqtt_glue: MQTT Connected[0m
+[0;32mI (103033) esp_rmaker_cmd_resp: Checking for pending commands.[0m
+[0;32mI (103043) esp_rmaker_node_config: Generated Node config of length 1835[0m
+[0;32mI (103054) esp_rmaker_param: Params MQTT Init done.[0m
+[0;32mI (103055) esp_rmaker_param: Reporting params (init): {"Light":{"Name":"Light","Power":true,"Brightness":5,"Hue":180,"Saturation":100},"OTA":{"Status":"","Info":"","URL":""},"Time":{"TZ":"","TZ-POSIX":""},"Schedule":{"Schedules":[]}}[0m
+[0;32mI (103071) esp_insights: Scheduling Insights timer for 60 seconds.[0m
+[0;32mI (103075) heap_metrics: free:0x17148 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (103081) wifi_metrics: rssi:-46 min_rssi_ever:-50[0m
+[0;32mI (103086) heap_metrics: free:0x17148 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (103092) wifi_metrics: rssi:-46 min_rssi_ever:-50[0m
+[0;32mI (103099) esp_rmaker_user_mapping: MQTT Publish: {"node_id":"84F7030A5AB0","user_id":"Google_QWWZeY5WgykNV3nspUfFQy","secret_key":"580604f5-ba26-43d5-b562-6b07daf27f3e"}[0m
+[0;32mI (103113) heap_metrics: free:0x17048 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (103119) wifi_metrics: rssi:-46 min_rssi_ever:-50[0m
+[0;32mI (103123) esp_insights: Insights metadata changed[0m
+[0;32mI (104222) rainmaker_insight: [03] Hello world![0m
+[0;32mI (109222) rainmaker_insight: [04] Hello world![0m
+[0;32mI (110471) esp_rmaker_user_mapping: User Node association message published successfully.[0m
+[0;32mI (111664) esp_rmaker_param: Received params: {"Time":{"TZ":"Asia/Ho_Chi_Minh"}}[0m
+[0;32mI (111665) esp_rmaker_param: Found 1 params in write request for Time[0m
+[0;32mI (111667) esp_rmaker_time_service: Received value = Asia/Ho_Chi_Minh for Time - TZ[0m
+[0;32mI (111678) esp_rmaker_time: Time not synchronised yet.[0m
+[0;32mI (111679) esp_rmaker_time: The current time is: Thu Jan  1 07:02:17 1970 +0700[+07], DST: No.[0m
+[0;32mI (111690) esp_rmaker_param: Reporting params: {"Time":{"TZ-POSIX":"<+07>-7"}}[0m
+[0;32mI (111697) esp_rmaker_param: Reporting params: {"Time":{"TZ":"Asia/Ho_Chi_Minh"}}[0m
+[0;32mI (114222) rainmaker_insight: [05] Hello world![0m
+[0;32mI (115051) wifi:[ADDBA]RX DELBA, reason:39, delete tid:0, initiator:0(recipient)[0m
+[0;32mI (118050) app_driver: Light ON (WS2812)[0m
+[0;32mI (119222) rainmaker_insight: [06] Hello world![0m
+[0;32mI (120754) heap_metrics: free:0x18d98 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (120760) wifi_metrics: rssi:-38 min_rssi_ever:-50[0m
+[0;32mI (120833) rainmaker_insight: [METRIC] light/light_power=1[0m
+[0;32mI (120836) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=11[0m
+[0;32mI (120837) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=79[0m
+[0;32mI (124222) rainmaker_insight: [07] Hello world![0m
+[0;32mI (129222) rainmaker_insight: [08] Hello world![0m
+[0;32mI (134222) rainmaker_insight: [09] Hello world![0m
+[0;32mI (139222) rainmaker_insight: [10] Hello world![0m
+[0;32mI (144209) esp_rmaker_param: Received params: {"Light":{"Power":false}}[0m
+[0;32mI (144209) esp_rmaker_param: Found 1 params in write request for Light[0m
+[0;32mI (144211) rainmaker_insight: Write via: Cloud[0m
+[0;32mI (144215) app_driver: Light OFF (WS2812)[0m
+[0;32mI (144221) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (144224) esp_rmaker_param: Reporting params: {"Light":{"Power":false}}[0m
+[0;32mI (144237) rainmaker_insight: [11] Hello world![0m
+[0;32mI (149237) rainmaker_insight: [12] Hello world![0m
+[0;32mI (150754) heap_metrics: free:0x18d90 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (150760) wifi_metrics: rssi:-47 min_rssi_ever:-50[0m
+[0;32mI (150841) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (150844) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=11[0m
+[0;32mI (150845) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=79[0m
+[0;32mI (152152) esp_rmaker_time: SNTP Synchronised.[0m
+[0;32mI (152153) esp_rmaker_time: The current time is: Sat Dec 13 22:38:59 2025 +0700[+07], DST: No.[0m
+[0;32mI (154238) rainmaker_insight: [13] Hello world![0m
+[0;32mI (157968) esp_rmaker_param: Received params: {"Light":{"Power":true}}[0m
+[0;32mI (157969) esp_rmaker_param: Found 1 params in write request for Light[0m
+[0;32mI (157970) rainmaker_insight: Write via: Cloud[0m
+[0;32mI (157974) app_driver: Light ON (WS2812)[0m
+[0;32mI (157980) rainmaker_insight: [METRIC] light/light_power=1[0m
+[0;32mI (157983) esp_rmaker_param: Reporting params: {"Light":{"Power":true}}[0m
+[0;32mI (159238) rainmaker_insight: [14] Hello world![0m
+[0;32mI (160835) esp_rmaker_param: Received params: {"Light":{"Power":false}}[0m
+[0;32mI (160836) esp_rmaker_param: Found 1 params in write request for Light[0m
+[0;32mI (160837) rainmaker_insight: Write via: Cloud[0m
+[0;32mI (160841) app_driver: Light OFF (WS2812)[0m
+[0;32mI (160848) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (160851) esp_rmaker_param: Reporting params: {"Light":{"Power":false}}[0m
+[0;32mI (164238) rainmaker_insight: [15] Hello world![0m
+[0;32mI (164819) esp_rmaker_param: Received params: {"Light":{"Power":true}}[0m
+[0;32mI (164819) esp_rmaker_param: Found 1 params in write request for Light[0m
+[0;32mI (164821) rainmaker_insight: Write via: Cloud[0m
+[0;32mI (164825) app_driver: Light ON (WS2812)[0m
+[0;32mI (164831) rainmaker_insight: [METRIC] light/light_power=1[0m
+[0;32mI (164834) esp_rmaker_param: Reporting params: {"Light":{"Power":true}}[0m
+[0;32mI (168713) esp_rmaker_param: Received params: {"Light":{"Power":false}}[0m
+[0;32mI (168714) esp_rmaker_param: Found 1 params in write request for Light[0m
+[0;32mI (168715) rainmaker_insight: Write via: Cloud[0m
+[0;32mI (168719) app_driver: Light OFF (WS2812)[0m
+[0;32mI (168725) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (168729) esp_rmaker_param: Reporting params: {"Light":{"Power":false}}[0m
+[0;32mI (169238) rainmaker_insight: [16] Hello world![0m
+[0;32mI (174239) rainmaker_insight: [17] Hello world![0m
+[0;32mI (179240) rainmaker_insight: [18] Hello world![0m
+[0;32mI (180754) heap_metrics: free:0x18d14 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (180762) wifi_metrics: rssi:-39 min_rssi_ever:-50[0m
+[0;32mI (180848) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (180851) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=16[0m
+[0;32mI (180852) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=73[0m
+[0;32mI (184240) rainmaker_insight: [19] Hello world![0m
+[0;32mI (189242) rainmaker_insight: [20] Hello world![0m
+[0;32mI (194243) rainmaker_insight: [21] Hello world![0m
+[0;32mI (195075) wifi_metrics: Wi-Fi RSSI crossed threshold -51[0m
+[0;32mI (196585) wifi_metrics: Wi-Fi RSSI crossed threshold -52[0m
+[0;32mI (199243) rainmaker_insight: [22] Hello world![0m
+[0;32mI (204243) rainmaker_insight: [23] Hello world![0m
+[0;32mI (209243) rainmaker_insight: [24] Hello world![0m
+[0;32mI (210712) wifi_metrics: Wi-Fi RSSI crossed threshold -54[0m
+[0;32mI (210754) heap_metrics: free:0x18d30 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (210762) wifi_metrics: Wi-Fi RSSI crossed threshold -63[0m
+[0;32mI (210763) wifi_metrics: rssi:-63 min_rssi_ever:-63[0m
+[0;32mI (210855) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (210858) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=23[0m
+[0;32mI (210859) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=66[0m
+[0;32mI (214243) rainmaker_insight: [25] Hello world![0m
+[0;32mI (219243) rainmaker_insight: [26] Hello world![0m
+[0;32mI (224244) rainmaker_insight: [27] Hello world![0m
+[0;32mI (229244) rainmaker_insight: [28] Hello world![0m
+[0;32mI (234244) rainmaker_insight: [29] Hello world![0m
+[0;32mI (239244) rainmaker_insight: [30] Hello world![0m
+[0;32mI (240756) heap_metrics: free:0x18d30 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (240760) wifi_metrics: rssi:-43 min_rssi_ever:-63[0m
+[0;32mI (240864) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (240867) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=27[0m
+[0;32mI (240868) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=61[0m
+[0;32mI (244246) rainmaker_insight: [31] Hello world![0m
+[0;32mI (249247) rainmaker_insight: [32] Hello world![0m
+[0;32mI (254248) rainmaker_insight: [33] Hello world![0m
+[0;32mI (259250) rainmaker_insight: [34] Hello world![0m
+[0;32mI (264251) rainmaker_insight: [35] Hello world![0m
+[0;32mI (269252) rainmaker_insight: [36] Hello world![0m
+[0;32mI (270756) heap_metrics: free:0x18d30 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (270763) wifi_metrics: rssi:-29 min_rssi_ever:-63[0m
+[0;32mI (270871) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (270875) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=31[0m
+[0;32mI (270879) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=57[0m
+[0;32mI (274252) rainmaker_insight: [37] Hello world![0m
+[0;32mI (279252) rainmaker_insight: [38] Hello world![0m
+[0;32mI (284252) rainmaker_insight: [39] Hello world![0m
+[0;32mI (289252) rainmaker_insight: [40] Hello world![0m
+[0;32mI (294253) rainmaker_insight: [41] Hello world![0m
+[0;32mI (299253) rainmaker_insight: [42] Hello world![0m
+[0;32mI (300754) heap_metrics: free:0x18d20 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (300760) wifi_metrics: rssi:-26 min_rssi_ever:-63[0m
+[0;32mI (300882) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (300885) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=34[0m
+[0;32mI (300886) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=53[0m
+[0;32mI (304254) rainmaker_insight: [43] Hello world![0m
+[0;32mI (309255) rainmaker_insight: [44] Hello world![0m
+[0;32mI (314256) rainmaker_insight: [45] Hello world![0m
+[0;32mI (319256) rainmaker_insight: [46] Hello world![0m
+[0;32mI (324256) rainmaker_insight: [47] Hello world![0m
+[0;32mI (329256) rainmaker_insight: [48] Hello world![0m
+[0;32mI (330755) heap_metrics: free:0x18d44 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (330760) wifi_metrics: rssi:-26 min_rssi_ever:-63[0m
+[0;32mI (330889) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (330892) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=37[0m
+[0;32mI (330893) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=50[0m
+[0;32mI (334256) rainmaker_insight: [49] Hello world![0m
+[0;32mI (339257) rainmaker_insight: [50] Hello world![0m
+[0;32mI (344257) rainmaker_insight: [51] Hello world![0m
+[0;32mI (349257) rainmaker_insight: [52] Hello world![0m
+[0;32mI (354257) rainmaker_insight: [53] Hello world![0m
+[0;32mI (359258) rainmaker_insight: [54] Hello world![0m
+[0;32mI (360754) heap_metrics: free:0x18d44 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (360762) wifi_metrics: rssi:-25 min_rssi_ever:-63[0m
+[0;32mI (360897) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (360900) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=39[0m
+[0;32mI (360901) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=47[0m
+[0;32mI (364260) rainmaker_insight: [55] Hello world![0m
+[0;32mI (369262) rainmaker_insight: [56] Hello world![0m
+[0;32mI (374263) rainmaker_insight: [57] Hello world![0m
+[0;32mI (379263) rainmaker_insight: [58] Hello world![0m
+[0;32mI (384264) rainmaker_insight: [59] Hello world![0m
+[0;32mI (389265) rainmaker_insight: [60] Hello world![0m
+[0;32mI (390756) heap_metrics: free:0x18d44 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (390762) wifi_metrics: rssi:-59 min_rssi_ever:-63[0m
+[0;32mI (390904) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (390907) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=41[0m
+[0;32mI (390908) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=45[0m
+[0;32mI (394265) rainmaker_insight: [61] Hello world![0m
+[0;32mI (399267) rainmaker_insight: [62] Hello world![0m
+[0;32mI (404267) rainmaker_insight: [63] Hello world![0m
+[0;32mI (409269) rainmaker_insight: [64] Hello world![0m
+[0;32mI (414269) rainmaker_insight: [65] Hello world![0m
+[0;32mI (419269) rainmaker_insight: [66] Hello world![0m
+[0;32mI (420755) heap_metrics: free:0x18d44 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (420761) wifi_metrics: rssi:-59 min_rssi_ever:-63[0m
+[0;32mI (420911) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (420914) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=43[0m
+[0;32mI (420915) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=44[0m
+[0;32mI (424269) rainmaker_insight: [67] Hello world![0m
+[0;32mI (429269) rainmaker_insight: [68] Hello world![0m
+[0;32mI (431912) wifi:[ADDBA]RX DELBA, reason:39, delete tid:0, initiator:0(recipient)[0m
+[0;32mI (434270) rainmaker_insight: [69] Hello world![0m
+[0;32mI (439272) rainmaker_insight: [70] Hello world![0m
+[0;32mI (444273) rainmaker_insight: [71] Hello world![0m
+[0;32mI (449273) rainmaker_insight: [72] Hello world![0m
+[0;32mI (450756) heap_metrics: free:0x18d3c lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (450760) wifi_metrics: rssi:-58 min_rssi_ever:-63[0m
+[0;32mI (450918) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (450921) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=44[0m
+[0;32mI (450922) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=43[0m
+[0;32mI (454274) rainmaker_insight: [73] Hello world![0m
+[0;32mI (459275) rainmaker_insight: [74] Hello world![0m
+[0;32mI (464277) rainmaker_insight: [75] Hello world![0m
+[0;32mI (469278) rainmaker_insight: [76] Hello world![0m
+[0;32mI (474278) rainmaker_insight: [77] Hello world![0m
+[0;32mI (479279) rainmaker_insight: [78] Hello world![0m
+[0;32mI (480754) heap_metrics: free:0x18d18 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (480760) wifi_metrics: rssi:-52 min_rssi_ever:-63[0m
+[0;32mI (480925) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (480928) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=45[0m
+[0;32mI (480929) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=41[0m
+[0;32mI (484279) rainmaker_insight: [79] Hello world![0m
+[0;32mI (489281) rainmaker_insight: [80] Hello world![0m
+[0;32mI (494282) rainmaker_insight: [81] Hello world![0m
+[0;32mI (499283) rainmaker_insight: [82] Hello world![0m
+[0;32mI (504283) rainmaker_insight: [83] Hello world![0m
+[0;32mI (509284) rainmaker_insight: [84] Hello world![0m
+[0;32mI (510756) heap_metrics: free:0x18d3c lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (510765) wifi_metrics: rssi:-56 min_rssi_ever:-63[0m
+[0;32mI (510933) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (510936) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=46[0m
+[0;32mI (510937) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=40[0m
+[0;32mI (514284) rainmaker_insight: [85] Hello world![0m
+[0;32mI (519286) rainmaker_insight: [86] Hello world![0m
+[0;32mI (524288) rainmaker_insight: [87] Hello world![0m
+[0;32mI (529288) rainmaker_insight: [88] Hello world![0m
+[0;32mI (534288) rainmaker_insight: [89] Hello world![0m
+[0;32mI (539288) rainmaker_insight: [90] Hello world![0m
+[0;32mI (540754) heap_metrics: free:0x1896c lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (540760) wifi_metrics: rssi:-55 min_rssi_ever:-63[0m
+[0;32mI (540940) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (540943) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=47[0m
+[0;32mI (540944) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=39[0m
+[0;32mI (544288) rainmaker_insight: [91] Hello world![0m
+[0;32mI (549288) rainmaker_insight: [92] Hello world![0m
+[0;32mI (554289) rainmaker_insight: [93] Hello world![0m
+[0;32mI (559289) rainmaker_insight: [94] Hello world![0m
+[0;32mI (564289) rainmaker_insight: [95] Hello world![0m
+[0;32mI (569291) rainmaker_insight: [96] Hello world![0m
+[0;32mI (570754) heap_metrics: free:0x18d44 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (570760) wifi_metrics: rssi:-56 min_rssi_ever:-63[0m
+[0;32mI (570948) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (570951) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=48[0m
+[0;32mI (570952) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=38[0m
+[0;32mI (574291) rainmaker_insight: [97] Hello world![0m
+[0;32mI (577636) wifi:[ADDBA]RX DELBA, reason:39, delete tid:0, initiator:0(recipient)[0m
+[0;32mI (579293) rainmaker_insight: [98] Hello world![0m
+[0;32mI (584293) rainmaker_insight: [99] Hello world![0m
+[0;32mI (589293) rainmaker_insight: [100] Hello world![0m
+[0;32mI (594295) rainmaker_insight: [101] Hello world![0m
+[0;32mI (599295) rainmaker_insight: [102] Hello world![0m
+[0;32mI (600754) heap_metrics: free:0x18da8 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (600760) wifi_metrics: rssi:-61 min_rssi_ever:-63[0m
+[0;32mI (600955) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (600958) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=48[0m
+[0;32mI (600959) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=37[0m
+[0;32mI (604296) rainmaker_insight: [103] Hello world![0m
+[0;32mI (609297) rainmaker_insight: [104] Hello world![0m
+[0;32mI (614297) rainmaker_insight: [105] Hello world![0m
+[0;32mI (619298) rainmaker_insight: [106] Hello world![0m
+[0;32mI (624299) rainmaker_insight: [107] Hello world![0m
+[0;32mI (629300) rainmaker_insight: [108] Hello world![0m
+[0;32mI (630754) heap_metrics: free:0x18da8 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (630760) wifi_metrics: rssi:-53 min_rssi_ever:-63[0m
+[0;32mI (630963) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (630966) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=49[0m
+[0;32mI (630967) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=36[0m
+[0;32mI (634300) rainmaker_insight: [109] Hello world![0m
+[0;32mI (639301) rainmaker_insight: [110] Hello world![0m
+[0;32mI (644303) rainmaker_insight: [111] Hello world![0m
+[0;32mI (649304) rainmaker_insight: [112] Hello world![0m
+[0;32mI (654307) rainmaker_insight: [113] Hello world![0m
+[0;32mI (659308) rainmaker_insight: [114] Hello world![0m
+[0;32mI (660754) heap_metrics: free:0x18d44 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (660763) wifi_metrics: rssi:-48 min_rssi_ever:-63[0m
+[0;32mI (660970) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (660973) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=50[0m
+[0;32mI (660974) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=35[0m
+[0;32mI (664309) rainmaker_insight: [115] Hello world![0m
+[0;32mI (669309) rainmaker_insight: [116] Hello world![0m
+[0;32mI (674309) rainmaker_insight: [117] Hello world![0m
+[0;32mI (679310) rainmaker_insight: [118] Hello world![0m
+[0;32mI (684311) rainmaker_insight: [119] Hello world![0m
+[0;32mI (689311) rainmaker_insight: [120] Hello world![0m
+[0;32mI (690754) heap_metrics: free:0x18d44 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (690760) wifi_metrics: rssi:-55 min_rssi_ever:-63[0m
+[0;32mI (690977) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (690980) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=50[0m
+[0;32mI (690981) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=35[0m
+[0;32mI (694311) rainmaker_insight: [121] Hello world![0m
+[0;32mI (696777) wifi:[ADDBA]RX DELBA, reason:39, delete tid:0, initiator:0(recipient)[0m
+[0;32mI (699311) rainmaker_insight: [122] Hello world![0m
+[0;32mI (703257) wifi:[ADDBA]RX DELBA, reason:39, delete tid:0, initiator:0(recipient)[0m
+[0;32mI (704312) rainmaker_insight: [123] Hello world![0m
+[0;32mI (709315) rainmaker_insight: [124] Hello world![0m
+[0;32mI (714315) rainmaker_insight: [125] Hello world![0m
+[0;32mI (719315) rainmaker_insight: [126] Hello world![0m
+[0;32mI (720756) heap_metrics: free:0x18d50 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (720760) wifi_metrics: rssi:-55 min_rssi_ever:-63[0m
+[0;32mI (720984) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (720987) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=51[0m
+[0;32mI (720988) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=34[0m
+[0;32mI (724315) rainmaker_insight: [127] Hello world![0m
+[0;32mI (729315) rainmaker_insight: [128] Hello world![0m
+[0;32mI (734315) rainmaker_insight: [129] Hello world![0m
+[0;32mI (739315) rainmaker_insight: [130] Hello world![0m
+[0;32mI (744316) rainmaker_insight: [131] Hello world![0m
+[0;32mI (749318) rainmaker_insight: [132] Hello world![0m
+[0;32mI (750755) heap_metrics: free:0x18d50 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (750764) wifi_metrics: rssi:-53 min_rssi_ever:-63[0m
+[0;32mI (750991) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (750994) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=51[0m
+[0;32mI (750995) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=34[0m
+[0;32mI (754319) rainmaker_insight: [133] Hello world![0m
+[0;32mI (759320) rainmaker_insight: [134] Hello world![0m
+[0;32mI (764321) rainmaker_insight: [135] Hello world![0m
+[0;32mI (769321) rainmaker_insight: [136] Hello world![0m
+[0;32mI (774322) rainmaker_insight: [137] Hello world![0m
+[0;32mI (779323) rainmaker_insight: [138] Hello world![0m
+[0;32mI (780754) heap_metrics: free:0x175f4 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (780760) wifi_metrics: rssi:-50 min_rssi_ever:-63[0m
+[0;32mI (780999) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (781002) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=52[0m
+[0;32mI (781003) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=33[0m
+[0;32mI (784324) rainmaker_insight: [139] Hello world![0m
+[0;32mI (789325) rainmaker_insight: [140] Hello world![0m
+[0;32mI (794327) rainmaker_insight: [141] Hello world![0m
+[0;32mI (799327) rainmaker_insight: [142] Hello world![0m
+[0;32mI (804327) rainmaker_insight: [143] Hello world![0m
+[0;32mI (809328) rainmaker_insight: [144] Hello world![0m
+[0;32mI (809483) wifi:[ADDBA]RX DELBA, reason:39, delete tid:0, initiator:0(recipient)[0m
+[0;32mI (810756) heap_metrics: free:0x18db8 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (810761) wifi_metrics: rssi:-49 min_rssi_ever:-63[0m
+[0;32mI (811008) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (811011) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=52[0m
+[0;32mI (811012) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=33[0m
+[0;32mI (814328) rainmaker_insight: [145] Hello world![0m
+[0;32mI (819329) rainmaker_insight: [146] Hello world![0m
+[0;32mI (824329) rainmaker_insight: [147] Hello world![0m
+[0;32mI (829331) rainmaker_insight: [148] Hello world![0m
+[0;32mI (834333) rainmaker_insight: [149] Hello world![0m
+[0;32mI (839333) rainmaker_insight: [150] Hello world![0m
+[0;32mI (840758) heap_metrics: free:0x18db8 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (840768) wifi_metrics: rssi:-53 min_rssi_ever:-63[0m
+[0;32mI (841017) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (841020) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=53[0m
+[0;32mI (841021) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=32[0m
+[0;32mI (844333) rainmaker_insight: [151] Hello world![0m
+[0;32mI (849333) rainmaker_insight: [152] Hello world![0m
+[0;32mI (854334) rainmaker_insight: [153] Hello world![0m
+[0;32mI (859335) rainmaker_insight: [154] Hello world![0m
+[0;32mI (864337) rainmaker_insight: [155] Hello world![0m
+[0;32mI (869338) rainmaker_insight: [156] Hello world![0m
+[0;32mI (870754) heap_metrics: free:0x18d44 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (870760) wifi_metrics: rssi:-51 min_rssi_ever:-63[0m
+[0;32mI (871026) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (871029) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=53[0m
+[0;32mI (871030) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=32[0m
+[0;32mI (874338) rainmaker_insight: [157] Hello world![0m
+[0;32mI (879340) rainmaker_insight: [158] Hello world![0m
+[0;32mI (884342) rainmaker_insight: [159] Hello world![0m
+[0;32mI (889342) rainmaker_insight: [160] Hello world![0m
+[0;32mI (894344) rainmaker_insight: [161] Hello world![0m
+[0;32mI (899344) rainmaker_insight: [162] Hello world![0m
+[0;32mI (900754) heap_metrics: free:0x18d44 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (900762) wifi_metrics: rssi:-50 min_rssi_ever:-63[0m
+[0;32mI (901034) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (901039) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=53[0m
+[0;32mI (901043) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=32[0m
+[0;32mI (904345) rainmaker_insight: [163] Hello world![0m
+[0;32mI (909346) rainmaker_insight: [164] Hello world![0m
+[0;32mI (914346) rainmaker_insight: [165] Hello world![0m
+[0;32mI (919346) rainmaker_insight: [166] Hello world![0m
+[0;32mI (922390) wifi:[ADDBA]RX DELBA, reason:39, delete tid:0, initiator:0(recipient)[0m
+[0;32mI (924346) rainmaker_insight: [167] Hello world![0m
+[0;32mI (929346) rainmaker_insight: [168] Hello world![0m
+[0;32mI (930756) heap_metrics: free:0x18dc4 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (930760) wifi_metrics: rssi:-51 min_rssi_ever:-63[0m
+[0;32mI (931045) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (931049) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=54[0m
+[0;32mI (931050) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=31[0m
+[0;32mI (934346) rainmaker_insight: [169] Hello world![0m
+[0;32mI (939346) rainmaker_insight: [170] Hello world![0m
+[0;32mI (944346) rainmaker_insight: [171] Hello world![0m
+[0;32mI (949346) rainmaker_insight: [172] Hello world![0m
+[0;32mI (954347) rainmaker_insight: [173] Hello world![0m
+[0;32mI (959348) rainmaker_insight: [174] Hello world![0m
+[0;32mI (960756) heap_metrics: free:0x18dc4 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (960763) wifi_metrics: rssi:-52 min_rssi_ever:-63[0m
+[0;32mI (961053) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (961056) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=54[0m
+[0;32mI (961057) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=31[0m
+[0;32mI (964348) rainmaker_insight: [175] Hello world![0m
+[0;32mI (969349) rainmaker_insight: [176] Hello world![0m
+[0;32mI (974350) rainmaker_insight: [177] Hello world![0m
+[0;32mI (979351) rainmaker_insight: [178] Hello world![0m
+[0;32mI (984351) rainmaker_insight: [179] Hello world![0m
+[0;32mI (989352) rainmaker_insight: [180] Hello world![0m
+[0;32mI (990754) heap_metrics: free:0x18d20 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (990760) wifi_metrics: rssi:-51 min_rssi_ever:-63[0m
+[0;32mI (991061) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (991065) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=54[0m
+[0;32mI (991065) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=30[0m
+[0;32mI (994352) rainmaker_insight: [181] Hello world![0m
+[0;32mI (999353) rainmaker_insight: [182] Hello world![0m
+[0;32mI (1004354) rainmaker_insight: [183] Hello world![0m
+[0;32mI (1009355) rainmaker_insight: [184] Hello world![0m
+[0;32mI (1014356) rainmaker_insight: [185] Hello world![0m
+[0;32mI (1019357) rainmaker_insight: [186] Hello world![0m
+[0;32mI (1020756) heap_metrics: free:0x18d3c lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (1020762) wifi_metrics: rssi:-51 min_rssi_ever:-63[0m
+[0;32mI (1021071) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (1021074) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=55[0m
+[0;32mI (1021075) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=30[0m
+[0;32mI (1024357) rainmaker_insight: [187] Hello world![0m
+[0;32mI (1029357) rainmaker_insight: [188] Hello world![0m
+[0;32mI (1032171) wifi:[ADDBA]RX DELBA, reason:39, delete tid:0, initiator:0(recipient)[0m
+[0;32mI (1034358) rainmaker_insight: [189] Hello world![0m
+[0;32mI (1039359) rainmaker_insight: [190] Hello world![0m
+[0;32mI (1044359) rainmaker_insight: [191] Hello world![0m
+[0;32mI (1049359) rainmaker_insight: [192] Hello world![0m
+[0;32mI (1050754) heap_metrics: free:0x18da0 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (1050760) wifi_metrics: rssi:-50 min_rssi_ever:-63[0m
+[0;32mI (1051078) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (1051081) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=55[0m
+[0;32mI (1051082) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=30[0m
+[0;32mI (1054359) rainmaker_insight: [193] Hello world![0m
+[0;32mI (1059360) rainmaker_insight: [194] Hello world![0m
+[0;32mI (1064362) rainmaker_insight: [195] Hello world![0m
+[0;32mI (1069362) rainmaker_insight: [196] Hello world![0m
+[0;32mI (1074362) rainmaker_insight: [197] Hello world![0m
+[0;32mI (1079362) rainmaker_insight: [198] Hello world![0m
+[0;32mI (1080754) heap_metrics: free:0x18d38 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (1080760) wifi_metrics: rssi:-55 min_rssi_ever:-63[0m
+[0;32mI (1081087) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (1081090) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=55[0m
+[0;32mI (1081091) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=30[0m
+[0;32mI (1084362) rainmaker_insight: [199] Hello world![0m
+[0;32mI (1089362) rainmaker_insight: [200] Hello world![0m
+[0;32mI (1094362) rainmaker_insight: [201] Hello world![0m
+[0;32mI (1099362) rainmaker_insight: [202] Hello world![0m
+[0;32mI (1104363) rainmaker_insight: [203] Hello world![0m
+[0;32mI (1109364) rainmaker_insight: [204] Hello world![0m
+[0;32mI (1110754) heap_metrics: free:0x18d38 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (1110762) wifi_metrics: rssi:-54 min_rssi_ever:-63[0m
+[0;32mI (1111097) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (1111100) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=55[0m
+[0;32mI (1111101) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=29[0m
+[0;32mI (1114365) rainmaker_insight: [205] Hello world![0m
+[0;32mI (1119365) rainmaker_insight: [206] Hello world![0m
+[0;32mI (1124367) rainmaker_insight: [207] Hello world![0m
+[0;32mI (1129367) rainmaker_insight: [208] Hello world![0m
+[0;32mI (1134369) rainmaker_insight: [209] Hello world![0m
+[0;32mI (1139370) rainmaker_insight: [210] Hello world![0m
+[0;32mI (1140754) heap_metrics: free:0x18d30 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (1140763) wifi_metrics: rssi:-53 min_rssi_ever:-63[0m
+[0;32mI (1141104) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (1141107) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=56[0m
+[0;32mI (1141108) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=29[0m
+[0;32mI (1144371) rainmaker_insight: [211] Hello world![0m
+[0;32mI (1149371) rainmaker_insight: [212] Hello world![0m
+[0;32mI (1154371) rainmaker_insight: [213] Hello world![0m
+[0;32mI (1159371) rainmaker_insight: [214] Hello world![0m
+[0;32mI (1164372) rainmaker_insight: [215] Hello world![0m
+[0;32mI (1169373) rainmaker_insight: [216] Hello world![0m
+[0;32mI (1170756) heap_metrics: free:0x18d30 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (1170761) wifi_metrics: rssi:-51 min_rssi_ever:-63[0m
+[0;32mI (1171112) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (1171116) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=56[0m
+[0;32mI (1171117) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=29[0m
+[0;32mI (1174376) rainmaker_insight: [217] Hello world![0m
+[0;32mI (1179376) rainmaker_insight: [218] Hello world![0m
+[0;32mI (1184378) rainmaker_insight: [219] Hello world![0m
+[0;32mI (1189378) rainmaker_insight: [220] Hello world![0m
+[0;32mI (1194380) rainmaker_insight: [221] Hello world![0m
+[0;32mI (1199380) rainmaker_insight: [222] Hello world![0m
+[0;32mI (1200754) heap_metrics: free:0x18d0c lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (1200762) wifi_metrics: rssi:-52 min_rssi_ever:-63[0m
+[0;32mI (1201120) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (1201123) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=56[0m
+[0;32mI (1201124) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=29[0m
+[0;32mI (1204381) rainmaker_insight: [223] Hello world![0m
+[0;32mI (1209382) rainmaker_insight: [224] Hello world![0m
+[0;32mI (1214384) rainmaker_insight: [225] Hello world![0m
+[0;32mI (1219384) rainmaker_insight: [226] Hello world![0m
+[0;32mI (1224385) rainmaker_insight: [227] Hello world![0m
+[0;32mI (1229388) rainmaker_insight: [228] Hello world![0m
+[0;32mI (1230757) heap_metrics: free:0x18d30 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (1230766) wifi_metrics: rssi:-55 min_rssi_ever:-63[0m
+[0;32mI (1231127) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (1231130) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=56[0m
+[0;32mI (1231131) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=28[0m
+[0;32mI (1234388) rainmaker_insight: [229] Hello world![0m
+[0;32mI (1239388) rainmaker_insight: [230] Hello world![0m
+[0;32mI (1244389) rainmaker_insight: [231] Hello world![0m
+[0;32mI (1249389) rainmaker_insight: [232] Hello world![0m
+[0;32mI (1254390) rainmaker_insight: [233] Hello world![0m
+[0;32mI (1259391) rainmaker_insight: [234] Hello world![0m
+[0;32mI (1260755) heap_metrics: free:0x1871c lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (1260760) wifi_metrics: rssi:-60 min_rssi_ever:-63[0m
+[0;32mI (1261135) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (1261138) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=56[0m
+[0;32mI (1261139) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=28[0m
+[0;32mI (1264391) rainmaker_insight: [235] Hello world![0m
+[0;32mI (1269391) rainmaker_insight: [236] Hello world![0m
+[0;32mI (1274391) rainmaker_insight: [237] Hello world![0m
+[0;32mI (1279391) rainmaker_insight: [238] Hello world![0m
+[0;32mI (1284391) rainmaker_insight: [239] Hello world![0m
+[0;32mI (1289391) rainmaker_insight: [240] Hello world![0m
+[0;32mI (1290754) heap_metrics: free:0x18d3c lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (1290762) wifi_metrics: rssi:-51 min_rssi_ever:-63[0m
+[0;32mI (1291142) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (1291145) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=57[0m
+[0;32mI (1291146) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=28[0m
+[0;32mI (1294392) rainmaker_insight: [241] Hello world![0m
+[0;32mI (1299393) rainmaker_insight: [242] Hello world![0m
+[0;32mI (1304393) rainmaker_insight: [243] Hello world![0m
+[0;32mI (1309393) rainmaker_insight: [244] Hello world![0m
+[0;32mI (1314393) rainmaker_insight: [245] Hello world![0m
+[0;32mI (1319394) rainmaker_insight: [246] Hello world![0m
+[0;32mI (1320755) heap_metrics: free:0x18d3c lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (1320760) wifi_metrics: rssi:-52 min_rssi_ever:-63[0m
+[0;32mI (1321149) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (1321152) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=57[0m
+[0;32mI (1321153) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=28[0m
+[0;32mI (1324394) rainmaker_insight: [247] Hello world![0m
+[0;32mI (1329395) rainmaker_insight: [248] Hello world![0m
+[0;32mI (1334395) rainmaker_insight: [249] Hello world![0m
+[0;32mI (1339396) rainmaker_insight: [250] Hello world![0m
+[0;32mI (1344396) rainmaker_insight: [251] Hello world![0m
+[0;32mI (1349397) rainmaker_insight: [252] Hello world![0m
+[0;32mI (1350754) heap_metrics: free:0x18d3c lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (1350760) wifi_metrics: rssi:-50 min_rssi_ever:-63[0m
+[0;32mI (1351156) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (1351159) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=57[0m
+[0;32mI (1351160) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=27[0m
+[0;32mI (1354399) rainmaker_insight: [253] Hello world![0m
+[0;32mI (1359400) rainmaker_insight: [254] Hello world![0m
+[0;32mI (1364401) rainmaker_insight: [255] Hello world![0m
+[0;32mI (1369402) rainmaker_insight: [256] Hello world![0m
+[0;32mI (1374402) rainmaker_insight: [257] Hello world![0m
+[0;32mI (1379403) rainmaker_insight: [258] Hello world![0m
+[0;32mI (1380754) heap_metrics: free:0x18d3c lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (1380763) wifi_metrics: rssi:-51 min_rssi_ever:-63[0m
+[0;32mI (1381163) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (1381166) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=57[0m
+[0;32mI (1381167) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=27[0m
+[0;32mI (1384405) rainmaker_insight: [259] Hello world![0m
+[0;32mI (1389406) rainmaker_insight: [260] Hello world![0m
+[0;32mI (1394407) rainmaker_insight: [261] Hello world![0m
+[0;32mI (1399408) rainmaker_insight: [262] Hello world![0m
+[0;32mI (1404408) rainmaker_insight: [263] Hello world![0m
+[0;32mI (1409408) rainmaker_insight: [264] Hello world![0m
+[0;32mI (1410754) heap_metrics: free:0x18d3c lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (1410762) wifi_metrics: rssi:-51 min_rssi_ever:-63[0m
+[0;32mI (1411171) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (1411174) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=57[0m
+[0;32mI (1411175) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=27[0m
+[0;32mI (1414410) rainmaker_insight: [265] Hello world![0m
+[0;32mI (1419410) rainmaker_insight: [266] Hello world![0m
+[0;32mI (1424410) rainmaker_insight: [267] Hello world![0m
+[0;32mI (1429410) rainmaker_insight: [268] Hello world![0m
+[0;32mI (1434410) rainmaker_insight: [269] Hello world![0m
+[0;32mI (1439411) rainmaker_insight: [270] Hello world![0m
+[0;32mI (1440755) heap_metrics: free:0x18d3c lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (1440760) wifi_metrics: rssi:-58 min_rssi_ever:-63[0m
+[0;32mI (1441180) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (1441183) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=58[0m
+[0;32mI (1441184) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=27[0m
+[0;32mI (1444412) rainmaker_insight: [271] Hello world![0m
+[0;32mI (1449412) rainmaker_insight: [272] Hello world![0m
+[0;32mI (1454412) rainmaker_insight: [273] Hello world![0m
+[0;32mI (1459413) rainmaker_insight: [274] Hello world![0m
+[0;32mI (1464415) rainmaker_insight: [275] Hello world![0m
+[0;32mI (1469416) rainmaker_insight: [276] Hello world![0m
+[0;32mI (1470756) heap_metrics: free:0x18d3c lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (1470765) wifi_metrics: rssi:-41 min_rssi_ever:-63[0m
+[0;32mI (1471187) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (1471190) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=58[0m
+[0;32mI (1471191) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=27[0m
+[0;32mI (1474416) rainmaker_insight: [277] Hello world![0m
+[0;32mI (1479416) rainmaker_insight: [278] Hello world![0m
+[0;32mI (1484417) rainmaker_insight: [279] Hello world![0m
+[0;32mI (1489417) rainmaker_insight: [280] Hello world![0m
+[0;32mI (1494417) rainmaker_insight: [281] Hello world![0m
+[0;32mI (1499417) rainmaker_insight: [282] Hello world![0m
+[0;32mI (1500754) heap_metrics: free:0x18d3c lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (1500763) wifi_metrics: rssi:-45 min_rssi_ever:-63[0m
+[0;32mI (1501194) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (1501197) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=58[0m
+[0;32mI (1501198) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=27[0m
+[0;32mI (1504417) rainmaker_insight: [283] Hello world![0m
+[0;32mI (1509417) rainmaker_insight: [284] Hello world![0m
+[0;32mI (1514418) rainmaker_insight: [285] Hello world![0m
+[0;32mI (1519420) rainmaker_insight: [286] Hello world![0m
+[0;32mI (1524423) rainmaker_insight: [287] Hello world![0m
+[0;32mI (1529423) rainmaker_insight: [288] Hello world![0m
+[0;32mI (1530754) heap_metrics: free:0x18d0c lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (1530760) wifi_metrics: rssi:-46 min_rssi_ever:-63[0m
+[0;32mI (1531201) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (1531204) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=58[0m
+[0;32mI (1531205) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=26[0m
+[0;32mI (1534423) rainmaker_insight: [289] Hello world![0m
+[0;32mI (1539423) rainmaker_insight: [290] Hello world![0m
+[0;32mI (1544424) rainmaker_insight: [291] Hello world![0m
+[0;32mI (1546409) wifi:[ADDBA]RX DELBA, reason:39, delete tid:0, initiator:0(recipient)[0m
+[0;32mI (1549425) rainmaker_insight: [292] Hello world![0m
+[0;32mI (1554425) rainmaker_insight: [293] Hello world![0m
+[0;32mI (1559426) rainmaker_insight: [294] Hello world![0m
+[0;32mI (1560335) esp_rmaker_param: Received params: {"Light":{"Power":true}}[0m
+[0;32mI (1560335) esp_rmaker_param: Found 1 params in write request for Light[0m
+[0;32mI (1560337) rainmaker_insight: Write via: Cloud[0m
+[0;32mI (1560341) app_driver: Light ON (WS2812)[0m
+[0;32mI (1560347) rainmaker_insight: [METRIC] light/light_power=1[0m
+[0;32mI (1560350) esp_rmaker_param: Reporting params: {"Light":{"Power":true}}[0m
+[0;32mI (1560754) heap_metrics: free:0x186f4 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (1560760) wifi_metrics: rssi:-44 min_rssi_ever:-63[0m
+[0;32mI (1561208) rainmaker_insight: [METRIC] light/light_power=1[0m
+[0;32mI (1561211) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=58[0m
+[0;32mI (1561212) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=26[0m
+[0;32mI (1564427) rainmaker_insight: [295] Hello world![0m
+[0;32mI (1569427) rainmaker_insight: [296] Hello world![0m
+[0;32mI (1573234) wifi:[ADDBA]RX DELBA, reason:39, delete tid:0, initiator:0(recipient)[0m
+[0;32mI (1574427) rainmaker_insight: [297] Hello world![0m
+[0;32mI (1579427) rainmaker_insight: [298] Hello world![0m
+[0;32mI (1584427) rainmaker_insight: [299] Hello world![0m
+[0;32mI (1589427) rainmaker_insight: [300] Hello world![0m
+[0;32mI (1590754) heap_metrics: free:0x18d38 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (1590760) wifi_metrics: rssi:-52 min_rssi_ever:-63[0m
+[0;32mI (1591215) rainmaker_insight: [METRIC] light/light_power=1[0m
+[0;32mI (1591218) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=57[0m
+[0;32mI (1591219) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=28[0m
+[0;32mI (1594427) rainmaker_insight: [301] Hello world![0m
+[0;32mI (1599427) rainmaker_insight: [302] Hello world![0m
+[0;32mI (1604427) rainmaker_insight: [303] Hello world![0m
+[0;32mI (1609427) rainmaker_insight: [304] Hello world![0m
+[0;32mI (1610318) esp_rmaker_param: Received params: {"Light":{"Power":false}}[0m
+[0;32mI (1610319) esp_rmaker_param: Found 1 params in write request for Light[0m
+[0;32mI (1610320) rainmaker_insight: Write via: Cloud[0m
+[0;32mI (1610325) app_driver: Light OFF (WS2812)[0m
+[0;32mI (1610331) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (1610334) esp_rmaker_param: Reporting params: {"Light":{"Power":false}}[0m
+[0;32mI (1614427) rainmaker_insight: [305] Hello world![0m
+[0;32mI (1619428) rainmaker_insight: [306] Hello world![0m
+[0;32mI (1620757) heap_metrics: free:0x18d30 lfb:0xa000 min_free_ever:0xa2b4[0m
+[0;32mI (1620766) wifi_metrics: rssi:-54 min_rssi_ever:-63[0m
+[0;32mI (1621222) rainmaker_insight: [METRIC] light/light_power=0[0m
+[0;32mI (1621225) rainmaker_insight: [METRIC] Mode Starts/pm_sleep_time_pct=56[0m
+[0;32mI (1621227) rainmaker_insight: [METRIC] Mode Starts/pm_apb_max_time_pct=29[0m
+[0;32mI (1624429) rainmaker_insight: [307] Hello world![0m
+[0;32mI (1629429) rainmaker_insight: [308] Hello world![0m

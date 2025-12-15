@@ -1,0 +1,362 @@
+/*
+   Public Domain (or CC0). No warranties.
+*/
+
+#include <stdio.h>
+#include <stdlib.h>
+
+#include "esp_log.h"
+#include "esp_random.h"
+
+#include "freertos/FreeRTOS.h"
+#include "freertos/semphr.h"
+#include "freertos/task.h"
+#include "freertos/timers.h"
+
+#include "iot_button.h"
+#include "light_driver.h"
+
+#include <esp_rmaker_utils.h>
+#include "esp_rmaker_core.h"
+#include "esp_rmaker_standard_params.h"
+
+#include DEVELOPMENT_BOARD
+#include "app_priv.h"
+
+#define TAG "app_driver"
+#define REBOOT_DELAY 2 // Delay for factory reset
+static uint32_t g_fade_speed_ms = 3000; // Default fade speed 3s, updated via RainMaker
+
+static bool g_output_state = true;
+static bool g_blinking = false;
+static bool g_fading_loop = false;
+static uint8_t g_original_v = 0; // Store original brightness for fade loop
+static TimerHandle_t g_fade_timer = NULL; // Timer for fade loop
+
+extern esp_rmaker_device_t *light_device; // Extern from app_main.c to update params
+
+/* ==== Helpers ==== */
+
+// mini HSV(0..360,0..100,0..100) -> RGB(0..255)
+static void app_hsv_to_rgb(uint16_t hue, uint8_t sat, uint8_t val,
+                           uint8_t *r, uint8_t *g, uint8_t *b)
+{
+    hue = hue % 360;
+    uint16_t hi = (hue / 60) % 6;
+    uint32_t F  = (uint32_t)100 * hue / 60 - (uint32_t)100 * hi;
+    uint32_t P  = (uint32_t)val * (100 - sat) / 100;
+    uint32_t Q  = (uint32_t)val * (10000 - F * sat) / 10000;
+    uint32_t T  = (uint32_t)val * (10000 - sat * (100 - F)) / 10000;
+
+    uint32_t R=0,G=0,B=0;
+    switch (hi) {
+        case 0: R=val; G=T;   B=P;   break;
+        case 1: R=Q;   G=val; B=P;   break;
+        case 2: R=P;   G=val; B=T;   break;
+        case 3: R=P;   G=Q;   B=val; break;
+        case 4: R=T;   G=P;   B=val; break;
+        case 5: R=val; G=P;   B=Q;   break;
+    }
+    *r = (uint8_t)(R * 255 / 100);
+    *g = (uint8_t)(G * 255 / 100);
+    *b = (uint8_t)(B * 255 / 100);
+}
+
+static inline uint8_t app_get_value_percent(void)
+{
+    return light_driver_get_mode() == MODE_CTB
+           ? light_driver_get_brightness()
+           : light_driver_get_value();
+}
+
+/* Nếu đang blink, tắt blink trước */
+static void app_ensure_not_blinking(void)
+{
+    if (g_blinking) {
+        light_driver_breath_stop();
+        g_blinking = false;
+        esp_rmaker_param_t *param = esp_rmaker_device_get_param_by_name(light_device, "Blink");
+        if (param) {
+            esp_rmaker_param_update_and_report(param, esp_rmaker_bool(false));
+        }
+    }
+}
+
+/* Nếu đang fade, tắt fade trước */
+static void app_ensure_not_fading(void)
+{
+    if (g_fading_loop) {
+        g_fading_loop = false;
+        if (g_fade_timer != NULL) {
+            xTimerStop(g_fade_timer, 0);
+            xTimerDelete(g_fade_timer, 0);
+            g_fade_timer = NULL;
+        }
+        esp_rmaker_param_t *param = esp_rmaker_device_get_param_by_name(light_device, "Fade");
+        if (param) {
+            esp_rmaker_param_update_and_report(param, esp_rmaker_bool(false));
+        }
+    }
+}
+
+/* Timer callback for fading loop */
+static void fade_loop_timer_cb(TimerHandle_t xTimer)
+{
+    static bool fading_to_zero = true; // Track fade direction
+    uint16_t h; uint8_t s; uint8_t v;
+    light_driver_get_hsv(&h, &s, &v);
+
+    if (g_fading_loop) {
+        if (fading_to_zero) {
+            ESP_ERROR_CHECK(light_driver_fade_brightness(0));
+            ESP_LOGI(TAG, "Fade V: %u -> 0 (keep H=%u, S=%u)", v, h, s);
+            fading_to_zero = false;
+        } else {
+            ESP_ERROR_CHECK(light_driver_fade_brightness(g_original_v));
+            ESP_LOGI(TAG, "Fade V: 0 -> %u (keep H=%u, S=%u)", g_original_v, h, s);
+            fading_to_zero = true;
+        }
+        xTimerReset(g_fade_timer, pdMS_TO_TICKS(g_fade_speed_ms));
+    }
+}
+
+/* ==== Button callbacks ==== */
+
+// Single click -> toggle on/off
+static void push_btn_cb(void *arg)
+{
+    app_ensure_not_blinking();
+    app_ensure_not_fading();
+    app_driver_set_state(!g_output_state);
+}
+
+// Long press -> trigger factory reset
+static void factory_reset_trigger(void *arg)
+{
+    app_ensure_not_blinking();
+    app_ensure_not_fading();
+    esp_rmaker_factory_reset(0, REBOOT_DELAY);
+}
+
+/* ==== Public API ==== */
+
+void app_driver_init()
+{
+    /* Configure push button */
+    button_config_t btn_cfg = {
+        .type = BUTTON_TYPE_GPIO,
+        .gpio_button_config = {
+            .gpio_num     = LIGHT_BUTTON_GPIO,
+            .active_level = LIGHT_BUTTON_ACTIVE_LEVEL,
+        },
+    };
+    button_handle_t btn_handle = iot_button_create(&btn_cfg);
+    if (btn_handle) {
+        iot_button_register_cb(btn_handle, BUTTON_SINGLE_CLICK, push_btn_cb);
+        iot_button_register_cb(btn_handle, BUTTON_LONG_PRESS_START, factory_reset_trigger);
+    }
+
+    /* Light driver init */
+    light_driver_config_t driver_config = {
+        .gpio_red        = LIGHT_GPIO_RED,
+        .gpio_green      = LIGHT_GPIO_GREEN,
+        .gpio_blue       = LIGHT_GPIO_BLUE,
+        .gpio_cold       = LIGHT_GPIO_COLD,
+        .gpio_warm       = LIGHT_GPIO_WARM,
+        .fade_period_ms  = LIGHT_FADE_PERIOD_MS,
+        .blink_period_ms = LIGHT_BLINK_PERIOD_MS,
+        .freq_hz         = LIGHT_FREQ_HZ,
+        .clk_cfg         = LEDC_USE_APB_CLK,
+        .duty_resolution = LEDC_TIMER_11_BIT,
+    };
+    ESP_ERROR_CHECK(light_driver_init(&driver_config));
+    light_driver_set_switch(true);
+}
+
+int IRAM_ATTR app_driver_set_state(bool state)
+{
+    if (g_output_state != state) {
+        g_output_state = state;
+        if (g_output_state) {
+            ESP_LOGI(TAG, "Light ON");
+            light_driver_set_switch(true);
+        } else {
+            app_ensure_not_blinking();
+            app_ensure_not_fading();
+            ESP_LOGI(TAG, "Light OFF");
+            light_driver_set_switch(false);
+        }
+        esp_rmaker_param_t *param = esp_rmaker_device_get_param_by_name(light_device, ESP_RMAKER_DEF_POWER_NAME);
+        if (param) {
+            esp_rmaker_param_update_and_report(param, esp_rmaker_bool(state));
+        }
+    }
+    return ESP_OK;
+}
+
+bool app_driver_get_state(void)
+{
+    return g_output_state;
+}
+
+esp_err_t app_light_set_power(bool power)
+{
+    return app_driver_set_state(power);
+}
+
+esp_err_t app_light_set(uint32_t hue, uint32_t saturation, uint32_t brightness)
+{
+    app_ensure_not_blinking();
+    app_ensure_not_fading();
+    esp_err_t err = light_driver_set_hsv(hue, saturation, brightness);
+    if (err == ESP_OK) {
+        esp_rmaker_param_t *hue_param = esp_rmaker_device_get_param_by_name(light_device, ESP_RMAKER_DEF_HUE_NAME);
+        esp_rmaker_param_t *sat_param = esp_rmaker_device_get_param_by_name(light_device, ESP_RMAKER_DEF_SATURATION_NAME);
+        esp_rmaker_param_t *val_param = esp_rmaker_device_get_param_by_name(light_device, ESP_RMAKER_DEF_BRIGHTNESS_NAME);
+        if (hue_param && sat_param && val_param) {
+            esp_rmaker_param_update_and_report(hue_param, esp_rmaker_int(hue));
+            esp_rmaker_param_update_and_report(sat_param, esp_rmaker_int(saturation));
+            esp_rmaker_param_update_and_report(val_param, esp_rmaker_int(brightness));
+        }
+    }
+    return err;
+}
+
+esp_err_t app_light_set_brightness(uint16_t brightness)
+{
+    app_ensure_not_blinking();
+    app_ensure_not_fading();
+    esp_err_t err = light_driver_set_value(brightness);
+    if (err == ESP_OK) {
+        esp_rmaker_param_t *param = esp_rmaker_device_get_param_by_name(light_device, ESP_RMAKER_DEF_BRIGHTNESS_NAME);
+        if (param) {
+            esp_rmaker_param_update_and_report(param, esp_rmaker_int(brightness));
+        }
+    }
+    return err;
+}
+
+esp_err_t app_light_set_hue(uint16_t hue)
+{
+    app_ensure_not_blinking();
+    app_ensure_not_fading();
+    esp_err_t err = light_driver_set_hue(hue);
+    if (err == ESP_OK) {
+        esp_rmaker_param_t *param = esp_rmaker_device_get_param_by_name(light_device, ESP_RMAKER_DEF_HUE_NAME);
+        if (param) {
+            esp_rmaker_param_update_and_report(param, esp_rmaker_int(hue));
+        }
+    }
+    return err;
+}
+
+esp_err_t app_light_set_saturation(uint16_t saturation)
+{
+    app_ensure_not_blinking();
+    app_ensure_not_fading();
+    esp_err_t err = light_driver_set_saturation(saturation);
+    if (err == ESP_OK) {
+        esp_rmaker_param_t *param = esp_rmaker_device_get_param_by_name(light_device, ESP_RMAKER_DEF_SATURATION_NAME);
+        if (param) {
+            esp_rmaker_param_update_and_report(param, esp_rmaker_int(saturation));
+        }
+    }
+    return err;
+}
+
+esp_err_t app_light_set_blink(bool enable)
+{
+    if (enable) {
+        app_ensure_not_fading();
+        if (!g_blinking) {
+            if (!light_driver_get_switch()) {
+                light_driver_set_switch(true);
+                g_output_state = true;
+                esp_rmaker_param_t *power_param = esp_rmaker_device_get_param_by_name(light_device, ESP_RMAKER_DEF_POWER_NAME);
+                if (power_param) {
+                    esp_rmaker_param_update_and_report(power_param, esp_rmaker_bool(true));
+                }
+            }
+
+            uint32_t rnd = esp_random();
+            uint16_t h = rnd % 360;
+            uint8_t s = 70 + (rnd >> 9) % 31; // 70..100
+            uint8_t v = 40 + (rnd >> 16) % 61; // 40..100
+
+            uint8_t r, g, b;
+            app_hsv_to_rgb(h, s, v, &r, &g, &b);
+
+            light_driver_set_hsv(h, s, v);
+            light_driver_breath_start(r, g, b);
+            g_blinking = true;
+            ESP_LOGI(TAG, "Blink ON (RainMaker) HSV=%u,%u,%u", h, s, v);
+
+            esp_rmaker_param_t *hue_param = esp_rmaker_device_get_param_by_name(light_device, ESP_RMAKER_DEF_HUE_NAME);
+            esp_rmaker_param_t *sat_param = esp_rmaker_device_get_param_by_name(light_device, ESP_RMAKER_DEF_SATURATION_NAME);
+            esp_rmaker_param_t *val_param = esp_rmaker_device_get_param_by_name(light_device, ESP_RMAKER_DEF_BRIGHTNESS_NAME);
+            if (hue_param && sat_param && val_param) {
+                esp_rmaker_param_update_and_report(hue_param, esp_rmaker_int(h));
+                esp_rmaker_param_update_and_report(sat_param, esp_rmaker_int(s));
+                esp_rmaker_param_update_and_report(val_param, esp_rmaker_int(v));
+            }
+        } else {
+            app_ensure_not_blinking(); // Trigger again to stop blinking
+        }
+    }
+    return ESP_OK;
+}
+
+esp_err_t app_light_set_fade(bool enable)
+{
+    if (enable) {
+        app_ensure_not_blinking();
+        if (!g_fading_loop) {
+            if (!light_driver_get_switch()) {
+                light_driver_set_switch(true);
+                g_output_state = true;
+                esp_rmaker_param_t *power_param = esp_rmaker_device_get_param_by_name(light_device, ESP_RMAKER_DEF_POWER_NAME);
+                if (power_param) {
+                    esp_rmaker_param_update_and_report(power_param, esp_rmaker_bool(true));
+                }
+            }
+
+            uint16_t h; uint8_t s; uint8_t v;
+            light_driver_get_hsv(&h, &s, &v);
+            light_driver_set_hsv(h, s, v);
+
+            g_original_v = v;
+            g_fading_loop = true;
+            ESP_LOGI(TAG, "Start fading loop (RainMaker) V=%u, H=%u, S=%u, Speed=%ums", g_original_v, h, s, g_fade_speed_ms);
+
+            if (g_fade_timer == NULL) {
+                g_fade_timer = xTimerCreate("FadeLoopTimer", pdMS_TO_TICKS(g_fade_speed_ms),
+                                            pdFALSE, NULL, fade_loop_timer_cb);
+                if (g_fade_timer != NULL) {
+                    ESP_ERROR_CHECK(light_driver_fade_brightness(0));
+                    ESP_LOGI(TAG, "Fade V: %u -> 0 (keep H=%u, S=%u)", g_original_v, h, s);
+                    xTimerStart(g_fade_timer, 0);
+                } else {
+                    ESP_LOGE(TAG, "Failed to create fade loop timer");
+                    g_fading_loop = false;
+                }
+            }
+        } else {
+            app_ensure_not_fading(); // Trigger again to stop fading
+        }
+    }
+    return ESP_OK;
+}
+
+esp_err_t app_light_set_fade_speed(uint32_t speed_seconds)
+{
+    if (speed_seconds > 5) {
+        speed_seconds = 5; // Cap at max 5s
+    }
+    g_fade_speed_ms = speed_seconds * 1000; // Convert to ms
+    ESP_LOGI(TAG, "Set Fade Speed: %ums", g_fade_speed_ms);
+    if (g_fading_loop && g_fade_timer != NULL) {
+        xTimerChangePeriod(g_fade_timer, pdMS_TO_TICKS(g_fade_speed_ms), 0);
+        ESP_LOGI(TAG, "Updated fade timer period to %ums", g_fade_speed_ms);
+    }
+    return ESP_OK;
+}

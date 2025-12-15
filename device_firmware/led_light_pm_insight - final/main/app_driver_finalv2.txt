@@ -1,0 +1,1785 @@
+/*
+   This example code is in the Public Domain (or CC0 licensed, at your option.)
+
+   Unless required by applicable law or agreed to in writing, this
+   software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+   CONDITIONS OF ANY KIND, either express or implied.
+*/
+
+#include <stdio.h>
+#include <stdbool.h>
+#include <stdint.h>
+
+#include "esp_log.h"
+#include "esp_err.h"
+
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+
+#include "iot_button.h"
+#include <esp_rmaker_utils.h>
+
+#include DEVELOPMENT_BOARD
+#include "app_priv.h"
+#include "ws2812_led.h"
+
+#include "esp_timer.h"   // để dùng esp_timer_get_time()
+#include <esp_random.h>  // dùng esp_random() cho Fire2012
+#include <math.h>   // <--- MUST HAVE
+
+#define TAG "app_driver"
+#define REBOOT_DELAY 2
+
+/* ======= Internal State ======= */
+static bool     g_power      = DEFAULT_POWER;
+static uint16_t g_hue        = DEFAULT_HUE;         // 0..360
+static uint16_t g_saturation = DEFAULT_SATURATION;  // 0..100
+static uint16_t g_value = DEFAULT_BRIGHTNESS;  // 0..100
+
+typedef enum {
+    FX_MODE_NONE = 0,
+    FX_MODE_ANDROID,
+    FX_MODE_AURORA,
+    FX_MODE_DJ,
+    FX_MODE_CHUNCHUN,
+    FX_MODE_FIRE,
+    FX_MODE_JUGGLE,
+    FX_MODE_FIREWORKS,
+    FX_MODE_HEARTBEAT,
+    FX_MODE_THEATER,
+} fx_mode_t;
+
+static fx_mode_t    s_fx_mode = FX_MODE_NONE;
+static TaskHandle_t s_fx_task = NULL;
+
+// ----- Android Fx state & config -----
+static bool s_fx_enable       = DEFAULT_ANDROID_FX_ENABLE;
+static int  s_fx_speed        = DEFAULT_ANDROID_FX_SPEED;
+static int  s_fx_width        = DEFAULT_ANDROID_FX_WIDTH;
+static int  s_fx_color_fx_hue = DEFAULT_ANDROID_FX_COLOR_FX_HUE;
+static int  s_fx_color_bg_hue = DEFAULT_ANDROID_FX_COLOR_BG_HUE;
+
+typedef struct {
+    int head;
+    int length;
+    int dir_len;
+} android_fx_state_t;
+
+static android_fx_state_t s_android_state = {
+    .head    = 0,
+    .length  = 5,
+    .dir_len = 1,
+};
+
+// ----- Aurora Fx state & config -----
+static bool s_aurora_enable      = DEFAULT_AURORA_FX_ENABLE;
+static int  s_aurora_speed       = DEFAULT_AURORA_FX_SPEED;      // 0–255
+static int  s_aurora_intensity   = DEFAULT_AURORA_FX_INTENSITY;  // 0–255
+static int  s_aurora_color1_hue  = DEFAULT_AURORA_FX_COLOR1_HUE; // Hue 0–360
+static int  s_aurora_color2_hue  = DEFAULT_AURORA_FX_COLOR2_HUE;
+static int  s_aurora_color3_hue  = DEFAULT_AURORA_FX_COLOR3_HUE;
+
+typedef struct {
+    uint32_t t;   // frame counter
+} aurora_fx_state_t;
+
+static aurora_fx_state_t s_aurora_state = {
+    .t = 0,
+};
+
+// ----- DJ Fx state & config -----
+static bool s_dj_enable = DEFAULT_DJ_FX_ENABLE;
+static int  s_dj_speed  = DEFAULT_DJ_FX_SPEED;
+
+typedef struct {
+    uint32_t t;    // frame counter
+    uint8_t  hue;  // hue xoay màu kiểu WLED
+} dj_fx_state_t;
+
+static dj_fx_state_t s_dj_state = {
+    .t   = 0,
+    .hue = 0,
+};
+
+static uint8_t dj_buf_r[512];
+static uint8_t dj_buf_g[512];
+static uint8_t dj_buf_b[512];
+
+// ----- Chunchun Fx state & config -----
+static bool s_chunchun_enable         = DEFAULT_CHUNCHUN_FX_ENABLE;
+static int  s_chunchun_speed          = DEFAULT_CHUNCHUN_FX_SPEED;
+static int  s_chunchun_gap_size       = DEFAULT_CHUNCHUN_FX_GAP;
+static int  s_chunchun_color_fx_hue   = DEFAULT_CHUNCHUN_FX_COLOR_FX_HUE;
+static int  s_chunchun_color_bg_hue   = DEFAULT_CHUNCHUN_FX_COLOR_BG_HUE;
+
+typedef struct {
+    uint32_t t;      // frame counter
+    int      offset; // offset chạy pattern
+} chunchun_fx_state_t;
+
+static chunchun_fx_state_t s_chunchun_state = {
+    .t      = 0,
+    .offset = 0,
+};
+
+static uint8_t chunchun_buf_r[512];
+static uint8_t chunchun_buf_g[512];
+static uint8_t chunchun_buf_b[512];
+
+// ----- Fire2012 Fx state & config -----
+static bool s_fire_enable    = DEFAULT_FIRE_FX_ENABLE;
+static int  s_fire_speed     = DEFAULT_FIRE_FX_SPEED;      // 0..255
+static int  s_fire_intensity = DEFAULT_FIRE_FX_INTENSITY;  // 0..255
+
+typedef struct {
+    uint32_t t;   // frame counter, nếu sau này muốn sync timeline
+} fire_fx_state_t;
+
+static fire_fx_state_t s_fire_state = {
+    .t = 0,
+};
+
+// Mảng "nhiệt" mỗi LED (giống Fire2012 gốc)
+static uint8_t fire_heat[512];
+
+// ---- helper random 8-bit ----
+static inline uint8_t rand8_simple(void)
+{
+    return (uint8_t)(esp_random() & 0xFF);
+}
+
+// random 0..max_inclusive
+static inline uint8_t rand8_bounded(uint8_t max_inclusive)
+{
+    if (max_inclusive == 0) {
+        return 0;
+    }
+    return (uint8_t)(esp_random() % (max_inclusive + 1));
+}
+
+// Map nhiệt 0..255 -> màu lửa (đỏ → vàng → trắng)
+static void fire_heat_to_rgb(uint8_t temperature,
+                             uint8_t *r, uint8_t *g, uint8_t *b)
+{
+    // Giống kiểu Fire2012 (FastLED)
+    uint8_t t192     = (uint16_t)temperature * 191 / 255;  // 0..191
+    uint8_t heatramp = (t192 & 0x3F) << 2;                 // 0..252
+
+    if (t192 > 0x80) {
+        // vùng nóng nhất: trắng ngả vàng
+        *r = 255;
+        *g = 255;
+        *b = heatramp;
+    } else if (t192 > 0x40) {
+        // trung gian: vàng/cam
+        *r = 255;
+        *g = heatramp;
+        *b = 0;
+    } else {
+        // thấp: đỏ
+        *r = heatramp;
+        *g = 0;
+        *b = 0;
+    }
+}
+
+// ----- Juggle Fx state & config -----
+static bool s_juggle_enable = DEFAULT_JUGGLE_FX_ENABLE;
+static int  s_juggle_speed  = DEFAULT_JUGGLE_FX_SPEED;
+
+typedef struct {
+    uint32_t t;   // frame counter
+} juggle_fx_state_t;
+
+static juggle_fx_state_t s_juggle_state = {
+    .t = 0,
+};
+
+// Buffer RGB riêng cho Juggle (để fade trail kiểu WLED)
+static uint8_t juggle_buf_r[512];
+static uint8_t juggle_buf_g[512];
+static uint8_t juggle_buf_b[512];
+
+// ----- Fireworks 1D Fx state & config -----
+#define FIREWORKS_MAX_LEDS  512
+
+static bool s_fireworks_enable    = DEFAULT_FIREWORKS_FX_ENABLE;
+static int  s_fireworks_speed     = DEFAULT_FIREWORKS_FX_SPEED;      // map -> gravitySlider
+static int  s_fireworks_intensity = DEFAULT_FIREWORKS_FX_INTENSITY;  // map -> firingSideSlider
+
+// === Struct Spark giống bản Arduino/FastLED ===
+typedef struct {
+    float   pos;
+    float   posX;
+    float   vel;
+    float   velX;
+    float   col;
+    uint8_t colIndex;
+} fw_spark_t;
+
+#define FW_MAX_SPARKS  40
+
+static fw_spark_t fw_sparks[FW_MAX_SPARKS];
+static fw_spark_t *fw_flare = &fw_sparks[0];
+
+static uint8_t  fw_fx_state       = 0;     // fxState trong Arduino
+static float    fw_gravity        = 0.0f;
+static float    fw_dying_gravity  = 0.0f;
+static uint16_t fw_rows           = 0;     // = số LED (strip length)
+static uint8_t  fw_active_sparks  = 0;     // numSparks mỗi lần nổ
+
+// 2 "slider" clone từ Arduino
+static uint8_t fw_gravity_slider     = 125;  // gravitySlider (0–255)
+static uint8_t fw_firing_side_slider = 125;  // firingSideSlider (0–255)
+
+// Buffer màu để cộng dồn như FastLED leds[idx] += ...
+static uint8_t fw_buf_r[FIREWORKS_MAX_LEDS];
+static uint8_t fw_buf_g[FIREWORKS_MAX_LEDS];
+static uint8_t fw_buf_b[FIREWORKS_MAX_LEDS];
+
+// State tổng
+typedef struct {
+    bool initialized;
+} fireworks_fx_state_t;
+
+static fireworks_fx_state_t s_fireworks_state = {
+    .initialized = false,
+};
+
+// ----- Heartbeat Fx state & config -----
+static bool s_heartbeat_enable    = DEFAULT_HEARTBEAT_FX_ENABLE;
+static int  s_heartbeat_speed     = DEFAULT_HEARTBEAT_FX_SPEED;      // 0..255 (fxSpeed)
+static int  s_heartbeat_intensity = DEFAULT_HEARTBEAT_FX_INTENSITY;  // 0..255 (fxIntensity)
+static int  s_heartbeat_color_fx_hue = DEFAULT_HEARTBEAT_FX_COLOR_FX_HUE;
+static int  s_heartbeat_color_bg_hue = DEFAULT_HEARTBEAT_FX_COLOR_BG_HUE;
+
+typedef struct {
+    uint16_t aux1;      // giống hb_aux1: 16-bit brightness
+    uint8_t  aux0;      // giống hb_aux0: flag nhịp thứ hai
+    uint32_t step_ms;   // giống hb_step: mốc thời gian bắt đầu beat (ms)
+} heartbeat_fx_state_t;
+
+static heartbeat_fx_state_t s_heartbeat_state = {
+    .aux1    = 0,
+    .aux0    = 0,
+    .step_ms = 0,
+};
+
+
+// ----- Theater Fx state & config -----
+static bool s_theater_enable = DEFAULT_THEATER_FX_ENABLE;
+static int  s_theater_speed  = DEFAULT_THEATER_FX_SPEED;  // 0..255
+static int  s_theater_gap    = DEFAULT_THEATER_FX_GAP;    // 0..255
+
+typedef struct {
+    uint32_t t;      // frame counter
+    uint16_t phase;  // offset chạy pattern
+} theater_fx_state_t;
+
+static theater_fx_state_t s_theater_state = {
+    .t     = 0,
+    .phase = 0,
+};
+
+// ----- HSV → RGB (dùng chung) -----
+static void hsv_to_rgb(uint16_t h, uint8_t s, uint8_t v,
+                       uint8_t *r, uint8_t *g, uint8_t *b)
+{
+    // h: 0–360, s:0–100, v:0–100
+    float hf = (float)h / 60.0f;
+    int   i  = (int)hf;
+    float f  = hf - i;
+    float pv = v * (100 - s) / 100.0f;
+    float qv = v * (100 - s * f) / 100.0f;
+    float tv = v * (100 - s * (1 - f)) / 100.0f;
+
+    float rf = 0, gf = 0, bf = 0;
+    switch (i) {
+        default:
+        case 0: rf = v;  gf = tv; bf = pv; break;
+        case 1: rf = qv; gf = v;  bf = pv; break;
+        case 2: rf = pv; gf = v;  bf = tv; break;
+        case 3: rf = pv; gf = qv; bf = v;  break;
+        case 4: rf = tv; gf = pv; bf = v;  break;
+        case 5: rf = v;  gf = pv; bf = qv; break;
+    }
+
+    *r = (uint8_t)(rf * 2.55f);
+    *g = (uint8_t)(gf * 2.55f);
+    *b = (uint8_t)(bf * 2.55f);
+}
+
+static inline uint8_t lerp_u8(uint8_t a, uint8_t b, float t)
+{
+    if (t < 0) t = 0;
+    if (t > 1) t = 1;
+    return (uint8_t)(a + (b - a) * t);
+}
+
+// ----- helper: cộng bão hòa 8-bit -----
+static inline uint8_t add_saturate_u8(uint8_t a, uint8_t b)
+{
+    uint16_t s = (uint16_t)a + (uint16_t)b;
+    return (s > 255) ? 255 : (uint8_t)s;
+}
+
+// ----- Android Fx: 1 frame, trả về delay -----
+static uint32_t android_fx_step(android_fx_state_t *st)
+{
+    if (!st) return 50;
+
+    uint32_t led_count = ws2812_led_get_count();
+    if (led_count == 0) return 50;
+
+    // Map width (0–255) ra [min_len..max_len]
+    const int min_len = 3;
+    const int max_len = led_count / 2;
+    int base_len = min_len + (s_fx_width * (max_len - min_len) / 255);
+
+    // Độ "nhấp nhô" chiều dài theo speed
+    int len_step = 1 + s_fx_speed / 64;  // 1..4
+
+    st->length += st->dir_len * len_step;
+    if (st->length > (base_len + max_len) / 2) {
+        st->length = (base_len + max_len) / 2;
+        st->dir_len = -1;
+    } else if (st->length < (base_len + min_len) / 2) {
+        st->length = (base_len + min_len) / 2;
+        st->dir_len = 1;
+    }
+
+    // Tính màu Fx / Bg từ Hue + dùng brightness hiện tại (g_value)
+    uint8_t fx_r, fx_g, fx_b;
+    uint8_t bg_r, bg_g, bg_b;
+
+    hsv_to_rgb(s_fx_color_fx_hue,
+               100,
+               g_value,   // 0–100
+               &fx_r, &fx_g, &fx_b);
+
+    uint8_t bg_v = g_value / 4; // nền mờ hơn
+    hsv_to_rgb(s_fx_color_bg_hue,
+               100,
+               bg_v,
+               &bg_r, &bg_g, &bg_b);
+
+    // 1) Fill nền
+    for (uint32_t i = 0; i < led_count; i++) {
+        ws2812_led_set_pixel(i, bg_r, bg_g, bg_b);
+    }
+
+    // 2) Vẽ đoạn sáng chạy
+    for (int i = 0; i < st->length; i++) {
+        uint32_t idx = (st->head + i) % led_count;
+        ws2812_led_set_pixel(idx, fx_r, fx_g, fx_b);
+    }
+
+    // 3) Cập nhật vị trí head
+    st->head++;
+    if (st->head >= (int)led_count) {
+        st->head = 0;
+    }
+
+    // 4) Refresh
+    ws2812_led_refresh();
+
+    // 5) Delay theo speed
+    uint32_t delay_ms = 80 - (s_fx_speed * 70 / 255);
+    if (delay_ms < 10) delay_ms = 10;
+    return delay_ms;
+}
+
+
+// ----- Aurora Fx: 1 frame, trả về delay -----
+static uint32_t aurora_fx_step(aurora_fx_state_t *st)
+{
+    if (!st) return 50;
+
+    uint32_t led_count = ws2812_led_get_count();
+    if (led_count == 0) return 50;
+
+    // Brightness chung từ light (0–100)
+    float base_brightness = g_value / 100.0f;                // 0..1
+    float inten_scale     = 0.3f + 0.7f * (s_aurora_intensity / 255.0f);
+    float brightness      = base_brightness * inten_scale;   // 0..1
+
+    // Convert 3 màu hue -> RGB với brightness tương ứng
+    uint8_t c1r, c1g, c1b;
+    uint8_t c2r, c2g, c2b;
+    uint8_t c3r, c3g, c3b;
+
+    uint8_t v = (uint8_t)(brightness * 100.0f); // hsv v: 0–100
+    hsv_to_rgb(s_aurora_color1_hue, 100, v, &c1r, &c1g, &c1b);
+    hsv_to_rgb(s_aurora_color2_hue, 100, v, &c2r, &c2g, &c2b);
+    hsv_to_rgb(s_aurora_color3_hue, 100, v, &c3r, &c3g, &c3b);
+
+    // Offset theo thời gian & speed
+    float speed_norm = (s_aurora_speed / 255.0f);      // 0..1
+    float step = 0.002f + 0.02f * speed_norm;          // tốc độ chảy
+    float offset = st->t * step;
+
+    for (uint32_t i = 0; i < led_count; i++) {
+        float pos = (float)i / (float)(led_count ? led_count : 1); // 0..1
+        float x   = pos + offset;
+        x -= (int)x;       // wrap [0..1)
+
+        uint8_t r, g, b;
+        if (x < (1.0f/3.0f)) {
+            // C1 -> C2
+            float t = x * 3.0f;
+            r = lerp_u8(c1r, c2r, t);
+            g = lerp_u8(c1g, c2g, t);
+            b = lerp_u8(c1b, c2b, t);
+        } else if (x < (2.0f/3.0f)) {
+            // C2 -> C3
+            float t = (x - 1.0f/3.0f) * 3.0f;
+            r = lerp_u8(c2r, c3r, t);
+            g = lerp_u8(c2g, c3g, t);
+            b = lerp_u8(c2b, c3b, t);
+        } else {
+            // C3 -> C1
+            float t = (x - 2.0f/3.0f) * 3.0f;
+            r = lerp_u8(c3r, c1r, t);
+            g = lerp_u8(c3g, c1g, t);
+            b = lerp_u8(c3b, c1b, t);
+        }
+
+        ws2812_led_set_pixel(i, r, g, b);
+    }
+
+    ws2812_led_refresh();
+    st->t++;
+
+    uint32_t delay_ms = 80 - (s_aurora_speed * 70 / 255);
+    if (delay_ms < 10) delay_ms = 10;
+    return delay_ms;
+}
+
+// DJ Light: màu xoay hue, dịch từ giữa ra 2 bên (no-audio)
+static uint32_t dj_fx_step(dj_fx_state_t *st)
+{
+    uint32_t count = ws2812_led_get_count();
+    if (count == 0) return 50;
+    if (count > 512) count = 512;   // tránh tràn buffer
+
+    int mid = count / 2;
+
+    // ===== 1) Tính màu mới cho pixel giữa (giữ nguyên style anh đang xài) =====
+    uint8_t spd = (uint8_t)s_dj_speed;      // 0..255
+    uint8_t hue_step = 4 + (spd >> 4);      // speed càng lớn -> hue đổi nhanh
+    st->hue = (uint8_t)(st->hue + hue_step);
+
+    uint8_t v = (uint8_t)g_value;           // g_value: 0..100
+    if (v < 5) v = 5;
+
+    uint8_t r_mid, g_mid, b_mid;
+    hsv_to_rgb(st->hue, 100, v, &r_mid, &g_mid, &b_mid);
+
+    // Giảm độ sáng ở tâm chút cho đỡ chói (fadeToBlackBy ~ 40)
+    uint8_t fade_mid = 40; // 0–255, càng lớn càng tối
+    r_mid = (uint8_t)(r_mid * (255 - fade_mid) / 255);
+    g_mid = (uint8_t)(g_mid * (255 - fade_mid) / 255);
+    b_mid = (uint8_t)(b_mid * (255 - fade_mid) / 255);
+
+    // ===== 2) Ghi màu mới vào tâm buffer =====
+    dj_buf_r[mid] = r_mid;
+    dj_buf_g[mid] = g_mid;
+    dj_buf_b[mid] = b_mid;
+
+    // ===== 3) DỊCH LED – ánh xạ sát 2 vòng for WLED =====
+    // Bên phải: i = count-1 .. mid+1, lấy màu từ i-1
+    for (int i = (int)count - 1; i > mid; i--) {
+        dj_buf_r[i] = dj_buf_r[i - 1];
+        dj_buf_g[i] = dj_buf_g[i - 1];
+        dj_buf_b[i] = dj_buf_b[i - 1];
+    }
+
+    // Bên trái: i = 0 .. mid-1, lấy màu từ i+1
+    for (int i = 0; i < mid; i++) {
+        dj_buf_r[i] = dj_buf_r[i + 1];
+        dj_buf_g[i] = dj_buf_g[i + 1];
+        dj_buf_b[i] = dj_buf_b[i + 1];
+    }
+
+    // ===== 4) Đẩy buffer ra LED =====
+    for (uint32_t i = 0; i < count; i++) {
+        ws2812_led_set_pixel(i, dj_buf_r[i], dj_buf_g[i], dj_buf_b[i]);
+    }
+    ws2812_led_refresh();
+
+    st->t++;
+
+    // ===== 5) Tốc độ frame theo Speed =====
+    // speed cao -> delay nhỏ -> chạy nhanh
+    uint32_t delay_ms = 15 + (uint32_t)((255 - spd) * 0.25f);  // ~15..~80ms
+    if (delay_ms < 5) delay_ms = 5;
+
+    return delay_ms;
+}
+
+// ----- Chunchun Fx: sọc Color Fx / Color Bg chạy dọc strip -----
+static uint32_t chunchun_fx_step(chunchun_fx_state_t *st)
+{
+    uint32_t count = ws2812_led_get_count();
+    if (!st || count == 0 || count <= 1) return 50;
+    if (count > 512) count = 512;  // giới hạn buffer
+
+    // 1) Fade out toàn bộ buffer (tạo trail/đuôi)
+    for (uint32_t i = 0; i < count; i++) {
+        // Fade với hệ số 254/256 (~99.2%)
+        chunchun_buf_r[i] = (chunchun_buf_r[i] * 254) >> 8;
+        chunchun_buf_g[i] = (chunchun_buf_g[i] * 254) >> 8;
+        chunchun_buf_b[i] = (chunchun_buf_b[i] * 254) >> 8;
+    }
+
+    // 2) Tính counter dựa trên thời gian và speed
+    // speed càng cao -> counter tăng nhanh -> chim bay nhanh
+    uint32_t now_us = esp_timer_get_time();  // microseconds
+    uint32_t now_ms = now_us / 1000;         // milliseconds
+    uint32_t counter = now_ms * (6 + (s_chunchun_speed >> 4));
+
+    // 3) Tính số "chim" bay dựa trên độ dài strip
+    // 2 chim + thêm 1 chim mỗi 8 LEDs
+    uint32_t numBirds = 2 + (count >> 3);
+
+    // 4) gap_size (intensity) điều khiển khoảng cách giữa các chim
+    // gap_size càng lớn -> span càng lớn -> chim càng xa nhau
+    uint32_t span = ((uint32_t)s_chunchun_gap_size << 8) / numBirds;
+
+    // 5) Vẽ từng "chim"
+    for (uint32_t i = 0; i < numBirds; i++)
+    {
+        counter -= span;
+
+        // sin16_t tạo chuyển động sine từ -32768 đến 32767
+        // Ta dùng sin để tạo hiệu ứng bay qua lại
+        float angle = (counter & 0xFFFF) * (3.14159265f / 32768.0f);
+        float sin_val = sinf(angle);  // -1.0 đến 1.0
+
+        // Chuyển từ [-1,1] sang [0, 1]
+        float normalized = (sin_val + 1.0f) * 0.5f;
+
+        // Ánh xạ vào vị trí LED
+        uint32_t bird = (uint32_t)(normalized * count);
+        if (bird >= count) bird = count - 1;
+
+        // 6) Tính màu cho từng chim từ palette
+        // Mỗi chim có màu khác nhau dựa trên index
+        uint16_t palette_hue = (i * 360) / numBirds;
+
+        uint8_t v = (uint8_t)g_value;   // 0..100
+        if (v < 5) v = 5;
+
+        uint8_t bird_r, bird_g, bird_b;
+        hsv_to_rgb(palette_hue, 100, v, &bird_r, &bird_g, &bird_b);
+
+        // Vẽ chim vào buffer
+        chunchun_buf_r[bird] = bird_r;
+        chunchun_buf_g[bird] = bird_g;
+        chunchun_buf_b[bird] = bird_b;
+    }
+
+    // 7) Đẩy buffer ra LED
+    for (uint32_t i = 0; i < count; i++) {
+        ws2812_led_set_pixel(i, chunchun_buf_r[i], chunchun_buf_g[i], chunchun_buf_b[i]);
+    }
+
+    ws2812_led_refresh();
+    st->t++;
+
+    // Frame time giống WLED (42ms = ~24 FPS)
+    return 42;
+}
+
+// ----- Fire2012 Fx: 1 frame, trả về delay -----
+static uint32_t fire_fx_step(fire_fx_state_t *st)
+{
+    uint32_t count = ws2812_led_get_count();
+    if (!st || count == 0) {
+        return 50;
+    }
+    if (count > 512) {
+        count = 512;   // tránh tràn mảng
+    }
+
+    // Lấy tham số từ UI
+    uint8_t spd   = (uint8_t)s_fire_speed;      // 0..255
+    uint8_t inten = (uint8_t)s_fire_intensity;  // 0..255
+
+    // Map speed/intensity -> COOLING & SPARKING kiểu WLED
+    // speed cao -> chuyển động nhanh, delay thấp
+    // intensity cao -> nhiều tia lửa hơn, nóng hơn
+    uint8_t COOLING  = 40 + (uint8_t)((255 - spd) / 5);        // ~40..91
+    uint8_t SPARKING = 50 + (uint8_t)((inten * 3) / 5);        // ~50..203
+
+    // 1) Làm nguội từng ô nhiệt
+    for (uint32_t i = 0; i < count; i++) {
+        uint16_t base   = (uint16_t)COOLING * 10 / count + 2;
+        if (base > 255) base = 255;
+        uint8_t max_cool = (uint8_t)base;
+
+        uint8_t cooldown = rand8_bounded(max_cool);  // 0..max_cool
+        if (cooldown > fire_heat[i]) {
+            fire_heat[i] = 0;
+        } else {
+            fire_heat[i] -= cooldown;
+        }
+    }
+
+    // 2) Nhiệt "trôi lên" và được làm mịn
+    for (int k = (int)count - 1; k >= 2; k--) {
+        fire_heat[k] = (uint8_t)(
+            ((int)fire_heat[k - 1] +
+             (int)fire_heat[k - 2] +
+             (int)fire_heat[k - 2]) / 3
+        );
+    }
+
+    // 3) Random tia lửa ở vùng đáy
+    if (rand8_simple() < SPARKING) {
+        uint8_t bottom = (count >= 6) ? (count / 6) : 0;  // 1/6 strip
+        uint8_t y      = rand8_bounded(bottom);           // 0..bottom
+
+        uint8_t added  = (uint8_t)(160 + rand8_bounded(95)); // ~160..255
+        uint16_t h     = (uint16_t)fire_heat[y] + added;
+        fire_heat[y]   = (h > 255) ? 255 : (uint8_t)h;
+    }
+
+    // 4) Map nhiệt -> màu và scale theo brightness g_value
+    uint8_t br = (uint8_t)g_value;   // 0..100
+    if (br > 100) br = 100;
+
+    if (!g_power) {
+        // Nếu user tắt Power thì tắt luôn lửa
+        ws2812_led_clear();
+        ws2812_led_refresh();
+        return 50;
+    }
+
+    for (uint32_t j = 0; j < count; j++) {
+        uint8_t r, g, b;
+        fire_heat_to_rgb(fire_heat[j], &r, &g, &b);
+
+        // scale theo độ sáng chung
+        r = (uint8_t)((uint16_t)r * br / 100);
+        g = (uint8_t)((uint16_t)g * br / 100);
+        b = (uint8_t)((uint16_t)b * br / 100);
+
+        ws2812_led_set_pixel(j, r, g, b);
+    }
+
+    ws2812_led_refresh();
+    st->t++;
+
+    // 5) Tốc độ frame: speed càng cao → delay càng nhỏ
+    uint32_t delay_ms = 20 + (uint32_t)(255 - spd) * 30 / 255; // ~20..50 ms
+    return delay_ms;
+}
+
+// ------ Firework 1d
+// --- helper random cho Fireworks ---
+static inline uint8_t fw_rand8(void)
+{
+    return (uint8_t)(esp_random() & 0xFF);
+}
+
+static inline uint16_t fw_rand16_bounded(uint16_t max_inclusive)
+{
+    if (max_inclusive == 0) return 0;
+    return (uint16_t)(esp_random() % (max_inclusive + 1));
+}
+
+// --- helper: saturate add 8-bit ---
+static inline uint8_t fw_add_sat_u8(uint8_t a, uint8_t b)
+{
+    uint16_t s = (uint16_t)a + (uint16_t)b;
+    return (s > 255U) ? 255U : (uint8_t)s;
+}
+
+// --- Rainbow palette kiểu RainbowColors_p (FastLED) ---
+static void fw_palette_rainbow(uint8_t idx, uint8_t *r, uint8_t *g, uint8_t *b)
+{
+    // map 0..255 -> 0..360 độ Hue, full sat, full value
+    uint16_t hue = (uint16_t)((idx * 360U) / 255U);
+    hsv_to_rgb(hue, 100, 100, r, g, b);
+}
+
+// --- blend RGB giống FastLED::blend(c1, c2, t) với t 0..255 ---
+static void fw_blend_rgb(uint8_t r1, uint8_t g1, uint8_t b1,
+                         uint8_t r2, uint8_t g2, uint8_t b2,
+                         uint8_t t,
+                         uint8_t *ro, uint8_t *go, uint8_t *bo)
+{
+    uint16_t inv = 255U - (uint16_t)t;
+    uint16_t tt  = (uint16_t)t;
+
+    *ro = (uint8_t)((r1 * inv + r2 * tt) / 255U);
+    *go = (uint8_t)((g1 * inv + g2 * tt) / 255U);
+    *bo = (uint8_t)((b1 * inv + b2 * tt) / 255U);
+}
+
+// --- Reset toàn bộ state Fireworks (giống resetEffect()) ---
+static void fireworks_reset_state(fireworks_fx_state_t *st, uint32_t count)
+{
+    (void)count;
+    if (!st) return;
+
+    st->initialized   = true;
+    fw_fx_state       = 0;
+    fw_gravity        = 0.0f;
+    fw_dying_gravity  = 0.0f;
+    fw_rows           = 0;
+    fw_active_sparks  = 0;
+
+    for (int i = 0; i < FW_MAX_SPARKS; i++) {
+        fw_sparks[i].pos      = 0.0f;
+        fw_sparks[i].posX     = 0.0f;
+        fw_sparks[i].vel      = 0.0f;
+        fw_sparks[i].velX     = 0.0f;
+        fw_sparks[i].col      = 0.0f;
+        fw_sparks[i].colIndex = 0;
+    }
+}
+
+// --- 1 frame Fireworks – clone explodingFireworksStep() ---
+static uint32_t fireworks_fx_step(fireworks_fx_state_t *st)
+{
+    uint32_t count = ws2812_led_get_count();
+    if (!st || count == 0) {
+        return 50;
+    }
+    if (count > FIREWORKS_MAX_LEDS) {
+        count = FIREWORKS_MAX_LEDS;
+    }
+
+    // Nếu tắt power/brightness thì clear và reset effect
+    if (!g_power || g_value <= 0) {
+        ws2812_led_clear();
+        ws2812_led_refresh();
+        st->initialized = false;
+        return 60;
+    }
+
+    // Init state lần đầu
+    if (!st->initialized) {
+        fireworks_reset_state(st, count);
+    }
+
+    fw_rows = (uint16_t)count;
+
+    // Map RainMaker param -> slider clone WLED
+    uint8_t gravitySlider    = (uint8_t)s_fireworks_speed;     // 0..255
+    uint8_t firingSideSlider = (uint8_t)s_fireworks_intensity; // 0..255
+
+    fw_gravity_slider     = gravitySlider;
+    fw_firing_side_slider = firingSideSlider;
+
+    // Gravity giống Arduino:
+    // gravity = -0.0004f - (gravitySlider / 800000.0f);
+    // gravity *= rows;
+    float gravity = -0.0004f - ((float)gravitySlider / 800000.0f);
+    gravity *= (float)fw_rows;
+    fw_gravity = gravity;
+
+    // Clear buffer màu frame này (fill_solid(..., Black))
+    for (uint32_t i = 0; i < count; i++) {
+        fw_buf_r[i] = 0;
+        fw_buf_g[i] = 0;
+        fw_buf_b[i] = 0;
+    }
+
+    // ===== 1) FLARE – quả pháo bay lên (fxState < 2) =====
+    if (fw_fx_state < 2) {
+        if (fw_fx_state == 0) {
+            // init flare
+            fw_flare->pos  = 0.0f;
+            // firingSideSlider quyết định bắn từ trái/phải
+            fw_flare->posX = (fw_firing_side_slider > fw_rand8()) ? 1.0f : 0.0f;
+
+            unsigned peakHeight = 75U + fw_rand8() % 180U;
+            peakHeight = (peakHeight * (fw_rows - 1U)) >> 8; // scale 0..255 -> 0..rows-1
+
+            fw_flare->vel  = sqrtf(-2.0f * gravity * (float)peakHeight);
+            fw_flare->velX = 0.0f;
+
+            fw_flare->col = 255.0f;
+            fw_fx_state   = 1;
+        }
+
+        if (fw_flare->vel > 12.0f * gravity) {
+            int idx;
+            if (fw_flare->posX > 0.0f) {
+                idx = (int)fw_rows - (int)(fw_flare->pos) - 1;
+            } else {
+                idx = (int)(fw_flare->pos);
+            }
+            if (idx < 0) idx = 0;
+            if (idx >= (int)fw_rows) idx = (int)fw_rows - 1;
+
+            uint8_t b = (uint8_t)fw_flare->col;
+            // leds[idx] += CRGB(b,b,b)
+            fw_buf_r[idx] = fw_add_sat_u8(fw_buf_r[idx], b);
+            fw_buf_g[idx] = fw_add_sat_u8(fw_buf_g[idx], b);
+            fw_buf_b[idx] = fw_add_sat_u8(fw_buf_b[idx], b);
+
+            fw_flare->pos += fw_flare->vel;
+            if (fw_flare->pos < 0.0f) fw_flare->pos = 0.0f;
+            if (fw_flare->pos > (float)(fw_rows - 1U)) fw_flare->pos = (float)(fw_rows - 1U);
+
+            fw_flare->vel += gravity;
+
+            fw_flare->col -= 2.0f;
+            if (fw_flare->col < 0.0f) fw_flare->col = 0.0f;
+        } else {
+            fw_fx_state = 2; // chuyển sang explode
+        }
+    }
+    // ===== 2) SPARK EXPLOSION (fxState == 2 or 3) =====
+    else if (fw_fx_state < 4) {
+
+        unsigned numSparks = (unsigned)(fw_flare->pos) + (fw_rand8() % 4U);
+        if (numSparks < 4U)            numSparks = 4U;
+        if (numSparks > FW_MAX_SPARKS) numSparks = FW_MAX_SPARKS;
+        fw_active_sparks = (uint8_t)numSparks;
+
+        if (fw_fx_state == 2) {
+            for (unsigned i = 1; i < numSparks; i++) {
+                fw_sparks[i].pos  = fw_flare->pos;
+                fw_sparks[i].posX = fw_flare->posX;
+
+                // vel = (random16(20001)/10000.0f) - 0.9f;
+                uint16_t rv = fw_rand16_bounded(20000U); // 0..20000
+                fw_sparks[i].vel = ((float)rv / 10000.0f) - 0.9f;
+
+                if (fw_rows < 32U) {
+                    fw_sparks[i].vel *= 0.5f;
+                }
+
+                fw_sparks[i].velX     = 0.0f;
+                fw_sparks[i].col      = 345.0f;
+                fw_sparks[i].colIndex = fw_rand8();
+
+                fw_sparks[i].vel *= (fw_flare->pos / (float)fw_rows);
+                fw_sparks[i].vel *= (-gravity * 50.0f);
+            }
+
+            fw_dying_gravity = gravity / 2.0f;
+            fw_fx_state      = 3;
+        }
+
+        if (fw_sparks[1].col > 4.0f) {
+            for (unsigned i = 1; i < fw_active_sparks; i++) {
+                fw_sparks[i].pos += fw_sparks[i].vel;
+                fw_sparks[i].vel += fw_dying_gravity;
+
+                if (fw_sparks[i].col > 3.0f) {
+                    fw_sparks[i].col -= 4.0f;
+                }
+
+                if (fw_sparks[i].pos > 0.0f && fw_sparks[i].pos < (float)fw_rows) {
+                    int idx;
+                    if (fw_sparks[i].posX > 0.0f) {
+                        idx = (int)fw_rows - (int)(fw_sparks[i].pos) - 1;
+                    } else {
+                        idx = (int)(fw_sparks[i].pos);
+                    }
+                    if (idx < 0 || idx >= (int)fw_rows) continue;
+
+                    unsigned prog = (unsigned)(fw_sparks[i].col);
+
+                    uint8_t sp_r, sp_g, sp_b;
+                    fw_palette_rainbow(fw_sparks[i].colIndex, &sp_r, &sp_g, &sp_b);
+
+                    uint8_t c_r = 0, c_g = 0, c_b = 0;
+
+                    if (prog > 300U) {
+                        uint16_t tt = (uint16_t)((prog - 300U) * 5U);
+                        if (tt > 255U) tt = 255U;
+                        uint8_t t = (uint8_t)tt;
+
+                        // blend(WHITE, spColor, t)
+                        fw_blend_rgb(255, 255, 255,
+                                     sp_r, sp_g, sp_b,
+                                     t,
+                                     &c_r, &c_g, &c_b);
+                    } else if (prog > 45U) {
+                        uint16_t tt = (uint16_t)(prog - 45U);
+                        if (tt > 255U) tt = 255U;
+                        uint8_t t = (uint8_t)tt;
+
+                        // blend(spColor, BLACK, t)
+                        fw_blend_rgb(sp_r, sp_g, sp_b,
+                                     0, 0, 0,
+                                     t,
+                                     &c_r, &c_g, &c_b);
+                    } else {
+                        // prog <= 45 -> màu đen
+                        c_r = c_g = c_b = 0;
+                    }
+
+                    // leds[idx] += c;
+                    fw_buf_r[idx] = fw_add_sat_u8(fw_buf_r[idx], c_r);
+                    fw_buf_g[idx] = fw_add_sat_u8(fw_buf_g[idx], c_g);
+                    fw_buf_b[idx] = fw_add_sat_u8(fw_buf_b[idx], c_b);
+                }
+            }
+
+            fw_dying_gravity *= 0.8f;
+        } else {
+            // hết pháo -> vào phase "chờ"
+            fw_fx_state = 6 + (fw_rand8() % 10U);
+        }
+    }
+    // ===== 3) Thời gian chờ giữa 2 lần bắn (fxState >= 4) =====
+    else {
+        if (fw_fx_state > 0) {
+            fw_fx_state--;
+        }
+        if (fw_fx_state < 4) {
+            fw_fx_state = 0;
+        }
+    }
+
+    // ===== 4) Đẩy buffer ra strip + scale theo global brightness =====
+    uint8_t v_global = (uint8_t)g_value; // 0..100
+    if (v_global > 100U) v_global = 100U;
+
+    for (uint32_t i = 0; i < count; i++) {
+        uint16_t r = (uint16_t)fw_buf_r[i] * v_global / 100U;
+        uint16_t g = (uint16_t)fw_buf_g[i] * v_global / 100U;
+        uint16_t b = (uint16_t)fw_buf_b[i] * v_global / 100U;
+
+        if (r > 255U) r = 255U;
+        if (g > 255U) g = 255U;
+        if (b > 255U) b = 255U;
+
+        ws2812_led_set_pixel(i, (uint8_t)r, (uint8_t)g, (uint8_t)b);
+    }
+    ws2812_led_refresh();
+
+    // ===== 5) Tốc độ frame: giống style cũ, speed cao → delay nhỏ =====
+    uint8_t spd_param = (uint8_t)s_fireworks_speed;
+    uint32_t delay_ms = 16U + (uint32_t)(255U - spd_param) * 24U / 255U; // ~16..40ms
+    if (delay_ms < 8U) delay_ms = 8U;
+
+    return delay_ms;
+}
+
+
+// ----- Juggle Fx (gần giống WLED Juggle) -----
+static uint32_t juggle_fx_step(juggle_fx_state_t *st)
+{
+    uint32_t count = ws2812_led_get_count();
+    if (!st || count == 0 || count <= 1) {
+        return 50;
+    }
+    if (count > 512) {
+        count = 512; // tránh tràn buffer
+    }
+
+    // 1) Fade toàn bộ buffer để tạo trail (tung hứng có đuôi mềm)
+    for (uint32_t i = 0; i < count; i++) {
+        // ~98% mỗi frame
+        juggle_buf_r[i] = (juggle_buf_r[i] * 250) >> 8;
+        juggle_buf_g[i] = (juggle_buf_g[i] * 250) >> 8;
+        juggle_buf_b[i] = (juggle_buf_b[i] * 250) >> 8;
+    }
+
+    const uint8_t numDots = 8;   // giống WLED: 8 "bóng"
+
+    // 2) Map speed (0..255) -> tốc độ góc
+    uint8_t spd = (uint8_t)s_juggle_speed;
+    // speed càng lớn -> chạy nhanh hơn
+    float base_speed = 0.03f + (float)spd * 0.20f / 255.0f; // ~0.03..0.23 rad/frame
+
+    // 3) Dùng sáng/saturation từ global
+    uint8_t v = (uint8_t)g_value;       // 0..100
+    if (v < 5) v = 5;
+    uint8_t sat = (uint8_t)g_saturation; // 0..100
+
+    for (uint8_t i = 0; i < numDots; i++) {
+        // Mỗi dot có tốc độ khác nhau (i+1) lần base_speed -> cảm giác "juggle"
+        float phase   = (float)st->t * base_speed * (float)(i + 1);
+        float sin_val = sinf(phase);                 // -1..1
+        float norm    = (sin_val + 1.0f) * 0.5f;     // 0..1
+
+        uint32_t idx = (uint32_t)(norm * (float)(count - 1) + 0.5f);
+        if (idx >= count) idx = count - 1;
+
+        // Hue: offset quanh vòng màu theo index dot, giống palette rainbow
+        uint16_t hue = (uint16_t)((g_hue + (i * 360) / numDots) % 360);
+
+        uint8_t r, g, b;
+        hsv_to_rgb(hue, sat, v, &r, &g, &b);
+
+        // Cộng thêm vào buffer (saturate) để dot sáng hơn nền fade
+        juggle_buf_r[idx] = add_saturate_u8(juggle_buf_r[idx], r);
+        juggle_buf_g[idx] = add_saturate_u8(juggle_buf_g[idx], g);
+        juggle_buf_b[idx] = add_saturate_u8(juggle_buf_b[idx], b);
+    }
+
+    // 4) Đẩy buffer ra LED
+    for (uint32_t i = 0; i < count; i++) {
+        ws2812_led_set_pixel(i, juggle_buf_r[i], juggle_buf_g[i], juggle_buf_b[i]);
+    }
+    ws2812_led_refresh();
+
+    st->t++;
+
+    // Frame time: speed càng lớn -> delay nhỏ
+    uint32_t delay_ms = 15 + (uint32_t)(255 - spd) * 35 / 255; // ≈15..50ms
+    return delay_ms;
+}
+
+// ----- Heartbeat Fx: mô phỏng nhịp tim WLED (2 nhịp nhanh rồi nghỉ) -----
+static uint32_t heartbeat_fx_step(heartbeat_fx_state_t *st)
+{
+    if (st == NULL) {
+        return 20;
+    }
+
+    uint32_t count = ws2812_led_get_count();
+    if (count == 0) {
+        return 20;
+    }
+
+    // Nếu tắt power hoặc brightness = 0 thì clear là đủ
+    if (!g_power || g_value <= 0) {
+        ws2812_led_clear();
+        ws2812_led_refresh();
+        return 20;
+    }
+
+    // Thời gian hiện tại (ms), tương đương millis()
+    uint32_t now_ms = (uint32_t)(esp_timer_get_time() / 1000ULL);
+
+    // Init lần đầu: giống hb_step = millis(), hb_aux1 = 0xFFFF
+    if (st->step_ms == 0) {
+        st->step_ms = now_ms;
+        st->aux1    = 0xFFFF;
+        st->aux0    = 0;
+    }
+
+    // ==== 1) Tính nhịp tim từ speed (fxSpeed) ====
+    // WLED: bpm = 40 + (SEGMENT.speed >> 3);
+    uint8_t speed_u8 = (uint8_t)s_heartbeat_speed; // 0..255
+    uint16_t bpm = 40U + (speed_u8 >> 3);          // với 125 -> ~55 bpm
+    if (bpm == 0) bpm = 1;                         // tránh chia 0
+
+    uint32_t msPerBeat  = 60000UL / bpm;
+    uint32_t secondBeat = msPerBeat / 3U;          // nhịp thứ 2 nhanh sau nhịp đầu
+
+    uint32_t beatTimer = now_ms - st->step_ms;
+
+    // ==== 2) Giảm dần brightness theo intensity (fxIntensity) ====
+    // WLED: bri_lower = bri_lower * 2042 / (2048 + intensity);
+    uint32_t bri_lower = st->aux1;
+    uint32_t inten_u32 = (uint32_t)(uint8_t)s_heartbeat_intensity; // 0..255
+
+    bri_lower = bri_lower * 2042UL / (2048UL + inten_u32);
+    if (bri_lower > 0xFFFFUL) bri_lower = 0xFFFFUL;
+    st->aux1 = (uint16_t)bri_lower;
+
+    // ==== 3) Nhịp thứ hai (double beat) ====
+    if ((beatTimer > secondBeat) && !st->aux0) {
+        st->aux1 = 0xFFFF;  // full brightness cho beat thứ hai
+        st->aux0 = 1;
+    }
+
+    // ==== 4) Reset lại nhịp tim khi hết chu kỳ ====
+    if (beatTimer > msPerBeat) {
+        st->aux1    = 0xFFFF;    // full brightness nhịp mới
+        st->aux0    = 0;
+        st->step_ms = now_ms;
+    }
+
+    // ==== 5) Tính hệ số blend 0..255 từ aux1 ====
+    // WLED: uint8_t amount = 255 - (SEGENV.aux1 >> 8);
+    uint8_t blendAmount = (uint8_t)(255U - (st->aux1 >> 8));
+
+    // ==== 6) Tính 2 màu FX & BG theo Hue (thay cho COLOR_FX/COLOR_BG cố định) ====
+    uint8_t fx_r, fx_g, fx_b;
+    uint8_t bg_r, bg_g, bg_b;
+
+    // Global brightness 0..100
+    uint8_t v_global = (uint8_t)g_value;
+    if (v_global > 100U) v_global = 100U;
+
+    // Màu nhịp tim (foreground)
+    hsv_to_rgb((uint16_t)s_heartbeat_color_fx_hue,
+               (uint8_t)g_saturation,
+               v_global,
+               &fx_r, &fx_g, &fx_b);
+
+    // Màu nền (background)
+    hsv_to_rgb((uint16_t)s_heartbeat_color_bg_hue,
+               (uint8_t)g_saturation,
+               v_global,
+               &bg_r, &bg_g, &bg_b);
+
+    // ==== 7) Blend giống FastLED: blend(COLOR_FX, COLOR_BG, blendAmount) ====
+    // amount=0 -> FX, amount=255 -> BG
+    uint8_t mix = blendAmount;
+    uint8_t inv = (uint8_t)(255U - mix);
+
+    uint8_t r = (uint8_t)(((uint16_t)fx_r * inv + (uint16_t)bg_r * mix) / 255U);
+    uint8_t g = (uint8_t)(((uint16_t)fx_g * inv + (uint16_t)bg_g * mix) / 255U);
+    uint8_t b = (uint8_t)(((uint16_t)fx_b * inv + (uint16_t)bg_b * mix) / 255U);
+
+    // Đẩy ra toàn bộ strip
+    for (uint32_t i = 0; i < count; i++) {
+        ws2812_led_set_pixel(i, r, g, b);
+    }
+    ws2812_led_refresh();
+
+    // FRAMETIME ~ 20ms ~ 50fps (giống delay(20) bên Arduino)
+    return 20U;
+}
+
+
+// ----- Theater Fx: nền đen, bóng sáng chạy theo gap -----
+// ----- Theater Rainbow Fx (WLED running() mapping) -----
+// ----- Theater Fx: 1 bóng chạy, khoảng cách co giãn theo gap_size -----
+// ----- Theater Fx: 1 bóng chạy kiểu Theater Chase WLED (gap = width) -----
+static uint32_t theater_fx_step(theater_fx_state_t *st)
+{
+    if (!st) {
+        return 20;
+    }
+
+    uint32_t count = ws2812_led_get_count();
+    if (count == 0) {
+        return 20;
+    }
+
+    // Tắt sạch nếu power off hoặc brightness = 0
+    if (!g_power || g_value <= 0) {
+        ws2812_led_clear();
+        ws2812_led_refresh();
+        return 20;
+    }
+
+    // ===== 1) Đọc tham số Speed & Gap từ UI =====
+    uint8_t spd_param = (uint8_t)s_theater_speed;   // 0..255
+    uint8_t gap_param = (uint8_t)s_theater_gap;     // 0..255 (map SEGMENT.intensity)
+
+    // ===== 2) WLED-style: width = 3 + (intensity >> 4) =====
+    // intensity 0..255 -> (intensity >> 4) = 0..15
+    // => width = 3..18
+    uint8_t width = 3 + (gap_param >> 4);           // 3..18
+    if (width == 0) width = 1;
+
+    // Số LED tối giữa 2 LED sáng chỉ để debug:
+    // uint8_t off_leds = width - 1;  // 2..17
+
+    uint16_t period = width; // mỗi "chu kỳ" dài width LED
+
+    // ===== 3) Màu của bóng (rainbow), nền đen =====
+    uint8_t v_global = (uint8_t)g_value;  // brightness 0..100
+    if (v_global > 100U) v_global = 100U;
+
+    // Hue đổi từ từ theo frame để đỡ nhấp nháy
+    uint16_t h = (uint16_t)((st->t * 2U) % 360U);  // đổi 2 độ mỗi frame
+
+    uint8_t r_on, g_on, b_on;
+    hsv_to_rgb(h,
+               100,        // saturation 100% cho rainbow
+               v_global,
+               &r_on, &g_on, &b_on);
+
+    const uint8_t r_off = 0, g_off = 0, b_off = 0; // nền đen
+
+    // ===== 4) Vẽ pattern: 1 sáng + (width-1) tối, dịch bằng phase =====
+    uint16_t phase = st->phase;
+
+    for (uint32_t i = 0; i < count; i++) {
+        uint8_t r = r_off;
+        uint8_t g = g_off;
+        uint8_t b = b_off;
+
+        // Mỗi "width" LED có 1 LED sáng:
+        // gap=0   -> width=3  -> ●__●__●__
+        // gap=255 -> width=18 -> ●_________________●_________________
+        if ( ((i + phase) % period) == 0 ) {
+            r = r_on;
+            g = g_on;
+            b = b_on;
+        }
+
+        ws2812_led_set_pixel(i, r, g, b);
+    }
+    ws2812_led_refresh();
+
+    // ===== 5) Cập nhật phase & frame counter =====
+    st->t++;
+    st->phase++;
+    if (st->phase >= period) {
+        st->phase = 0;
+    }
+
+    // ===== 6) Map speed -> delay (ms) cho mượt =====
+    // speed=0   -> ~50ms
+    // speed=128 -> ~34ms
+    // speed=255 -> ~20ms
+    // uint32_t delay_ms = 20U + (uint32_t)(255U - spd_param) * 30U / 255U; // ~20..50ms
+uint32_t delay_ms = 60U + (uint32_t)(255U - spd_param) * 90U / 255U; // 60..150 ms
+    if (delay_ms < 10U) delay_ms = 10U;
+
+    return delay_ms;
+}
+
+// ----- FX Engine task duy nhất -----
+static void fx_engine_task(void *arg)
+{
+    ESP_LOGI("app_driver", "FX Engine task started");
+
+    while (1) {
+        uint32_t delay_ms = 100;
+
+        switch (s_fx_mode) {
+        case FX_MODE_ANDROID:
+            if (s_fx_enable) {
+                delay_ms = android_fx_step(&s_android_state);
+            } else {
+                s_fx_mode = FX_MODE_NONE;
+                continue;
+            }
+            break;
+
+        case FX_MODE_AURORA:
+            if (s_aurora_enable) {
+                delay_ms = aurora_fx_step(&s_aurora_state);
+            } else {
+                s_fx_mode = FX_MODE_NONE;
+                continue;
+            }
+            break;
+
+        case FX_MODE_DJ:
+            if (s_dj_enable) {
+                delay_ms = dj_fx_step(&s_dj_state);
+            } else {
+                s_fx_mode = FX_MODE_NONE;
+                continue;
+            }
+            break;
+
+            case FX_MODE_CHUNCHUN:
+                if (s_chunchun_enable) {
+                    delay_ms = chunchun_fx_step(&s_chunchun_state);
+                } else {
+                    s_fx_mode = FX_MODE_NONE;
+                    continue;
+                }
+                break;
+            case FX_MODE_FIRE:
+                if (s_fire_enable) {
+                    delay_ms = fire_fx_step(&s_fire_state);
+                } else {
+                    s_fx_mode = FX_MODE_NONE;
+                    continue;
+                }
+                break;
+            case FX_MODE_JUGGLE:
+                if (s_juggle_enable) {
+                    delay_ms = juggle_fx_step(&s_juggle_state);
+                } else {
+                    s_fx_mode = FX_MODE_NONE;
+                    continue;
+                }
+                break;
+
+            case FX_MODE_FIREWORKS:
+                if (s_fireworks_enable) {
+                    delay_ms = fireworks_fx_step(&s_fireworks_state);
+                } else {
+                    s_fx_mode = FX_MODE_NONE;
+                    continue;
+                }
+                break;
+            case FX_MODE_HEARTBEAT:
+                if (s_heartbeat_enable) {
+                    delay_ms = heartbeat_fx_step(&s_heartbeat_state);
+                } else {
+                    s_fx_mode = FX_MODE_NONE;
+                    continue;
+                }
+                break;
+            case FX_MODE_THEATER:
+                if (s_theater_enable) {
+                    delay_ms = theater_fx_step(&s_theater_state);
+                } else {
+                    s_fx_mode = FX_MODE_NONE;
+                    continue;
+                }
+                break;
+        case FX_MODE_NONE:
+        default:
+            // Không hiệu ứng: về chế độ "đèn thường"
+            if (g_power) {
+                ws2812_led_set_hsv(g_hue, g_saturation, g_value);
+            } else {
+                ws2812_led_clear();
+            }
+            delay_ms = 100;
+            break;
+        }
+
+        vTaskDelay(pdMS_TO_TICKS(delay_ms));
+    }
+}
+
+/* ======= Forward Declarations ======= */
+static esp_err_t app_ws2812_apply_current_color(void);
+
+/* ======= Button Callbacks ======= */
+static void push_btn_cb(void *arg)
+{
+    (void)arg;
+    app_light_set_power(!g_power);
+}
+
+static void factory_reset_trigger(void *arg)
+{
+    (void)arg;
+    esp_rmaker_factory_reset(0, REBOOT_DELAY);
+}
+
+/* ======= Init ======= */
+void app_driver_init(void)
+{
+    /* Configure push button */
+    button_config_t btn_cfg = {
+        .type = BUTTON_TYPE_GPIO,
+        .gpio_button_config = {
+            .gpio_num     = LIGHT_BUTTON_GPIO,
+            .active_level = LIGHT_BUTTON_ACTIVE_LEVEL,
+        },
+    };
+    button_handle_t btn_handle = iot_button_create(&btn_cfg);
+    if (btn_handle) {
+        iot_button_register_cb(btn_handle, BUTTON_SINGLE_CLICK, push_btn_cb);
+        iot_button_register_cb(btn_handle, BUTTON_LONG_PRESS_START, factory_reset_trigger);
+    }
+
+    /* WS2812 init */
+    ESP_ERROR_CHECK(ws2812_led_init());
+
+    /* Apply default state */
+    ESP_ERROR_CHECK(app_light_set_power(g_power));
+    if (g_power) {
+        ESP_ERROR_CHECK(app_ws2812_apply_current_color());
+    } else {
+        ESP_ERROR_CHECK(ws2812_led_clear());
+    }
+
+    if (s_fx_task == NULL) {
+        xTaskCreate(fx_engine_task, "fx_engine", 4096, NULL, 5, &s_fx_task);
+    }
+
+}
+
+/* ======= Legacy Compatibility ======= */
+int IRAM_ATTR app_driver_set_state(bool state)
+{
+    return (int)app_light_set_power(state);
+}
+
+bool app_driver_get_state(void)
+{
+    return g_power;
+}
+
+/* ======= Core Light APIs ======= */
+esp_err_t app_light_set_power(bool power)
+{
+    if (g_power == power) {
+        return ESP_OK;
+    }
+    g_power = power;
+
+    if (g_power) {
+        /* PM Lock */
+        app_pm_lock_acquire();
+        ESP_LOGI(TAG, "Light ON (WS2812)");
+        ws2812_led_data_hold_low(false);
+        return app_ws2812_apply_current_color();
+    } else {
+        ESP_LOGI(TAG, "Light OFF (WS2812)");
+        esp_err_t err = ws2812_led_clear();
+        ws2812_led_data_hold_low(true);
+        /* PM Unlock */
+        app_pm_lock_release();
+        return err;
+    }
+}
+
+esp_err_t app_light_set(uint32_t hue, uint32_t saturation, uint32_t brightness)
+{
+    /* Validate and update state */
+    if (hue > 360) hue = 360;
+    if (saturation > 100) saturation = 100;
+    if (brightness > 100) brightness = 100;
+
+    g_hue        = (uint16_t)hue;
+    g_saturation = (uint16_t)saturation;
+    g_value = (uint16_t)brightness;
+
+    if (!g_power) {
+        return ESP_OK;
+    }
+
+    return app_ws2812_apply_current_color();
+}
+
+esp_err_t app_light_set_brightness(uint16_t brightness)
+{
+    if (brightness > 100) brightness = 100;
+    g_value = brightness;
+
+    if (!g_power) {
+        return ESP_OK;
+    }
+    return app_ws2812_apply_current_color();
+}
+
+esp_err_t app_light_set_hue(uint16_t hue)
+{
+    if (hue > 360) hue = 360;
+    g_hue = hue;
+
+    if (!g_power) {
+        return ESP_OK;
+    }
+    return app_ws2812_apply_current_color();
+}
+
+esp_err_t app_light_set_saturation(uint16_t saturation)
+{
+    if (saturation > 100) saturation = 100;
+    g_saturation = saturation;
+
+    if (!g_power) {
+        return ESP_OK;
+    }
+    return app_ws2812_apply_current_color();
+}
+
+/* ======= Internal Helper ======= */
+static esp_err_t app_ws2812_apply_current_color(void)
+{
+    /* Safety: if brightness = 0 => clear */
+    if (g_value == 0) {
+        return ws2812_led_clear();
+    }
+
+    /* Apply HSV to WS2812 strip */
+    return ws2812_led_set_hsv((uint32_t)g_hue, (uint32_t)g_saturation, (uint32_t)g_value);
+}
+
+// ================= Android Fx stub =================
+esp_err_t app_light_set_android_fx(bool enable,
+                                   int speed,
+                                   int width,
+                                   int color_fx_hue,
+                                   int color_bg_hue)
+{
+    s_fx_enable       = enable;
+    s_fx_speed        = speed;
+    s_fx_width        = width;
+    s_fx_color_fx_hue = color_fx_hue;
+    s_fx_color_bg_hue = color_bg_hue;
+
+    ESP_LOGI("app_driver", "Android Fx params: enable=%d, speed=%d, width=%d, "
+                           "color_fx=%d, color_bg=%d",
+             enable, speed, width, color_fx_hue, color_bg_hue);
+
+    if (enable) {
+        // Chọn Android làm mode hiện tại
+        s_fx_mode = FX_MODE_ANDROID;
+    } else {
+        // Nếu đang ở mode Android và tắt nó → về NONE
+        if (s_fx_mode == FX_MODE_ANDROID) {
+            s_fx_mode = FX_MODE_NONE;
+        }
+    }
+
+    return ESP_OK;
+}
+
+
+esp_err_t app_light_set_aurora_fx(bool enable,
+                                  int speed,
+                                  int intensity,
+                                  int color1_hue,
+                                  int color2_hue,
+                                  int color3_hue)
+{
+    s_aurora_enable     = enable;
+    s_aurora_speed      = speed;
+    s_aurora_intensity  = intensity;
+    s_aurora_color1_hue = color1_hue;
+    s_aurora_color2_hue = color2_hue;
+    s_aurora_color3_hue = color3_hue;
+
+    ESP_LOGI("app_driver", "Aurora Fx params: enable=%d, speed=%d, intensity=%d, "
+                           "c1=%d, c2=%d, c3=%d",
+             enable, speed, intensity, color1_hue, color2_hue, color3_hue);
+
+    if (enable) {
+        // Chọn Aurora làm mode hiện tại
+        s_fx_mode = FX_MODE_AURORA;
+    } else {
+        if (s_fx_mode == FX_MODE_AURORA) {
+            s_fx_mode = FX_MODE_NONE;
+        }
+    }
+
+    return ESP_OK;
+}
+
+esp_err_t app_light_set_dj_fx(bool enable, int speed)
+{
+    if (speed < 0)   speed = 0;
+    if (speed > 255) speed = 255;
+
+    s_dj_enable = enable;
+    s_dj_speed  = speed;
+
+    ESP_LOGI("app_driver", "DJ Fx params: enable=%d, speed=%d",
+             enable, speed);
+
+    if (enable) {
+        // Reset state & buffer khi bật DJ
+        s_dj_state.t = 0;
+
+        uint32_t count = ws2812_led_get_count();
+        if (count > 512) count = 512;  // đề phòng strip dài hơn buffer
+
+        for (uint32_t i = 0; i < count; i++) {
+            dj_buf_r[i] = 0;
+            dj_buf_g[i] = 0;
+            dj_buf_b[i] = 0;
+        }
+
+        s_fx_mode = FX_MODE_DJ;
+    } else {
+        if (s_fx_mode == FX_MODE_DJ) {
+            s_fx_mode = FX_MODE_NONE;
+        }
+    }
+
+    return ESP_OK;
+}
+
+esp_err_t app_light_set_chunchun_fx(bool enable,
+                                    int speed,
+                                    int gap_size,
+                                    int color_fx_hue,
+                                    int color_bg_hue)
+{
+    // Clamp tham số
+    if (speed < 0)   speed = 0;
+    if (speed > 255) speed = 255;
+
+    // Gap size trong WLED: intensity từ 0-255
+    if (gap_size < 0)   gap_size = 0;
+    if (gap_size > 255) gap_size = 255;
+
+    s_chunchun_enable       = enable;
+    s_chunchun_speed        = speed;
+    s_chunchun_gap_size     = gap_size;
+    s_chunchun_color_fx_hue = color_fx_hue;
+    s_chunchun_color_bg_hue = color_bg_hue;
+
+    ESP_LOGI("app_driver", "Chunchun Fx params: enable=%d, speed=%d, gap=%d, "
+                           "color_fx=%d, color_bg=%d",
+             enable, speed, gap_size, color_fx_hue, color_bg_hue);
+
+    if (enable) {
+        // Reset state và buffer khi bật
+        s_chunchun_state.t      = 0;
+        s_chunchun_state.offset = 0;
+
+        // Clear buffer
+        uint32_t count = ws2812_led_get_count();
+        if (count > 512) count = 512;
+        for (uint32_t i = 0; i < count; i++) {
+            chunchun_buf_r[i] = 0;
+            chunchun_buf_g[i] = 0;
+            chunchun_buf_b[i] = 0;
+        }
+
+        s_fx_mode = FX_MODE_CHUNCHUN;
+    } else {
+        if (s_fx_mode == FX_MODE_CHUNCHUN) {
+            s_fx_mode = FX_MODE_NONE;
+        }
+    }
+
+    return ESP_OK;
+}
+
+esp_err_t app_light_set_fire_fx(bool enable,
+                                int speed,
+                                int intensity)
+{
+    // Clamp tham số
+    if (speed < 0)      speed = 0;
+    if (speed > 255)    speed = 255;
+    if (intensity < 0)  intensity = 0;
+    if (intensity > 255) intensity = 255;
+
+    s_fire_enable    = enable;
+    s_fire_speed     = speed;
+    s_fire_intensity = intensity;
+
+    ESP_LOGI("app_driver", "Fire Fx params: enable=%d, speed=%d, intensity=%d",
+             enable, speed, intensity);
+
+    if (enable) {
+        // Reset state khi bật
+        s_fire_state.t = 0;
+        s_fx_mode      = FX_MODE_FIRE;
+    } else {
+        if (s_fx_mode == FX_MODE_FIRE) {
+            s_fx_mode = FX_MODE_NONE;
+        }
+    }
+
+    return ESP_OK;
+}
+
+esp_err_t app_light_set_juggle_fx(bool enable,
+                                  int speed)
+{
+    // Clamp tham số
+    if (speed < 0)   speed = 0;
+    if (speed > 255) speed = 255;
+
+    s_juggle_enable = enable;
+    s_juggle_speed  = speed;
+
+    ESP_LOGI("app_driver", "Juggle Fx params: enable=%d, speed=%d",
+             enable, speed);
+
+    if (enable) {
+        // Reset state khi bật
+        s_juggle_state.t = 0;
+        s_fx_mode        = FX_MODE_JUGGLE;
+    } else {
+        if (s_fx_mode == FX_MODE_JUGGLE) {
+            s_fx_mode = FX_MODE_NONE;
+        }
+    }
+
+    return ESP_OK;
+}
+
+esp_err_t app_light_set_fireworks_fx(bool enable,
+                                     int speed,
+                                     int intensity)
+{
+    // Clamp tham số
+    if (speed < 0)       speed     = 0;
+    if (speed > 255)     speed     = 255;
+    if (intensity < 0)   intensity = 0;
+    if (intensity > 255) intensity = 255;
+
+    s_fireworks_enable    = enable;
+    s_fireworks_speed     = speed;
+    s_fireworks_intensity = intensity;
+
+    ESP_LOGI("app_driver", "Fireworks Fx params: enable=%d, speed=%d, intensity=%d",
+             enable, speed, intensity);
+
+    uint32_t count = ws2812_led_get_count();
+
+    if (enable) {
+        fireworks_reset_state(&s_fireworks_state, count);
+        s_fx_mode = FX_MODE_FIREWORKS;
+    } else {
+        if (s_fx_mode == FX_MODE_FIREWORKS) {
+            s_fx_mode = FX_MODE_NONE;
+        }
+    }
+
+    return ESP_OK;
+}
+
+
+esp_err_t app_light_set_heartbeat_fx(bool enable,
+                                     int speed,
+                                     int intensity,
+                                     int color_fx_hue,
+                                     int color_bg_hue)
+{
+    // Clamp
+    if (speed < 0)      speed = 0;
+    if (speed > 255)    speed = 255;
+    if (intensity < 0)  intensity = 0;
+    if (intensity > 255) intensity = 255;
+
+    // Hue 0–360
+    if (color_fx_hue < 0)   color_fx_hue = 0;
+    if (color_fx_hue > 360) color_fx_hue = 360;
+    if (color_bg_hue < 0)   color_bg_hue = 0;
+    if (color_bg_hue > 360) color_bg_hue = 360;
+
+    s_heartbeat_enable        = enable;
+    s_heartbeat_speed         = speed;
+    s_heartbeat_intensity     = intensity;
+    s_heartbeat_color_fx_hue  = color_fx_hue;
+    s_heartbeat_color_bg_hue  = color_bg_hue;
+
+    ESP_LOGI("app_driver",
+             "Heartbeat Fx params: enable=%d, speed=%d, intensity=%d, fx_hue=%d, bg_hue=%d",
+             enable, speed, intensity, color_fx_hue, color_bg_hue);
+
+    if (enable) {
+        // Reset state & bật mode (giống khởi tạo hb_aux1, hb_aux0, hb_step)
+        s_heartbeat_state.aux1    = 0;
+        s_heartbeat_state.aux0    = 0;
+        s_heartbeat_state.step_ms = 0;   // để frame đầu tự init với now_ms
+        s_fx_mode                 = FX_MODE_HEARTBEAT;
+    } else {
+        if (s_fx_mode == FX_MODE_HEARTBEAT) {
+            s_fx_mode = FX_MODE_NONE;
+        }
+    }
+
+
+    return ESP_OK;
+}
+
+esp_err_t app_light_set_theater_fx(bool enable,
+                                   int speed,
+                                   int gap_size)
+{
+    // Clamp tham số 0..255 giống WLED
+    if (speed < 0)    speed    = 0;
+    if (speed > 255)  speed    = 255;
+    if (gap_size < 0) gap_size = 0;
+    if (gap_size > 255) gap_size = 255;
+
+    s_theater_enable = enable;
+    s_theater_speed  = speed;
+    s_theater_gap    = gap_size;
+
+    ESP_LOGI("app_driver", "Theater Fx params: enable=%d, speed=%d, gap=%d",
+             enable, speed, gap_size);
+
+    if (enable) {
+        // Reset state khi bật
+        s_theater_state.t     = 0;
+        s_theater_state.phase = 0;
+
+        s_fx_mode = FX_MODE_THEATER;
+    } else {
+        if (s_fx_mode == FX_MODE_THEATER) {
+            s_fx_mode = FX_MODE_NONE;
+        }
+    }
+
+    return ESP_OK;
+}

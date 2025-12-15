@@ -1,0 +1,1428 @@
+# ninja log v6
+172708	175654	7874334078890734	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/sha256.c.obj	f2e82f81fd6af0a4
+19318	21281	7874332544983220	esp-idf/esp_driver_spi/CMakeFiles/__idf_esp_driver_spi.dir/src/gpspi/spi_slave.c.obj	ed26155498fd2199
+107892	108979	7874333430731252	esp-idf/hal/CMakeFiles/__idf_hal.dir/gdma_hal_ahb_v1.c.obj	a231879091afcac5
+2235	4012	7874332374161461	esp-idf/esp_http_server/CMakeFiles/__idf_esp_http_server.dir/src/httpd_ws.c.obj	2692c958869b6ba6
+93741	96067	7874333289218116	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/sleep_event.c.obj	74d268c6bc6574f6
+4439	6499	7874332396190392	esp-idf/tcp_transport/CMakeFiles/__idf_tcp_transport.dir/transport_socks_proxy.c.obj	685843e778589e5a
+66043	67962	7874333012235275	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/port/hooks/lwip_default_hooks.c.obj	290a4cdad19b5e82
+736	2046	7874332359160432	esp-idf/espcoredump/CMakeFiles/__idf_espcoredump.dir/src/core_dump_common.c.obj	35c2d5096a3f79ee
+131048	132798	7874333662286268	esp-idf/esp_ringbuf/libesp_ringbuf.a	5133627a56e810ab
+85094	86562	7874333202750824	esp-idf/newlib/CMakeFiles/__idf_newlib.dir/src/stdatomic.c.obj	17ac692b7aac38e7
+41583	43326	7874332767637539	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/esp_owe.c.obj	591b311dc1c7ea7
+512	631	7874332357839641	project_elf_src_esp32c3.c	845444a0b615ca71
+238605	240053	7874334737857286	esp-idf/protocomm/CMakeFiles/__idf_protocomm.dir/src/crypto/srp6a/esp_srp.c.obj	a743bf52f6dd9495
+46163	47982	7874332813437222	esp-idf/esp_netif/CMakeFiles/__idf_esp_netif.dir/esp_netif_handlers.c.obj	7af29bb16f15d3e0
+2048	4192	7874332372290698	esp-idf/esp_http_server/CMakeFiles/__idf_esp_http_server.dir/src/httpd_sess.c.obj	6e67e9db8cdb0e2f
+512	631	7874332357839641	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/project_elf_src_esp32c3.c	845444a0b615ca71
+94160	97604	7874333293409874	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/deprecated/gdma_legacy.c.obj	796ca6626535db7d
+47734	50048	7874332829148752	esp-idf/esp_netif/CMakeFiles/__idf_esp_netif.dir/lwip/netif/esp_pbuf_ref.c.obj	121926905860020b
+184258	186675	7874334194383222	esp-idf/mbedtls/mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/x25519.c.obj	fdb9982f800fb43b
+17394	19412	7874332525740588	esp-idf/esp_driver_i2s/CMakeFiles/__idf_esp_driver_i2s.dir/i2s_pdm.c.obj	e6b49a5f6664876e
+724	1644	7874332359045193	esp-idf/espcoredump/CMakeFiles/__idf_espcoredump.dir/src/core_dump_init.c.obj	4e70a2ed3e0f6292
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_usb_serial_jtag/cmake_install.cmake	f938a352126f27ff
+58123	60261	7874332933044062	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv6/inet6.c.obj	9c6b096a5a0f4f83
+60104	62281	7874332952842829	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/bridgeif.c.obj	4b88751cf9c5e029
+477	723	7874332358775091	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_system/ld/sections.ld.in	7f545927769232a
+804	1810	7874332359850455	esp-idf/espcoredump/CMakeFiles/__idf_espcoredump.dir/src/core_dump_crc.c.obj	43d45f6db7af86e6
+109668	111049	7874333448483953	esp-idf/hal/CMakeFiles/__idf_hal.dir/spi_slave_hal.c.obj	981331fdc6348242
+53928	55976	7874332891085321	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/tcp.c.obj	cce24b23d9dd1cec
+11327	13038	7874332465068791	esp-idf/driver/CMakeFiles/__idf_driver.dir/twai/twai.c.obj	3030a81e1918d71e
+461	719	7874332358715092	esp-idf/esp_system/ld/memory.ld	740d07c0ffc06430
+461	719	7874332358715092	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_system/ld/memory.ld	740d07c0ffc06430
+187350	188240	7874334233125074	bootloader-prefix/src/bootloader-stamp/bootloader-update	c92b0c6a8de3ac3c
+249445	250256	7874334846258197	esp-idf/espressif__cbor/CMakeFiles/__idf_espressif__cbor.dir/tinycbor/src/cborparser_float.c.obj	71748491622c333d
+86990	88338	7874333221704489	esp-idf/newlib/CMakeFiles/__idf_newlib.dir/src/newlib_init.c.obj	328d8d9c0c08e520
+255058	255640	7874334902392433	esp-idf/unity/CMakeFiles/__idf_unity.dir/unity/src/unity.c.obj	a76cfe4b11d825e8
+5285	7168	7874332404653616	esp-idf/esp_adc/CMakeFiles/__idf_esp_adc.dir/adc_common.c.obj	fee4ed781959caef
+23056	26040	7874332582370499	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/port/os_xtensa.c.obj	97cf2a32a3e644ad
+58614	60564	7874332937951265	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv6/ip6.c.obj	ba3808441e72449c
+477	723	7874332358775091	esp-idf/esp_system/ld/sections.ld.in	7f545927769232a
+747	2411	7874332359270432	esp-idf/espcoredump/CMakeFiles/__idf_espcoredump.dir/src/core_dump_flash.c.obj	d419bbfbccebb55a
+7819	9200	7874332429988973	esp-idf/esp-tls/CMakeFiles/__idf_esp-tls.dir/esp-tls-crypto/esp_tls_crypto.c.obj	baaf1d3c8dada4fe
+114328	116426	7874333495088143	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/ubsan.c.obj	f317eac0115a60ee
+758	2186	7874332359390440	esp-idf/espcoredump/CMakeFiles/__idf_espcoredump.dir/src/core_dump_uart.c.obj	c9f8b5bbd4931fb7
+108839	109864	7874333440190230	esp-idf/hal/CMakeFiles/__idf_hal.dir/mpi_hal.c.obj	fe12c55e34d933b3
+63864	65533	7874332990451390	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/magic.c.obj	70439a35bf069368
+6596	8560	7874332417763881	esp-idf/esp_adc/CMakeFiles/__idf_esp_adc.dir/deprecated/esp_adc_cal_common_legacy.c.obj	e04c739b7a708caf
+121041	122726	7874333562223738	esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_wrap.c.obj	2d86019ca1e4bd45
+122883	124752	7874333580631354	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_common_loader.c.obj	1c63ee16171014dd
+251847	254285	7874334870268018	esp-idf/esp_diagnostics/CMakeFiles/__idf_esp_diagnostics.dir/src/esp_diagnostics_heap_metrics.c.obj	67cfe6073162e652
+7225	9725	7874332424066849	esp-idf/esp_adc/CMakeFiles/__idf_esp_adc.dir/adc_filter.c.obj	cc2ae42f82bdd7cf
+223260	225299	7874334584399096	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_hs_startup.c.obj	8e7720437d01c9a8
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/espressif__esp_rcp_update/cmake_install.cmake	f938a352126f27ff
+82629	85093	7874333178094234	esp-idf/cxx/CMakeFiles/__idf_cxx.dir/cxx_guards.cpp.obj	344699dad544d18b
+769	2274	7874332359500452	esp-idf/espcoredump/CMakeFiles/__idf_espcoredump.dir/src/core_dump_elf.c.obj	8ab91f37ffa87b3e
+215498	217440	7874334506787265	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/services/cte/src/ble_svc_cte.c.obj	cc116ed55a7a4bb3
+3955	4971	7874607447728508	bootloader-prefix/src/bootloader-stamp/bootloader-done	5aa3af0fd0e9be26
+7356	9142	7874332425367372	esp-idf/esp_adc/CMakeFiles/__idf_esp_adc.dir/deprecated/esp32c3/esp_adc_cal_legacy.c.obj	b827c5ce30725b7d
+221493	223949	7874334566741873	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_att_cmd.c.obj	2bda0bef216361fe
+781	2235	7874332359620449	esp-idf/espcoredump/CMakeFiles/__idf_espcoredump.dir/src/core_dump_binary.c.obj	20e1ed377fc87343
+110319	111477	7874333455001741	esp-idf/hal/CMakeFiles/__idf_hal.dir/xt_wdt_hal.c.obj	8552925455d363ad
+118290	120378	7874333534705661	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/soc/esp32c3/system_internal.c.obj	47c16164e7a233d4
+1811	4241	7874332369914452	esp-idf/esp_http_server/CMakeFiles/__idf_esp_http_server.dir/src/httpd_parse.c.obj	46cb3d6060f03afe
+7522	10755	7874332427032928	esp-idf/esp-tls/CMakeFiles/__idf_esp-tls.dir/esp_tls.c.obj	458f79beeb7cfd
+126183	127416	7874333613640629	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/esp32c3/esp_efuse_rtc_calib.c.obj	f23939b103eb94e7
+6085	7522	7874332412656833	esp-idf/esp_adc/CMakeFiles/__idf_esp_adc.dir/adc_cali.c.obj	ccb0bef71fdcbf49
+115061	117137	7874333502416398	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/task_wdt/task_wdt_impl_timergroup.c.obj	cd68235ded245ef7
+46564	47838	7874332817438898	esp-idf/esp_netif/CMakeFiles/__idf_esp_netif.dir/esp_netif_defaults.c.obj	25926fc8236bb145
+245456	247490	7874334806370942	esp-idf/espressif__network_provisioning/CMakeFiles/__idf_espressif__network_provisioning.dir/src/manager.c.obj	4ef0ac9785543a51
+793	1348	7874332359730455	esp-idf/espcoredump/CMakeFiles/__idf_espcoredump.dir/src/core_dump_sha.c.obj	ce1fb8d5c0d4c469
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_app_format/cmake_install.cmake	f938a352126f27ff
+39301	41583	7874332744822066	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/wps/wps_enrollee.c.obj	d98d55658e29cfad
+84334	85764	7874333195147096	esp-idf/newlib/CMakeFiles/__idf_newlib.dir/src/assert.c.obj	a0005e5fce905ea6
+6500	7818	7874332416808472	esp-idf/esp_adc/CMakeFiles/__idf_esp_adc.dir/adc_cali_curve_fitting.c.obj	bf4b92c80f47548c
+54915	57886	7874332900959566	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv4/autoip.c.obj	6ea69d4e6d67003b
+88980	90243	7874333241603277	esp-idf/freertos/CMakeFiles/__idf_freertos.dir/esp_additions/freertos_compatibility.c.obj	f1b36eaca604fc0a
+90654	92129	7874333258350094	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/periph_ctrl.c.obj	bbb196479b8c4206
+173581	176271	7874334087619980	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/threading.c.obj	37cc14c2e804879b
+816	2088	7874332359960488	esp-idf/espcoredump/CMakeFiles/__idf_espcoredump.dir/src/port/riscv/core_dump_port.c.obj	c7bd4edd813b05c
+213932	215841	7874334491126173	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/services/gap/src/ble_svc_gap.c.obj	32155bb6fa083193
+9460	11566	7874332446401195	esp-idf/driver/CMakeFiles/__idf_driver.dir/deprecated/timer_legacy.c.obj	25f8e722a9274ebb
+149002	151327	7874333841824823	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/chacha20.c.obj	3dd229eab52adaa0
+30631	33181	7874332658119342	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/sha1-prf.c.obj	903747cd8b31a752
+237558	238605	7874334727392887	esp-idf/protocomm/CMakeFiles/__idf_protocomm.dir/proto-c/sec2.pb-c.c.obj	6a275e72aba819f9
+210	711	7874306693388156	ota_data_initial.bin	a18018420bebb894
+135862	137958	7874333710426576	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_tls13_generic.c.obj	f7d6baa9ec15b1ec
+210	711	7874306693388156	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/ota_data_initial.bin	a18018420bebb894
+96458	99101	7874333316385047	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/rtc_clk.c.obj	ad8978166b36c798
+241203	242532	7874334763827877	esp-idf/espressif__rmaker_common/CMakeFiles/__idf_espressif__rmaker_common.dir/src/console/rmaker_console.c.obj	90071f91191d97b4
+1349	3786	7874332365292958	esp-idf/esp_https_ota/CMakeFiles/__idf_esp_https_ota.dir/src/esp_https_ota.c.obj	962bc2fc8bbea63f
+19871	21202	7874332550515812	esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/src/lib_printf.c.obj	8ab3846bc328b40
+182924	185307	7874334181042004	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/67902cbc777040fee24f5f8e9f446b1d/mbedtls/port/md/esp_md.c.obj	8f94c8bb55551bca
+2412	4980	7874332375927032	esp-idf/espcoredump/libespcoredump.a	d0b29e690288cf41
+20285	23083	7874332554657680	esp-idf/esp-tls/libesp-tls.a	c0514eaefe136d5d
+118001	121368	7874333531809398	esp-idf/esp_phy/libesp_phy.a	b7d226ad3611e3b8
+4494	7356	7874332396740399	esp-idf/tcp_transport/CMakeFiles/__idf_tcp_transport.dir/transport_ws.c.obj	f5f508655aa2408
+1644	4438	7874332368249053	esp-idf/esp_http_server/CMakeFiles/__idf_esp_http_server.dir/src/httpd_main.c.obj	c996dc3069dbd065
+17462	19318	7874332526426002	esp-idf/esp_driver_i2s/CMakeFiles/__idf_esp_driver_i2s.dir/i2s_tdm.c.obj	7246bc752963d2aa
+45161	47572	7874332803422873	esp-idf/esp_driver_sdspi/libesp_driver_sdspi.a	cbe3c21f5e219e84
+2088	4341	7874332372690709	esp-idf/esp_http_server/CMakeFiles/__idf_esp_http_server.dir/src/httpd_txrx.c.obj	6343c72682d88806
+29363	31743	7874332645433966	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/sha384-tlsprf.c.obj	b7d96712b38814b
+93092	94446	7874333282725721	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/sleep_modem.c.obj	a4fc344f700e661c
+2187	4381	7874332373676430	esp-idf/esp_http_server/CMakeFiles/__idf_esp_http_server.dir/src/httpd_uri.c.obj	6062ac62a0cfe985
+68633	70694	7874333038135921	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/polarssl/md4.c.obj	78dfebd6c6b47ea
+221210	223546	7874334563905614	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_hs_cfg.c.obj	9cc1c3f2ce027837
+2275	4494	7874332374551613	esp-idf/esp_http_server/CMakeFiles/__idf_esp_http_server.dir/src/util/ctrl_sock.c.obj	55479a6b55a76de3
+144381	147770	7874333795619053	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/aria.c.obj	37397c2675acc136
+52587	54760	7874332877674732	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/memp.c.obj	ceb9b8b191a490f1
+227608	230447	7874334627891743	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/porting/npl/freertos/src/nimble_port_freertos.c.obj	794a8564c78d9976
+494	3831	7874332360050584	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/partition_table/partition-table.bin	b512516009ab5732
+211063	212264	7874334462428908	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/osi/list.c.obj	41eee8bae2660868
+174248	176541	7874334094288315	esp-idf/heap/libheap.a	50a5cdf3e16014fe
+56807	60171	7874332919873365	esp-idf/esp_driver_spi/libesp_driver_spi.a	b3074b3cb422cca8
+3787	6595	7874332389672437	esp-idf/esp_http_client/CMakeFiles/__idf_esp_http_client.dir/esp_http_client.c.obj	7012c9d20b2dd6c3
+3831	6085	7874332390112618	esp-idf/esp_http_client/CMakeFiles/__idf_esp_http_client.dir/lib/http_auth.c.obj	d8cf186ef46d1cc9
+120468	122131	7874333556491000	esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/cache_utils.c.obj	254909a49f84351b
+10755	12591	7874332459351676	esp-idf/driver/CMakeFiles/__idf_driver.dir/deprecated/sigma_delta_legacy.c.obj	9780e51f33aa07f0
+3955	4971	7874607447728508	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/CMakeFiles/bootloader-complete	5aa3af0fd0e9be26
+153117	156870	7874333882977530	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/ecp_curves.c.obj	86886cf8f5a10681
+4012	5247	7874332391933274	esp-idf/esp_http_client/CMakeFiles/__idf_esp_http_client.dir/lib/http_header.c.obj	77ce031c1d70783d
+121368	126681	7874333565479930	esp-idf/nvs_flash/libnvs_flash.a	7aa527a87218413
+7169	9495	7874332423496581	esp-idf/esp_adc/CMakeFiles/__idf_esp_adc.dir/gdma/adc_dma.c.obj	a63c3dc8beb85834
+4192	5285	7874332393724118	esp-idf/esp_http_client/CMakeFiles/__idf_esp_http_client.dir/lib/http_utils.c.obj	fd5c59234fd94398
+9299	11326	7874332444790336	esp-idf/driver/CMakeFiles/__idf_driver.dir/deprecated/adc_dma_legacy.c.obj	c95432b84ce49370
+55130	57492	7874332903100435	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv4/dhcp.c.obj	c946052679b60ae5
+64837	66644	7874333000180125	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/pppoe.c.obj	8c350a4a93220ba8
+207062	208033	7874334422422474	esp-idf/riscv/CMakeFiles/__idf_riscv.dir/interrupt.c.obj	6156242cf8ce6de2
+8651	9460	7874332438317840	esp-idf/esp-tls/CMakeFiles/__idf_esp-tls.dir/esp_tls_platform_port.c.obj	c22bc52df32dac71
+231992	233347	7874334671719869	esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_dstr.c.obj	457657f32ae5535e
+197404	198361	7874334325847264	esp-idf/bootloader_support/libbootloader_support.a	344ddacd02013512
+4241	6801	7874332394219533	esp-idf/tcp_transport/CMakeFiles/__idf_tcp_transport.dir/transport.c.obj	b3d9dcdaddf27407
+4341	7224	7874332395214970	esp-idf/tcp_transport/CMakeFiles/__idf_tcp_transport.dir/transport_ssl.c.obj	7ffbd5194418ea53
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_ledc/cmake_install.cmake	f938a352126f27ff
+4381	7133	7874332395614958	esp-idf/tcp_transport/CMakeFiles/__idf_tcp_transport.dir/transport_internal.c.obj	44179b517cd3e2a5
+225586	227830	7874334607663416	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_hs_hci.c.obj	4e43773338ec4941
+20170	22296	7874332553502200	esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/src/wifi_default.c.obj	3324fa01e87e926f
+31022	33795	7874332662031154	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/md4-internal.c.obj	c905831a66ca6bdf
+37933	39896	7874332731135976	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/utils/wpa_debug.c.obj	3b14683432025d58
+5247	7285	7874332404283650	esp-idf/esp_adc/CMakeFiles/__idf_esp_adc.dir/adc_oneshot.c.obj	fc66a3aa4773bdc5
+89541	90869	7874333247220410	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/esp_cpu_intr.c.obj	ff81bfd193ba67e9
+257698	260320	7874334928783108	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/core/esp_rmaker_param.c.obj	168467ea7992851f
+111519	112748	7874333466996780	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/esp_err.c.obj	cd13995d83fd092e
+6802	9107	7874332419824715	esp-idf/esp_adc/CMakeFiles/__idf_esp_adc.dir/adc_continuous.c.obj	3f508093a36f4deb
+52833	54915	7874332880135652	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/raw.c.obj	8771c66f12eecfdd
+99233	100609	7874333344137647	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/lowpower/port/esp32c3/sleep_cpu.c.obj	98e0d881b5459a78
+266558	267971	7874335017384792	esp-idf/app_trace/CMakeFiles/__idf_app_trace.dir/port/port_uart.c.obj	56ff946cfc56689a
+7134	9298	7874332423141279	esp-idf/esp_adc/CMakeFiles/__idf_esp_adc.dir/adc_monitor.c.obj	16723abde2550034
+120275	121576	7874333554560203	esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_chip_mxic_opi.c.obj	88a2ddd0771af7b1
+36670	38976	7874332718510962	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/utils/uuid.c.obj	706d11d7b75d3713
+494	3831	7874332360050584	partition_table/partition-table.bin	b512516009ab5732
+69570	71444	7874333047510308	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/apps/dhcpserver/dhcpserver.c.obj	a74fa9c1c99ac8a7
+4980	6385	7874332401607542	esp-idf/esp_https_ota/libesp_https_ota.a	89b7b9ad637b6025
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_bitscrambler/cmake_install.cmake	f938a352126f27ff
+237397	238281	7874334725772082	esp-idf/protocomm/CMakeFiles/__idf_protocomm.dir/proto-c/sec1.pb-c.c.obj	5193282d78b79d0e
+7285	8650	7874332424651974	esp-idf/esp_adc/CMakeFiles/__idf_esp_adc.dir/esp32c3/curve_fitting_coefficients.c.obj	32e3f4c264eca777
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/cmake_install.cmake	f938a352126f27ff
+26040	28754	7874332612208814	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/common/dragonfly.c.obj	cc35f814ab2374e7
+8560	10928	7874332437412482	esp-idf/esp-tls/CMakeFiles/__idf_esp-tls.dir/esp_tls_error_capture.c.obj	909e631ceb7154c3
+9107	12016	7874332442879524	esp-idf/esp-tls/CMakeFiles/__idf_esp-tls.dir/esp_tls_mbedtls.c.obj	2e56571cda40ba2e
+25977	28594	7874332611578653	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/common/sae.c.obj	4583e116b5713fcc
+4634	126886	7874608658659014	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_system/ld/sections.ld	2657b1c3e9f154d0
+121151	122449	7874333563319218	esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/esp_flash_api.c.obj	981f4a64c5ba0000
+65658	67471	7874333008393615	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/utils.c.obj	6b88f51a739513c5
+238281	240094	7874334734610834	esp-idf/protocomm/CMakeFiles/__idf_protocomm.dir/src/security/security1.c.obj	23da1d750167760f
+232027	234026	7874334672069959	esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_end.c.obj	dc4096dbdaada51
+9143	10194	7874332443234970	esp-idf/http_parser/CMakeFiles/__idf_http_parser.dir/http_parser.c.obj	9038e3d0fa597f70
+43512	45288	7874332786930162	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/crypto/fastpsk.c.obj	7d8d3578463345b9
+9200	11530	7874332443814973	esp-idf/driver/CMakeFiles/__idf_driver.dir/deprecated/adc_legacy.c.obj	af39f4b6aa82aeae
+79272	81404	7874333144525209	esp-idf/esp_driver_uart/CMakeFiles/__idf_esp_driver_uart.dir/src/uart.c.obj	8f125e53d04b9050
+9495	11691	7874332446761182	esp-idf/driver/CMakeFiles/__idf_driver.dir/i2c/i2c.c.obj	da46c6ec24282bb8
+65113	66723	7874333002936341	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/pppos.c.obj	1b2fb7c50e9b0868
+10928	12811	7874332461087196	esp-idf/driver/CMakeFiles/__idf_driver.dir/deprecated/rtc_temperature_legacy.c.obj	92d676e9b6c47b0b
+9725	11916	7874332449052247	esp-idf/driver/CMakeFiles/__idf_driver.dir/deprecated/i2s_legacy.c.obj	b449bf11ccd60896
+22609	23788	7874332577893339	esp-idf/esp_coex/CMakeFiles/__idf_esp_coex.dir/src/coexist_debug_diagram.c.obj	12c4caeb7e85bb78
+221416	223463	7874334565966650	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_hs_mbuf.c.obj	b0bebd6efe5ec725
+36061	38566	7874332712418307	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/rsn_supp/wpa.c.obj	b78657c98a6b9889
+256381	257238	7874334915612942	esp-idf/wear_levelling/CMakeFiles/__idf_wear_levelling.dir/WL_Ext_Perf.cpp.obj	f10e50c7f3e839f4
+114078	116343	7874333492592028	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/system_time.c.obj	161de7d2f9859505
+10194	12137	7874332453749235	esp-idf/driver/CMakeFiles/__idf_driver.dir/deprecated/rmt_legacy.c.obj	f6273478544ac570
+11530	12981	7874332467109598	esp-idf/esp_driver_twai/CMakeFiles/__idf_esp_driver_twai.dir/esp_twai.c.obj	6552bc370a44a2ee
+22816	24499	7874332579974090	esp-idf/esp_coex/CMakeFiles/__idf_esp_coex.dir/src/coexist_debug.c.obj	4015a360c434e59c
+243677	244334	7874334788573468	esp-idf/espressif__esp-serial-flasher/CMakeFiles/__idf_espressif__esp-serial-flasher.dir/src/slip.c.obj	bf9183601f50481
+87568	88980	7874333227481804	esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/list.c.obj	9c43f60cbe016b30
+128263	132202	7874333634434319	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/mps_reader.c.obj	f22864ea92524e29
+11566	13650	7874332467464859	esp-idf/esp_driver_twai/CMakeFiles/__idf_esp_driver_twai.dir/esp_twai_onchip.c.obj	96df16c5c945a324
+235395	236986	7874334705754008	esp-idf/mqtt/CMakeFiles/__idf_mqtt.dir/esp-mqtt/lib/mqtt_msg.c.obj	79020330b9e0c87f
+23083	26058	7874332582640512	esp-idf/http_parser/libhttp_parser.a	d661eae4b9804112
+11692	13708	7874332468720254	esp-idf/esp_driver_ledc/CMakeFiles/__idf_esp_driver_ledc.dir/src/ledc.c.obj	1e96935562728877
+52726	55129	7874332879070193	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/pbuf.c.obj	2744f32d44b217e3
+97605	99274	7874333327850759	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/rtc_time.c.obj	ea99cd34dbab3cf8
+11916	14139	7874332470971305	esp-idf/esp_driver_i2c/CMakeFiles/__idf_esp_driver_i2c.dir/i2c_master.c.obj	931c420f9c0b02bc
+186178	187350	7874334224606272	bootloader-prefix/src/bootloader-stamp/bootloader-download	feb1fcc00251bdc0
+99324	100864	7874333345053187	esp-idf/esp_security/CMakeFiles/__idf_esp_security.dir/src/esp_hmac.c.obj	7ff31572714a2ae8
+206130	206292	7874334413103761	esp-idf/mbedtls/CMakeFiles/__idf_mbedtls.dir/__/__/x509_crt_bundle.S.obj	455b33d81b629f5c
+112397	114428	7874333475775241	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/esp_system.c.obj	414142c7f61346a9
+6385	9932	7874332415663000	esp-idf/esp_http_server/libesp_http_server.a	dc8d046830668fd0
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_ppa/cmake_install.cmake	f938a352126f27ff
+206206	207430	7874334413863748	esp-idf/esp_driver_gpio/CMakeFiles/__idf_esp_driver_gpio.dir/src/dedic_gpio.c.obj	f5a263bf061db4da
+256614	257698	7874334917953826	esp-idf/wear_levelling/CMakeFiles/__idf_wear_levelling.dir/wear_levelling.cpp.obj	765648fc638af643
+101931	102162	7874333371114162	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32c3/power_supply_periph.c.obj	f35cc6a935b7600c
+118362	119892	7874333535425632	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/soc/esp32c3/cache_err_int.c.obj	4823afe2728a457c
+12016	13799	7874332471966567	esp-idf/esp_driver_i2c/CMakeFiles/__idf_esp_driver_i2c.dir/i2c_common.c.obj	3167368506e3f716
+36242	38292	7874332714223917	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/utils/base64.c.obj	a1cbcb940823f5a0
+78558	79922	7874333137381991	esp-idf/esp_event/CMakeFiles/__idf_esp_event.dir/default_event_loop.c.obj	a08724ea69e0fe
+215359	216371	7874334505391780	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/services/hid/src/ble_svc_hid.c.obj	ddbcde736da4b090
+12138	14616	7874332473182070	esp-idf/esp_driver_i2c/CMakeFiles/__idf_esp_driver_i2c.dir/i2c_slave.c.obj	a49150ce62b82b7d
+72147	74225	7874333073276150	esp-idf/esp_phy/CMakeFiles/__idf_esp_phy.dir/src/phy_init.c.obj	76e4b5180cbd8808
+12591	15363	7874332477719002	esp-idf/esp_driver_sdm/CMakeFiles/__idf_esp_driver_sdm.dir/src/sdm.c.obj	9f9928fd701621b2
+163985	168750	7874333991655550	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/psa_crypto_ffdh.c.obj	372e7b24c3eaa4b9
+155731	158724	7874333909118609	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/lmots.c.obj	1cbd8ba0035737d2
+94510	98034	7874333296901386	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/mspi_timing_tuning/mspi_timing_tuning.c.obj	bcd6f47b370b13bb
+12811	15087	7874332479919840	esp-idf/esp_driver_tsens/CMakeFiles/__idf_esp_driver_tsens.dir/src/temperature_sensor.c.obj	666bc9255b5d270f
+12981	15261	7874332481620734	esp-idf/esp_driver_rmt/CMakeFiles/__idf_esp_driver_rmt.dir/src/rmt_common.c.obj	4effad682fc63d57
+27308	29667	7874332624889645	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/ccmp.c.obj	e291f40367f2ce4c
+86562	87959	7874333217427109	esp-idf/newlib/CMakeFiles/__idf_newlib.dir/src/reent_init.c.obj	51550d4078e9969
+13039	15665	7874332482190871	esp-idf/esp_driver_rmt/CMakeFiles/__idf_esp_driver_rmt.dir/src/rmt_encoder.c.obj	7bfff11e4aedef00
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/wifi_provisioning/cmake_install.cmake	f938a352126f27ff
+13650	16179	7874332488308789	esp-idf/esp_driver_rmt/CMakeFiles/__idf_esp_driver_rmt.dir/src/rmt_encoder_bytes.c.obj	ddc7deec0d462704
+92314	94263	7874333274952256	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/spi_share_hw_ctrl.c.obj	83aa5d8991131033
+13709	15936	7874332488888767	esp-idf/esp_driver_rmt/CMakeFiles/__idf_esp_driver_rmt.dir/src/rmt_encoder_copy.c.obj	5733f0630113a584
+13799	16305	7874332489794191	esp-idf/esp_driver_rmt/CMakeFiles/__idf_esp_driver_rmt.dir/src/rmt_encoder_simple.c.obj	89b16076a4985a8c
+72302	73460	7874333074826914	esp-idf/esp_phy/CMakeFiles/__idf_esp_phy.dir/esp32c3/phy_init_data.c.obj	106e7ef9158d13ac
+255842	256812	7874334910230629	esp-idf/unity/CMakeFiles/__idf_unity.dir/port/esp/unity_utils_memory_esp.c.obj	3819a7540ec84050
+211895	213671	7874334470752370	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/ble_log/ble_log_spi_out.c.obj	516c63d33da54ad4
+9932	12604	7874332451133188	esp-idf/esp_http_client/libesp_http_client.a	bbe954362fd8c82f
+42967	45741	7874332781473030	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/crypto/crypto_mbedtls.c.obj	bf0fdb4c62e41167
+91828	93389	7874333270085089	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/dma/esp_dma_utils.c.obj	d7a873ed91fc7aa5
+225641	227608	7874334608208835	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_hs_hci_util.c.obj	ef339e7876e77798
+99275	100803	7874333344547796	esp-idf/esp_security/CMakeFiles/__idf_esp_security.dir/src/init.c.obj	5c210bbb9b746e2a
+34710	37119	7874332698902279	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/eap_fast_common.c.obj	d79ecb78abd9d65f
+159896	163436	7874333950762359	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/pkcs12.c.obj	f66c085096ff9ee9
+14139	16698	7874332493190733	esp-idf/esp_driver_rmt/CMakeFiles/__idf_esp_driver_rmt.dir/src/rmt_rx.c.obj	5f9d72efe819cfa8
+14616	16879	7874332497968175	esp-idf/esp_driver_rmt/CMakeFiles/__idf_esp_driver_rmt.dir/src/rmt_tx.c.obj	c807fa7241a9a0e4
+18335	20169	7874332535159541	esp-idf/esp_gdbstub/CMakeFiles/__idf_esp_gdbstub.dir/src/port/riscv/gdbstub_riscv.c.obj	a4eff97ded6fd600
+15088	16102	7874332502685470	esp-idf/esp_driver_sdspi/CMakeFiles/__idf_esp_driver_sdspi.dir/src/sdspi_crc.c.obj	a03b9c77961ef9ed
+34995	35477	7874307043629567	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/mbedtls/x509_crt_bundle	d478279bbdc1186d
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/hal/cmake_install.cmake	f938a352126f27ff
+77447	78524	7874333126272332	esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_platform.cpp.obj	9275a93a7ca5ab8b
+15261	16846	7874332504416527	esp-idf/esp_driver_sdspi/CMakeFiles/__idf_esp_driver_sdspi.dir/src/sdspi_host.c.obj	1013fce049a3dea0
+50391	53785	7874332855715304	esp-idf/esp_driver_i2s/libesp_driver_i2s.a	bd5b66a63abaf277
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/ws2812/cmake_install.cmake	f938a352126f27ff
+154061	157909	7874333892416232	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/gcm.c.obj	5ebcc5afc2bb8ecc
+105088	105871	7874333402688407	esp-idf/hal/CMakeFiles/__idf_hal.dir/hal_utils.c.obj	85742a0f2d672a91
+67471	69655	7874333026516561	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/port/esp32xx/vfs_lwip.c.obj	108323fa6d381d8b
+108593	109967	7874333437739335	esp-idf/hal/CMakeFiles/__idf_hal.dir/adc_oneshot_hal.c.obj	c98ce0516ad954aa
+15363	16972	7874332505432089	esp-idf/esp_driver_sdspi/CMakeFiles/__idf_esp_driver_sdspi.dir/src/sdspi_transaction.c.obj	3fd1ae4f4a1722f5
+206195	207510	7874334413753746	esp-idf/esp_driver_gpio/CMakeFiles/__idf_esp_driver_gpio.dir/src/rtc_io.c.obj	eab2ad47ea7d4e20
+15665	17519	7874332508458300	esp-idf/sdmmc/CMakeFiles/__idf_sdmmc.dir/sdmmc_cmd.c.obj	1e14985937d68b8d
+234564	236683	7874334697450674	esp-idf/esp_eth/CMakeFiles/__idf_esp_eth.dir/src/esp_eth_netif_glue.c.obj	2650a6b7c08b16ce
+15936	17394	7874332511159372	esp-idf/sdmmc/CMakeFiles/__idf_sdmmc.dir/sdmmc_common.c.obj	566d6fbefc121a2c
+32295	34709	7874332674751460	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/eap_common.c.obj	8200f6a16752d035
+71376	72730	7874333065558357	esp-idf/esp_phy/CMakeFiles/__idf_esp_phy.dir/src/lib_printf.c.obj	a9e5b04593a5f188
+16103	17462	7874332512830037	esp-idf/sdmmc/CMakeFiles/__idf_sdmmc.dir/sdmmc_init.c.obj	3987497f2559ccf8
+84786	85637	7874333199674457	esp-idf/newlib/CMakeFiles/__idf_newlib.dir/src/poll.c.obj	e27fa923cb5f205d
+16180	17974	7874332513605599	esp-idf/sdmmc/CMakeFiles/__idf_sdmmc.dir/sdmmc_io.c.obj	38e98d85224cdec9
+64041	65959	7874332992216808	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/mppe.c.obj	50ee1ef429d04df8
+47560	50179	7874332827403307	esp-idf/esp_netif/CMakeFiles/__idf_esp_netif.dir/lwip/esp_netif_lwip_defaults.c.obj	b45f1a3201e137ad
+65291	84747	7874333004717159	esp-idf/wpa_supplicant/libwpa_supplicant.a	4018f871db31f262
+16305	18335	7874332514850978	esp-idf/sdmmc/CMakeFiles/__idf_sdmmc.dir/sdmmc_mmc.c.obj	9cb733407fd57a36
+33814	35600	7874332689972940	esp-idf/esp_driver_ledc/libesp_driver_ledc.a	e1f507f4da937319
+87534	88936	7874333227151611	esp-idf/freertos/CMakeFiles/__idf_freertos.dir/port_systick.c.obj	8de6b0cc9ff25117
+16699	18142	7874332518792825	esp-idf/sdmmc/CMakeFiles/__idf_sdmmc.dir/sdmmc_sd.c.obj	5a1d7ab14878de2
+112018	114328	7874333471993708	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/esp_ipc.c.obj	8c0359a9b66f5f6c
+16846	18246	7874332520273708	esp-idf/sdmmc/CMakeFiles/__idf_sdmmc.dir/sd_pwr_ctrl/sd_pwr_ctrl.c.obj	fef641fb8e5d459f
+81919	83254	7874333170996422	esp-idf/esp_timer/CMakeFiles/__idf_esp_timer.dir/src/esp_timer_impl_common.c.obj	8d60169622294fc5
+16880	18959	7874332520603695	esp-idf/esp_driver_i2s/CMakeFiles/__idf_esp_driver_i2s.dir/i2s_common.c.obj	687998f3ade7dc41
+18246	19927	7874332534259345	esp-idf/esp_gdbstub/CMakeFiles/__idf_esp_gdbstub.dir/src/packet.c.obj	8d93dc6d2659d6e7
+103831	104685	7874333390117615	esp-idf/log/CMakeFiles/__idf_log.dir/src/util.c.obj	9d4d38215eda2ba8
+16972	18550	7874332521529078	esp-idf/esp_driver_i2s/CMakeFiles/__idf_esp_driver_i2s.dir/i2s_std.c.obj	90f8a7299b345971
+53463	55345	7874332886433573	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/stats.c.obj	459822f4692b5f67
+138991	141830	7874333741715516	esp-idf/cxx/libcxx.a	52e04fe2ee154ab6
+17520	19146	7874332526995986	esp-idf/esp_driver_i2s/CMakeFiles/__idf_esp_driver_i2s.dir/i2s_platform.c.obj	90ca0ee96eecee8a
+264009	265487	7874334991893951	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/console/esp_rmaker_console.c.obj	24472c976a1a166b
+230447	231246	7874334656278744	esp-idf/console/CMakeFiles/__idf_console.dir/split_argv.c.obj	b59a9e3698d1dc19
+164914	170019	7874334000949938	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/psa_crypto_mac.c.obj	1ddeeda8b980df24
+18142	20063	7874332533233935	esp-idf/esp_gdbstub/CMakeFiles/__idf_esp_gdbstub.dir/src/gdbstub_transport.c.obj	acd952b90709ac8f
+270801	272658	7874335059807313	esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/diskio/diskio_wl.c.obj	c77b52127f7e3c9c
+261134	262978	7874334963147662	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/mqtt/esp_rmaker_mqtt.c.obj	7686fc042e4b7043
+164879	169910	7874334000604490	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/psa_crypto_hash.c.obj	6748360dd6d78bae
+48753	50817	7874332839333152	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/api/err.c.obj	361161fb3fc3924e
+17975	19972	7874332531553156	esp-idf/esp_gdbstub/CMakeFiles/__idf_esp_gdbstub.dir/src/gdbstub.c.obj	53813bce351f175f
+122449	124421	7874333576299538	esp-idf/esp_mm/CMakeFiles/__idf_esp_mm.dir/esp_cache_msync.c.obj	b673d3d947488187
+12604	16722	7874332477849002	esp-idf/tcp_transport/libtcp_transport.a	815ce20c512e2ece
+230385	231956	7874334655653361	esp-idf/console/CMakeFiles/__idf_console.dir/esp_console_repl_internal.c.obj	efe11bc996461ebb
+18551	19871	7874332537315701	esp-idf/esp_gdbstub/CMakeFiles/__idf_esp_gdbstub.dir/src/port/riscv/rv_decode.c.obj	957ee3668db6a945
+18959	21242	7874332541397129	esp-idf/esp_driver_spi/CMakeFiles/__idf_esp_driver_spi.dir/src/gpspi/spi_common.c.obj	d8c730c439367ac9
+19146	21123	7874332543267930	esp-idf/esp_driver_spi/CMakeFiles/__idf_esp_driver_spi.dir/src/gpspi/spi_master.c.obj	d3206ea8061ad707
+206118	207468	7874334412978457	esp-idf/mbedtls/CMakeFiles/__idf_mbedtls.dir/esp_crt_bundle/esp_crt_bundle.c.obj	70fa507e3daba875
+172876	176241	7874334080571825	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/sha512.c.obj	8ee9bcee9dcad4cc
+41309	45161	7874332764901298	esp-idf/esp_driver_rmt/libesp_driver_rmt.a	983a47e69de75f63
+125824	127194	7874333610044296	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/esp32c3/esp_efuse_fields.c.obj	c0dc25c930877a79
+212264	213932	7874334474443885	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/util/src/addr.c.obj	d89a0bb8f83bf9e
+19412	21621	7874332545928646	esp-idf/esp_driver_spi/CMakeFiles/__idf_esp_driver_spi.dir/src/gpspi/spi_slave_hd.c.obj	7272bcd0865842d2
+207468	208528	7874334426484234	esp-idf/mbedtls/libmbedtls.a	7d435cea6c6c162a
+67963	70598	7874333031428149	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/apps/ping/ping_sock.c.obj	56a78ec1bedf05f6
+19927	21661	7874332551075836	esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/src/mesh_event.c.obj	e186228783461be7
+124604	126415	7874333598009307	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/bootloader_flash/src/flash_qio_mode.c.obj	8911aa66d40fe16
+100311	101094	7874333354917352	esp-idf/soc/CMakeFiles/__idf_soc.dir/dport_access_common.c.obj	996a2776b42fb7be
+128	15069	7874331729767204	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/CMakeFiles/menuconfig	4d910b2ee55d8f3b
+19972	22128	7874332551531245	esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/src/smartconfig.c.obj	1aa59b2811c29349
+60225	62384	7874332954058312	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/bridgeif_fdb.c.obj	ff99c6152d12b2d0
+20063	22609	7874332552436669	esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/src/wifi_init.c.obj	d8a34a88213d4d15
+104530	105353	7874333397105889	esp-idf/log/CMakeFiles/__idf_log.dir/src/log_level/log_level.c.obj	e346d15b60e50614
+21124	23056	7874332563041354	esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/src/wifi_netif.c.obj	da7ef957efe42062
+64987	66786	7874333001670966	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/pppol2tp.c.obj	1761f78a79cda
+21203	23446	7874332563826970	esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/src/wifi_default_ap.c.obj	444e50a6cbc0d448
+1920	4634	7874607419008523	esp-idf/main/libmain.a	708473aada38de1d
+102163	103831	7874333373435114	esp-idf/heap/CMakeFiles/__idf_heap.dir/heap_caps_init.c.obj	9a291ffa0e8de8bb
+21242	23619	7874332564227214	esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/esp32c3/esp_adapter.c.obj	cba2c21de5f869c
+21282	23328	7874332564622446	esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/regulatory/esp_wifi_regulatory.c.obj	cd048a5a92cfda80
+50817	52726	7874332859976926	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/def.c.obj	662c1e724883b178
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/app_insights/cmake_install.cmake	f938a352126f27ff
+21622	24056	7874332568018911	esp-idf/esp_wifi/CMakeFiles/__idf_esp_wifi.dir/src/smartconfig_ack.c.obj	71f9d583ca029ce
+33034	35642	7874332682149413	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/eap_mschapv2.c.obj	f3dbaa2a323d3590
+21662	22816	7874332568424409	esp-idf/esp_coex/CMakeFiles/__idf_esp_coex.dir/src/coexist.c.obj	e046d4476eed1c4e
+22129	23405	7874332573096384	esp-idf/esp_coex/CMakeFiles/__idf_esp_coex.dir/src/lib_printf.c.obj	b12b4e5ee1f036cb
+267183	268240	7874335023627394	esp-idf/cmock/CMakeFiles/__idf_cmock.dir/CMock/src/cmock.c.obj	493b5cf2a4584526
+119780	121151	7874333549602133	esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_chip_gd.c.obj	af40fbb689d8f007
+22297	24725	7874332574777063	esp-idf/esp_coex/CMakeFiles/__idf_esp_coex.dir/esp32c3/esp_coex_adapter.c.obj	76f4d828012fce1
+16722	20285	7874332519022845	esp-idf/esp_adc/libesp_adc.a	d8c3e4c14cf7ef03
+62850	64837	7874332980301281	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/ipcp.c.obj	ccf8aa894604705a
+236684	237558	7874334718643999	esp-idf/esp_eth/libesp_eth.a	a8d8a4986bc2e9b1
+23328	25916	7874332585091549	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/port/eloop.c.obj	bc5a4bf47b28a6c7
+103440	105163	7874333386205894	esp-idf/log/CMakeFiles/__idf_log.dir/src/os/log_lock.c.obj	d2737fd8d2fdb211
+23406	25977	7874332585866929	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/ap/ap_config.c.obj	aa779771e3518e06
+104221	105199	7874333394009630	esp-idf/log/CMakeFiles/__idf_log.dir/src/log.c.obj	4c38761762ebe58d
+23446	26252	7874332586262383	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/ap/ieee802_1x.c.obj	b776b7eb4e43a4d9
+23620	26523	7874332588007795	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/ap/wpa_auth.c.obj	c15f339ca3fdf328
+242699	243485	7874334778799395	esp-idf/espressif__esp_daylight/CMakeFiles/__idf_espressif__esp_daylight.dir/src/esp_daylight.c.obj	68d5b96d9661c3b0
+43728	46163	7874332789091100	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/des-internal.c.obj	2af34ae048291690
+53760	56021	7874332889399912	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/sys.c.obj	8b35b9ba19b676d1
+278257	279368	7874335134381389	esp-idf/app_trace/libapp_trace.a	b324a15de8ff194a
+23788	26205	7874332589688682	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/ap/wpa_auth_ie.c.obj	9590d110a9bd329d
+178325	182923	7874334135051494	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/87bb28860113d593894c990b8818e639/port/aes/dma/esp_aes.c.obj	71cc4aff621758ab
+24056	26564	7874332592365116	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/ap/pmksa_cache_auth.c.obj	5a3e717c410d93a7
+24500	27308	7874332596796882	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/ap/sta_info.c.obj	9c51afed7f10f78b
+24726	27899	7874332599057863	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/ap/ieee802_11.c.obj	572169fd58378dd8
+87997	89166	7874333231769080	esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/timers.c.obj	9e9d730feee9153f
+25916	28258	7874332610973105	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/ap/comeback_token.c.obj	a43b7b4f53b6923
+86179	87996	7874333213600732	esp-idf/newlib/CMakeFiles/__idf_newlib.dir/src/port/esp_time_impl.c.obj	a86bfb56b477dcb6
+132178	137615	7874333673585929	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_tls12_client.c.obj	a4dcd25ef4eba62a
+71295	72785	7874333064752916	esp-idf/esp_phy/CMakeFiles/__idf_esp_phy.dir/src/phy_override.c.obj	5d9427789c2177d4
+26206	28946	7874332613859782	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/common/wpa_common.c.obj	a4bf73a04b63a4e1
+26252	28891	7874332614325224	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/utils/bitfield.c.obj	f2bde640a35c48d0
+38527	40917	7874332737078427	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/wps/wps_attr_parse.c.obj	6e2b10183f6169c0
+26523	29183	7874332617036291	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/aes-siv.c.obj	d2acb8bd6b534cc3
+152317	155137	7874333874983878	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/ecdsa.c.obj	fc320eb5b355cb1f
+26565	29363	7874332617451757	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/sha256-kdf.c.obj	23bd69b4c8c26966
+175654	179977	7874334108354259	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/e1d9639611e57efd1b6b75022ea16098/esp_crypto_shared_gdma.c.obj	41f0487a4d48761b
+27899	31094	7874332630792214	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/aes-gcm.c.obj	f0c3d0778b451e83
+143334	145793	7874333785144889	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/aesni.c.obj	11d071c7b4a6f59
+28259	30955	7874332634393965	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/crypto_ops.c.obj	63109a388511b406
+228150	230534	7874334633304336	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/porting/nimble/src/os_mbuf.c.obj	461fc7dac37ee73c
+106506	107555	7874333416874713	esp-idf/hal/CMakeFiles/__idf_hal.dir/uart_hal_iram.c.obj	fb09ff960419273c
+112748	116241	7874333479351464	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/startup.c.obj	ae5eac22d8f37ccd
+28595	30631	7874332637750257	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/dh_group5.c.obj	21f8313d60d19a5e
+28754	31178	7874332639351422	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/dh_groups.c.obj	afb17b39a8c90497
+38932	41309	7874332741120340	esp-idf/esp_driver_tsens/libesp_driver_tsens.a	709f90b280b4cdf9
+28891	31642	7874332640716778	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/ms_funcs.c.obj	260de4736bb824f3
+211212	212940	7874334463924493	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/osi/mutex.c.obj	17f711b428b152d3
+160083	163985	7874333952633038	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/pkparse.c.obj	686b8f5b8b364be4
+28947	31022	7874332641272062	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/sha1-tlsprf.c.obj	26c448cc782b689e
+184516	186177	7874334210450037	bootloader-prefix/src/bootloader-stamp/bootloader-mkdir	39f95d3b9f586b22
+29183	31924	7874332643633065	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/sha256-tlsprf.c.obj	3ada50b151f63601
+83535	84735	7874333187153442	esp-idf/newlib/CMakeFiles/__idf_newlib.dir/src/init.c.obj	627dd8845fbaf404
+201602	204860	7874334367824451	esp-idf/mbedtls/mbedtls/library/libmbedcrypto.a	da5e32137316e471
+29667	32295	7874332648480300	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/sha256-prf.c.obj	dabcfb6f53bac60d
+278130	279675	7874335133110727	esp-idf/esp_insights/libesp_insights.a	d07fd6b2991bd7ff
+237114	237956	7874334722945863	esp-idf/protocomm/CMakeFiles/__idf_protocomm.dir/proto-c/sec0.pb-c.c.obj	a7ca510221c22d22
+57886	60225	7874332930673238	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv6/ethip6.c.obj	de6062f3cecc4708
+30955	33034	7874332661361182	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/sha384-prf.c.obj	fa477eb71380cb91
+92461	94509	7874333276417861	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/adc_share_hw_ctrl.c.obj	1a0d1e45f5d93a1d
+31095	33246	7874332662756633	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/sha1-tprf.c.obj	cabca5472482ce60
+217090	219076	7874334522703831	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_hs_hci_cmd.c.obj	fafa60bc7bbf64a
+63801	65291	7874332989815995	esp-idf/esp_coex/libesp_coex.a	48f56073248145e
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/app_trace/cmake_install.cmake	f938a352126f27ff
+31178	33320	7874332663592066	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_common/eap_wsc_common.c.obj	4282c84e6304ba
+46414	47645	7874332815948042	esp-idf/esp_netif/CMakeFiles/__idf_esp_netif.dir/esp_netif_objects.c.obj	50182906cb2afc3
+89166	90654	7874333243469017	esp-idf/freertos/CMakeFiles/__idf_freertos.dir/esp_additions/idf_additions.c.obj	dcba485febe2c73
+257001	257643	7874334921815296	esp-idf/qrcode/CMakeFiles/__idf_qrcode.dir/esp_qrcode_wrapper.c.obj	6b404fdd5b8c0504
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_phy/cmake_install.cmake	f938a352126f27ff
+221340	223767	7874334565206518	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_l2cap_coc.c.obj	1eb9443ddb28f51c
+31643	34089	7874332668233930	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/common/ieee802_11_common.c.obj	b80e090921c0bed1
+101096	101295	7874333362760850	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32c3/sdm_periph.c.obj	81977ff5548b5084
+273156	275400	7874335083356864	esp-idf/spiffs/CMakeFiles/__idf_spiffs.dir/spiffs_api.c.obj	ff667a32a77d9047
+236986	238333	7874334721670399	esp-idf/protocomm/CMakeFiles/__idf_protocomm.dir/src/common/protocomm.c.obj	d3545afc80e33337
+31743	34372	7874332669239219	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/chap.c.obj	cbc77bf26a74f0fc
+133269	137198	7874333684495783	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_tls13_client.c.obj	bc8bd1049a5e7f1c
+70730	72302	7874333059100261	esp-idf/esp_driver_usb_serial_jtag/CMakeFiles/__idf_esp_driver_usb_serial_jtag.dir/src/usb_serial_jtag.c.obj	fe7ee9c787da01fd
+274579	276423	7874335097603112	esp-idf/spiffs/CMakeFiles/__idf_spiffs.dir/esp_spiffs.c.obj	a25b2a4f8072680d
+123334	124676	7874333585148489	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_random.c.obj	ad83ef95c9e0296d
+31924	34317	7874332671049811	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/eap.c.obj	bb6b45afa5c023ec
+111228	112087	7874333464090548	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_gpio.c.obj	8c3f5c51becb61c9
+33182	36100	7874332683620109	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/eap_peap.c.obj	40debeec1b3b722b
+149382	151429	7874333845631066	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/chachapoly.c.obj	6ddb0798a667f20c
+33246	35791	7874332684270366	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/eap_peap_common.c.obj	b2971de5bf965680
+250541	251764	7874334857222477	esp-idf/esp_diag_data_store/CMakeFiles/__idf_esp_diag_data_store.dir/src/esp_diag_data_store.c.obj	5495047146cc8243
+209647	211211	7874334448273125	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/osi/fixed_queue.c.obj	f76d812be611ffe2
+249927	251997	7874334851079869	esp-idf/espressif__esp-serial-flasher/libespressif__esp-serial-flasher.a	78bb4368c247d886
+278347	278922	7874335135271522	esp-idf/cmock/libcmock.a	4e41ecc9b17e2f08
+26058	31246	7874332612384442	esp-idf/driver/libdriver.a	37e75f181ee26c71
+91453	93189	7874333266333349	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/sar_periph_ctrl_common.c.obj	3cfcd06f8573f9f3
+33321	36061	7874332685015668	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/eap_tls.c.obj	a06865011d300452
+33796	36242	7874332689762939	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/eap_tls_common.c.obj	435926aed1ef1c45
+87926	89278	7874333231063414	esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/queue.c.obj	ead3f5b00261864b
+92211	94160	7874333273916773	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp_clk_tree_common.c.obj	9d933036bbdafce5
+34090	36445	7874332692699363	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/eap_ttls.c.obj	8d55753f5ca929e2
+184503	186621	7874334196834128	esp-idf/mbedtls/mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.obj	397c176afb5f2c77
+252673	255058	7874334878531350	esp-idf/json_parser/libjson_parser.a	78cf08e9ec931143
+88936	89667	7874333241167734	esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/portable/riscv/portasm.S.obj	ec5c3adeda6a7bf8
+34317	36522	7874332694980411	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/mschapv2.c.obj	fe56b8144797b17e
+84856	85923	7874333200374583	esp-idf/newlib/CMakeFiles/__idf_newlib.dir/src/pthread.c.obj	796dcc7f23c7e0e
+96067	99377	7874333312483273	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/power_supply/brownout.c.obj	d5a469244904c5cb
+34373	36670	7874332695535918	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/eap_fast.c.obj	bbd3ac5f29c3f3fd
+38020	40357	7874332732001432	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/utils/json.c.obj	88938ee42e40d6c1
+35600	37256	7874332707801210	esp-idf/esp_driver_i2c/libesp_driver_i2c.a	d133664a1cb9ecb2
+35642	38020	7874332708231376	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/eap_peer/eap_fast_pac.c.obj	70dce39f56af5ca5
+278001	279410	7874335131815279	esp-idf/app_wifi/CMakeFiles/__idf_app_wifi.dir/app_wifi.c.obj	e9bb933918502a3b
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_hw_support/port/esp32c3/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/log/cmake_install.cmake	f938a352126f27ff
+227780	228067	7874334629602687	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/porting/nimble/src/endian.c.obj	1d14a918e3f59af0
+35791	37933	7874332709712103	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/rsn_supp/pmksa_cache.c.obj	ba37ceb0fea3592e
+168764	173581	7874334039438899	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/psa_crypto_storage.c.obj	ef48e122c3f397d2
+101041	102016	7874333362215455	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32c3/rmt_periph.c.obj	714510647ce6787d
+251997	253868	7874334871783411	esp-idf/esp_diagnostics/CMakeFiles/__idf_esp_diagnostics.dir/src/esp_diagnostics_variables.c.obj	bcf7c546171a3911
+31247	33814	7874332664272167	esp-idf/esp_driver_twai/libesp_driver_twai.a	2b233197ba9aecab
+52550	54584	7874332877309414	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/mem.c.obj	cd60565d768083df
+110930	111228	7874333461104175	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_crc.c.obj	32e914f3b8d5e86c
+36100	38138	7874332712808325	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/rsn_supp/wpa_ie.c.obj	f664fe092b20d640
+85881	87372	7874333210614450	esp-idf/newlib/CMakeFiles/__idf_newlib.dir/src/scandir.c.obj	55389e6314fe3234
+121740	123276	7874333569211541	esp-idf/esp_mm/CMakeFiles/__idf_esp_mm.dir/esp_mmu_map.c.obj	b6ae29e56e880baa
+36446	38527	7874332716264759	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/utils/common.c.obj	24257124cc80ab9c
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/cmake_install.cmake	f938a352126f27ff
+36522	38653	7874332717030002	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/utils/ext_password.c.obj	63bd686a40813096
+37119	39301	7874332722992566	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/utils/wpabuf.c.obj	43dd20d681e75e94
+142916	147068	7874333780973120	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedx509.dir/x509write_crt.c.obj	cd24441211c2dba9
+38138	40596	7874332733186877	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/wps/wps.c.obj	bc9e5d30d4ebc92f
+176541	181931	7874334117213303	esp-idf/log/liblog.a	f3dfad6cb73844c2
+38292	40676	7874332734727638	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/wps/wps_attr_build.c.obj	af1a497fa838cb9c
+276912	278257	7874335120926306	esp-idf/ws2812/CMakeFiles/__idf_ws2812.dir/led_strip_rmt_ws2812.c.obj	197f7111674fd213
+38567	41044	7874332737473803	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/wps/wps_attr_process.c.obj	3708d566e34a4023
+38653	41086	7874332738339224	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/wps/wps_common.c.obj	fa6626bdc1023397
+215672	217668	7874334508518039	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_hs_conn.c.obj	75b63b86471a3f2e
+132142	136820	7874333673225805	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_ticket.c.obj	d20e63dfb2c95d5d
+112263	115061	7874333474434513	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/panic.c.obj	b7441e40791f4f42
+83255	85057	7874333184347123	esp-idf/pthread/CMakeFiles/__idf_pthread.dir/pthread_rwlock.c.obj	829f93d6a9ffb567
+256812	257290	7874334923326049	rmaker_ota_server.crt.S	b24ee65eb41b59ff
+38976	41542	7874332741565792	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/wps/wps_dev_attr.c.obj	6b96fd6b62539f9f
+255676	256561	7874334908575060	esp-idf/unity/CMakeFiles/__idf_unity.dir/unity_port_esp32.c.obj	b59847fa404f0e41
+41542	43620	7874332767222286	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/esp_wpa3.c.obj	4f55b307a04a3585
+93389	94041	7874333285701987	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/sleep_usb.c.obj	57b5664827beef58
+100502	101245	7874333356828342	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32c3/gpio_periph.c.obj	b8f90899dddf29cd
+99379	101040	7874333345608705	esp-idf/esp_security/CMakeFiles/__idf_esp_security.dir/src/esp_ds.c.obj	ebd603e7e1487b06
+241127	242923	7874334763072603	esp-idf/espressif__rmaker_common/CMakeFiles/__idf_espressif__rmaker_common.dir/src/console/rmaker_common_cmds.c.obj	2ed7e0a78e069a33
+39896	42966	7874332750764757	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/common/sae_pk.c.obj	1c316358df9853af
+100006	101158	7874333351871083	esp-idf/esp_security/CMakeFiles/__idf_esp_security.dir/src/esp_crypto_periph_clk.c.obj	5841184acbc3f4c5
+150064	152796	7874333852449165	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/constant_time.c.obj	b0d2181c4a802edf
+40357	43728	7874332755382004	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/esp_eap_client.c.obj	f522fd801c571114
+64159	66043	7874332993392336	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/ppp.c.obj	1f8a20e96c074f07
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/bt/cmake_install.cmake	f938a352126f27ff
+40596	41869	7874332757773020	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/esp_wpa2_api_port.c.obj	2412ed49531c8aeb
+132079	138063	7874333672600549	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_msg.c.obj	bdd545047ce2e242
+103983	105088	7874333391638668	esp-idf/log/CMakeFiles/__idf_log.dir/src/log_format_text.c.obj	c6daf3a95116188f
+238648	244648	7874334738292692	esp-idf/protocomm/CMakeFiles/__idf_protocomm.dir/src/crypto/srp6a/esp_srp_mpi.c.obj	56c3b5a61369a3fc
+48202	50778	7874332833825900	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/api/api_msg.c.obj	2b5feb15a40b1f20
+99143	100006	7874333343232267	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp_memprot_conv.c.obj	4667204fc8b69f63
+274320	275753	7874335094996978	esp-idf/spiffs/CMakeFiles/__idf_spiffs.dir/spiffs/src/spiffs_nucleus.c.obj	aeaa9c211ad69ba7
+40676	42831	7874332758568440	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/esp_wpa_main.c.obj	8aa39ab293157e1b
+40917	43388	7874332760979258	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/esp_wpas_glue.c.obj	d2dccb28f6970aed
+73732	78629	7874333089132708	esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_handle_locked.cpp.obj	b1a0cddb184306ad
+84893	86263	7874333200739877	esp-idf/newlib/CMakeFiles/__idf_newlib.dir/src/random.c.obj	d4b19f469c285e02
+255653	256459	7874334908335074	esp-idf/unity/CMakeFiles/__idf_unity.dir/unity_utils_cache.c.obj	ea107048081872e1
+41044	43451	7874332762245012	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/esp_common.c.obj	a29483d127528796
+251040	253195	7874334862199684	esp-idf/esp_diagnostics/CMakeFiles/__idf_esp_diagnostics.dir/src/esp_diagnostics_utils.c.obj	c08189ca2f4d267c
+188240	188649	7874334237776810	bootloader-prefix/src/bootloader-stamp/bootloader-patch	1542dd88aca97d20
+41086	43512	7874332762670299	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/esp_wps.c.obj	a5917eeff5b63ca7
+206151	206987	7874334413313707	esp-idf/esp_pm/CMakeFiles/__idf_esp_pm.dir/pm_trace.c.obj	9b469d4eb3f24c81
+41869	45113	7874332770493754	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/esp_hostap.c.obj	86e47bd1e454bce8
+264947	265121	7874335001272552	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/__/__/rmaker_ota_server.crt.S.obj	fd3e12485cf7be8f
+99101	100057	7874333342822255	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/esp_memprot.c.obj	db955cbcb27172d5
+42831	46414	7874332780122290	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/crypto/tls_mbedtls.c.obj	5256f194c16a5a11
+147069	149382	7874333822496231	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/bignum_mod_raw.c.obj	e711097cd2da9f56
+52674	54855	7874332878550172	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/netif.c.obj	d902fa547341e040
+64723	66821	7874332999034731	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/pppcrypt.c.obj	be073e404b1f518d
+58705	61062	7874332938856666	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv6/ip6_addr.c.obj	85a742b21f937e3e
+37257	38931	7874332724373430	esp-idf/esp_driver_sdm/libesp_driver_sdm.a	6e85c817e3c17140
+272202	273711	7874335073832927	esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/diskio/diskio_sdmmc.c.obj	d867d4210f42806e
+65960	67901	7874333011399960	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/port/hooks/tcp_isn_default.c.obj	b53bdeb15f5447d7
+179732	184258	7874334149127883	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/d137f33e629c5f458f8d8735f729c379/esp_ds/esp_rsa_sign_alt.c.obj	e05ff6a33bc080fa
+43326	46563	7874332785069206	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/crypto/crypto_mbedtls-bignum.c.obj	af8b32e66a97aeed
+149594	152909	7874333847742119	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/cipher_wrap.c.obj	a65f6a28d881a3dd
+43388	46778	7874332785684601	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/crypto/crypto_mbedtls-rsa.c.obj	ecbdf266d2b0ff21
+43452	46699	7874332786324916	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/crypto/crypto_mbedtls-ec.c.obj	2b4b3e0296d04759
+153484	155731	7874333886643878	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/ecp_curves_new.c.obj	11700054d63b1c5d
+43620	46094	7874332788005641	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/rc4.c.obj	78aafbaa28322580
+45114	47733	7874332802936960	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/esp_supplicant/src/crypto/fastpbkdf2.c.obj	29962df02f7ffdc3
+45288	47695	7874332804687960	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/aes-wrap.c.obj	6565f1c859eaf320
+243994	244786	7874334791739783	esp-idf/esp_https_server/libesp_https_server.a	45cd9e50f13ab1b7
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/espressif__rmaker_common/cmake_install.cmake	f938a352126f27ff
+45742	47560	7874332809220102	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/aes-unwrap.c.obj	9e694e7ec0443500
+94264	97451	7874333294445324	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/dma/async_memcpy_gdma.c.obj	65ca38a548ecf3bf
+46095	48201	7874332812751782	esp-idf/wpa_supplicant/CMakeFiles/__idf_wpa_supplicant.dir/src/crypto/aes-ccm.c.obj	7d4f5306d22339b6
+46699	49341	7874332818804530	esp-idf/esp_netif/CMakeFiles/__idf_esp_netif.dir/lwip/esp_netif_lwip.c.obj	141facd4e1fa5e6e
+79235	80592	7874333144159838	esp-idf/esp_event/CMakeFiles/__idf_esp_event.dir/esp_event_private.c.obj	f654d4f17ffc82e8
+96031	99143	7874333312113182	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/esp_clock_output.c.obj	79396b2acb9cd5ff
+46779	48753	7874332819589981	esp-idf/esp_netif/CMakeFiles/__idf_esp_netif.dir/lwip/esp_netif_sntp.c.obj	f80deef6cf6d87e8
+47645	50244	7874332828263509	esp-idf/esp_netif/CMakeFiles/__idf_esp_netif.dir/lwip/netif/wlanif.c.obj	99e5c979c2cf0f0d
+104022	105129	7874333392028648	esp-idf/log/CMakeFiles/__idf_log.dir/src/log_print.c.obj	8df86c489e3c94a8
+47696	50311	7874332828758727	esp-idf/esp_netif/CMakeFiles/__idf_esp_netif.dir/lwip/netif/ethernetif.c.obj	f2db91d99d73ba2
+56234	58704	7874332914140598	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv4/ip4.c.obj	ea2fff606706f4c3
+104255	105395	7874333394359624	esp-idf/log/CMakeFiles/__idf_log.dir/src/os/log_write.c.obj	e67a5c843e0aa46d
+47838	49699	7874332830184121	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/apps/sntp/sntp.c.obj	e9cfa50f1b966430
+47983	50362	7874332831635043	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/api/api_lib.c.obj	be08ec3770e7bcad
+195175	196990	7874334303557260	esp-idf/spi_flash/libspi_flash.a	43dbad6d6059a717
+94041	97501	7874333292214359	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/dma/gdma.c.obj	74baa8101f49da9d
+152909	157124	7874333880896559	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/ecp.c.obj	db1a576e5221161
+49341	51713	7874332845215911	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/api/if_api.c.obj	546eaaf6afcc1955
+63451	64986	7874332986324169	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/lcp.c.obj	10adc55ce697ccef
+138453	143333	7874333736328351	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedx509.dir/x509.c.obj	b986e8ba36c1ed82
+49699	52146	7874332848797524	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/api/netbuf.c.obj	b4400c64e42dbc7a
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_dac/cmake_install.cmake	f938a352126f27ff
+50049	52297	7874332852293787	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/api/netdb.c.obj	a6cf308a768fd23c
+50179	51964	7874332853594453	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/api/netifapi.c.obj	79488fa575ed2cd2
+281741	281938	7874335170957558	server.crt.S	aac44a2c92864e6d
+50245	52550	7874332854254519	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/api/sockets.c.obj	a868032f6abf215e
+121577	122817	7874333567570916	esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_os_func_noos.c.obj	2e2e2f63f67e0c47
+50312	52674	7874332854919845	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/api/tcpip.c.obj	5bf4c5f0934c3bc7
+50362	52586	7874332855425294	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/apps/sntp/sntp.c.obj	bbff287b79cd7a77
+50778	52833	7874332859586913	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/apps/netbiosns/netbiosns.c.obj	ff40ecd2d4ae3b5e
+112142	115022	7874333473229100	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/int_wdt.c.obj	a3e3a816fd7cc8aa
+109217	110596	7874333443981968	esp-idf/hal/CMakeFiles/__idf_hal.dir/spi_hal_iram.c.obj	6615e716909461ab
+101759	102952	7874333369393346	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32c3/wdt_periph.c.obj	f01dbce5f785878b
+51713	53463	7874332868935880	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/dns.c.obj	96c730e5c05c4f95
+51964	53759	7874332871452191	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/inet_chksum.c.obj	94c2c82dc5bc1c69
+52146	53927	7874332873267703	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/init.c.obj	4b9fc45493b707ca
+228224	230385	7874334634044570	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/porting/nimble/src/os_msys_init.c.obj	4bc50f664f6c8000
+52297	54354	7874332874778443	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ip.c.obj	62db4d70765c6be
+169037	172876	7874334042175224	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/psa_its_file.c.obj	175d4a3b0d54b626
+54354	56234	7874332895347239	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/tcp_in.c.obj	96ab37ed912b634b
+54584	56855	7874332897653300	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/tcp_out.c.obj	5dd80c6eb3d44b29
+101158	102247	7874333363390823	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32c3/i2s_periph.c.obj	bb017743f3e8b980
+151327	153802	7874333865079595	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/dhm.c.obj	498cb9738ce89de0
+255921	256949	7874334911015930	esp-idf/wear_levelling/CMakeFiles/__idf_wear_levelling.dir/Partition.cpp.obj	49f213ef0162d556
+54760	57195	7874332899404086	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/timeouts.c.obj	90e04fd0a88671dd
+166981	174248	7874334021619698	esp-idf/soc/libsoc.a	c20705b5a2817d96
+47572	50391	7874332827523352	esp-idf/sdmmc/libsdmmc.a	69ca1803932b554a
+54855	57657	7874332900354404	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/udp.c.obj	87a86e466732cb21
+96229	98905	7874333314094110	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/rtc_clk_init.c.obj	febcd64ce14af145
+250311	252673	7874334854911476	esp-idf/espressif__esp_secure_cert_mgr/CMakeFiles/__idf_espressif__esp_secure_cert_mgr.dir/srcs/esp_secure_cert_tlv_read.c.obj	f0dfebd951194165
+61758	63864	7874332969381021	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/chap_ms.c.obj	bb736ec96ecfd30d
+55345	58062	7874332905261652	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv4/etharp.c.obj	5a4ea45e3b48bd89
+55976	58123	7874332911569696	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv4/icmp.c.obj	1973a946ec15202f
+1537	3674	7874607415178518	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/bootloader/bootloader.bin	eedf260065dbdb06
+56021	58614	7874332912019631	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv4/igmp.c.obj	200c604633c52bc8
+271356	273471	7874335065369692	esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/src/ffunicode.c.obj	b4e378ef435126f
+56856	59268	7874332920363551	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv4/ip4_napt.c.obj	95121abfdb9b5497
+106472	107519	7874333416519545	esp-idf/hal/CMakeFiles/__idf_hal.dir/uart_hal.c.obj	e1ec04e98b6c2b92
+83125	84683	7874333183051642	esp-idf/pthread/CMakeFiles/__idf_pthread.dir/pthread.c.obj	4e78c2f6cd376096
+57196	59835	7874332923765090	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv4/ip4_addr.c.obj	942764de190769fb
+57492	59561	7874332926731465	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv4/ip4_frag.c.obj	28445ec85b9e5d91
+230535	231697	7874334657154024	esp-idf/console/CMakeFiles/__idf_console.dir/linenoise/linenoise.c.obj	f5eef933a29d573d
+70694	72340	7874333058740258	esp-idf/esp_vfs_console/CMakeFiles/__idf_esp_vfs_console.dir/vfs_console.c.obj	c741ebd3630676a8
+57658	59779	7874332928387060	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv6/dhcp6.c.obj	c28215194dff4436
+78525	79673	7874333137051862	esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_bootloader_xts_aes.c.obj	b8a04bd711767e12
+58062	60104	7874332932464040	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv6/icmp6.c.obj	4a9fc81e2544be51
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/newlib/src/port/cmake_install.cmake	f938a352126f27ff
+59269	61388	7874332944489270	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv6/ip6_frag.c.obj	e0a16b8f51b9f372
+260676	263417	7874334958565688	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/core/esp_rmaker_param_cmd_resp.c.obj	3d107a36ddcb2fde
+59561	61723	7874332947415558	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv6/mld6.c.obj	720a6538e8cc7d9a
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/driver/cmake_install.cmake	f938a352126f27ff
+247807	249445	7874334829875757	esp-idf/esp_schedule/CMakeFiles/__idf_esp_schedule.dir/src/esp_schedule.c.obj	4142d4617d532a5e
+190234	191539	7874334254139643	esp-idf/esp_rom/libesp_rom.a	fdded24dd2f9e392
+61724	63451	7874332969040886	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/chap-new.c.obj	812df5da3bfdacc9
+59779	62009	7874332949596600	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/core/ipv6/nd6.c.obj	bfbce39a67f9f043
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/mbedtls/mbedtls/3rdparty/p256-m/cmake_install.cmake	f938a352126f27ff
+59836	61758	7874332950166590	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ethernet.c.obj	9c0e50ad58eb4c5f
+90243	91864	7874333254238286	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/clk_ctrl_os.c.obj	b6e8b914520b6a1d
+175368	178590	7874334105488023	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/ffab23dde0bf650f0c733f3f0ce24b73/dma/esp_aes_gdma_impl.c.obj	2f91d1be33ea335
+83196	84786	7874333183767131	esp-idf/pthread/CMakeFiles/__idf_pthread.dir/pthread_local_storage.c.obj	865501f18e69583f
+60261	62206	7874332954423710	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/slipif.c.obj	b9fac118c72b240
+80593	82296	7874333157735594	esp-idf/esp_driver_gptimer/CMakeFiles/__idf_esp_driver_gptimer.dir/src/gptimer.c.obj	f301214bf5ad8ce9
+60564	62814	7874332957450519	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/auth.c.obj	8a762bfbd72a27d9
+105353	106541	7874333405339514	esp-idf/hal/CMakeFiles/__idf_hal.dir/mmu_hal.c.obj	b89c9d77235b1c2d
+110596	112052	7874333457767968	esp-idf/hal/CMakeFiles/__idf_hal.dir/esp32c3/rtc_cntl_hal.c.obj	93ba7270d5427518
+99695	100558	7874333348754803	esp-idf/esp_security/CMakeFiles/__idf_esp_security.dir/src/esp_crypto_lock.c.obj	68fe744f19e59ad1
+61062	62850	7874332962427705	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/ccp.c.obj	1f780b86eaae08c5
+227228	228224	7874334624080192	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_eatt.c.obj	21d79536675f720
+61388	63242	7874332965684629	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/chap-md5.c.obj	bbd3df6d8d85beeb
+270609	272728	7874335057896574	esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/diskio/diskio.c.obj	de52007bf4ceb9d8
+62009	64080	7874332971897261	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/demand.c.obj	2a1a5180ba87ea2e
+94227	96030	7874333294075204	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/dma/esp_async_memcpy.c.obj	e1fc993f33863fa0
+79673	81288	7874333148536933	esp-idf/esp_driver_uart/CMakeFiles/__idf_esp_driver_uart.dir/src/uart_wakeup.c.obj	a2d9ebaac043816a
+62206	64041	7874332973868197	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/eap.c.obj	6ad2c597c5a4a697
+62282	64159	7874332974623613	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/ecp.c.obj	88959f27a6751a8b
+103640	105019	7874333388206781	esp-idf/log/CMakeFiles/__idf_log.dir/src/buffer/log_buffers.c.obj	5cbea0710ea47de2
+62384	64193	7874332975649159	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/eui64.c.obj	4298fa4629f83cb
+83314	84893	7874333184942569	esp-idf/pthread/CMakeFiles/__idf_pthread.dir/pthread_semaphore.c.obj	c55a2e6a0d2f1b4b
+62815	64723	7874332979951079	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/fsm.c.obj	3c96167611068c08
+72785	77333	7874333079664020	esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_page.cpp.obj	2e974e155f05fba9
+1537	3674	7874607415178518	bootloader-prefix/src/bootloader-stamp/bootloader-build	eedf260065dbdb06
+63242	65113	7874332984223110	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/ipv6cp.c.obj	acc0916837f18a24
+132469	136015	7874333676492213	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_tls13_server.c.obj	8f62aaaaafb7dfd2
+64080	65806	7874332992602183	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/multilink.c.obj	f728e40a27b6cedc
+65533	67290	7874333007137999	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/upap.c.obj	8822ba710a1062fd
+53785	56807	7874332889649881	esp-idf/esp_gdbstub/libesp_gdbstub.a	fb4cea28c6b56ab3
+64193	65658	7874332993737588	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/pppapi.c.obj	444c6e59f79e6c1f
+65806	67844	7874333009864367	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/vj.c.obj	5e5388f974b55749
+69605	71375	7874333047860281	esp-idf/vfs/CMakeFiles/__idf_vfs.dir/vfs.c.obj	2e85dca02839210a
+66645	68730	7874333018257844	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/port/debug/lwip_debug.c.obj	a314495b46ea6e86
+85923	87568	7874333211034465	esp-idf/newlib/CMakeFiles/__idf_newlib.dir/src/syscalls.c.obj	b70325e988bbad6d
+143921	146477	7874333791017442	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/aesce.c.obj	6b2eb8f75f8910ab
+66723	68599	7874333019033179	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/port/sockets_ext.c.obj	a876990513e710ea
+66786	68633	7874333019668621	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/port/freertos/sys_arch.c.obj	b9b91c15c210be42
+129435	133268	7874333646159448	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_cookie.c.obj	de3a9a7a28389561
+207932	209647	7874334431131223	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/hci_log/bt_hci_log.c.obj	279c67caab778686
+82076	83535	7874333172567132	esp-idf/esp_timer/CMakeFiles/__idf_esp_timer.dir/src/esp_timer_impl_systimer.c.obj	f94c94027bc4723c
+66821	68492	7874333020018614	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/port/if_index.c.obj	cdeff609d69d756
+269120	270859	7874335043005564	esp-idf/esp_lcd/CMakeFiles/__idf_esp_lcd.dir/src/esp_lcd_panel_ops.c.obj	e9070162beb56a8
+105871	106631	7874333410516767	esp-idf/hal/CMakeFiles/__idf_hal.dir/color_hal.c.obj	858d36031cc4e0cd
+77270	79707	7874333124506940	esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_partition_lookup.cpp.obj	c81e46b8f8dd8baf
+67290	69458	7874333024705790	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/port/acd_dhcp_check.c.obj	b7709900bd10f7c
+111289	112397	7874333464695923	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_systimer.c.obj	e032f749c9c31e40
+235848	250036	7874334710280887	esp-idf/bt/libbt.a	c49210f31227e955
+89278	90601	7874333244589542	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/cpu.c.obj	28562e4bf61125b7
+67844	69605	7874333030242622	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/apps/ping/esp_ping.c.obj	16dede8855805fc7
+253631	255202	7874334888120320	esp-idf/esp_schedule/libesp_schedule.a	edbeb0e3f0b9fb57
+67902	69570	7874333030828035	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/apps/ping/ping.c.obj	82816e8d1eac9f76
+68492	70130	7874333036730531	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/polarssl/arc4.c.obj	43873bf62d33ab7a
+275190	276821	7874335103705215	esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/src/wifi_ctrl.c.obj	bdc4e61571f0857f
+68599	70729	7874333037795937	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/polarssl/des.c.obj	1fff2bb5df0068c8
+68731	70860	7874333039111313	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/polarssl/md5.c.obj	9db8b143f83e7fa9
+69458	71170	7874333046379629	esp-idf/lwip/CMakeFiles/__idf_lwip.dir/lwip/src/netif/ppp/polarssl/sha1.c.obj	dc16af1f23375d84
+223949	225877	7874334591297088	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_hs_flow.c.obj	4ae80f743f197285
+73050	77648	7874333082304920	esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_storage.cpp.obj	432adf622f870c6d
+69656	71294	7874333048360515	esp-idf/vfs/CMakeFiles/__idf_vfs.dir/vfs_eventfd.c.obj	126a6471f584267e
+91505	92461	7874333266848869	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/io_mux.c.obj	2997a3054ed52f9a
+240338	241499	7874334755189269	esp-idf/espressif__rmaker_common/CMakeFiles/__idf_espressif__rmaker_common.dir/src/utils.c.obj	935672c19b68753d
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_system/port/soc/esp32c3/cmake_install.cmake	f938a352126f27ff
+88789	90209	7874333239702326	esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/stream_buffer.c.obj	692a1e61d6510c24
+70131	72380	7874333053117466	esp-idf/vfs/CMakeFiles/__idf_vfs.dir/vfs_semihost.c.obj	231b327faded92fa
+81817	83195	7874333169980961	esp-idf/esp_timer/CMakeFiles/__idf_esp_timer.dir/src/ets_timer_legacy.c.obj	77c961f4e104e636
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_bootloader_format/cmake_install.cmake	f938a352126f27ff
+277097	278503	7874335122777006	esp-idf/button/CMakeFiles/__idf_button.dir/iot_button.c.obj	db0bcdc0fe68f63e
+100609	101472	7874333357893717	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32c3/adc_periph.c.obj	509cdfc0f58d89bc
+60171	63801	7874332953518371	esp-idf/esp_wifi/libesp_wifi.a	288bde7b9ff0c11a
+70598	72623	7874333057784794	esp-idf/vfs/CMakeFiles/__idf_vfs.dir/nullfs.c.obj	fecf205b3f5f6654
+216199	218302	7874334513794878	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_sm.c.obj	12ec7a23784b6ba9
+70861	72146	7874333060406230	esp-idf/esp_driver_usb_serial_jtag/CMakeFiles/__idf_esp_driver_usb_serial_jtag.dir/src/usb_serial_jtag_connection_monitor.c.obj	17f02d0cb1bd2eaa
+71170	72975	7874333063507492	esp-idf/esp_driver_usb_serial_jtag/CMakeFiles/__idf_esp_driver_usb_serial_jtag.dir/src/usb_serial_jtag_vfs.c.obj	e502d6089e8ceb1d
+180418	184503	7874334155986174	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/87bb28860113d593894c990b8818e639/port/sha/core/esp_sha1.c.obj	7358c60829ae000c
+71444	73050	7874333066248396	esp-idf/esp_phy/CMakeFiles/__idf_esp_phy.dir/src/phy_common.c.obj	33b04da9a87306ad
+90567	91922	7874333257474773	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/intr_alloc.c.obj	1af85b9979a69a33
+170020	175261	7874334051999818	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/rsa.c.obj	1225b9d4fd252365
+72341	73732	7874333075216905	esp-idf/esp_phy/CMakeFiles/__idf_esp_phy.dir/src/btbb_init.c.obj	7d587f36a8ecd05
+72380	77910	7874333075612271	esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_api.cpp.obj	c91067f392821b20
+254541	255509	7874334897219899	esp-idf/espressif__esp_rcp_update/libespressif__esp_rcp_update.a	706f8457fa33411d
+81289	83124	7874333164693575	esp-idf/esp_driver_gptimer/CMakeFiles/__idf_esp_driver_gptimer.dir/src/gptimer_common.c.obj	1bfaf847f9f53670
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/nvs_sec_provider/cmake_install.cmake	f938a352126f27ff
+122687	124199	7874333578680389	esp-idf/esp_mm/CMakeFiles/__idf_esp_mm.dir/esp_cache_utils.c.obj	dee56902556e8a48
+3955	4971	7874607447728508	CMakeFiles/bootloader-complete	5aa3af0fd0e9be26
+72623	77446	7874333078033190	esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_cxx_api.cpp.obj	fb2928be3b7fd6ec
+72730	77270	7874333079108543	esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_item_hash_list.cpp.obj	f6863af18943751a
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_jpeg/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_sdspi/cmake_install.cmake	f938a352126f27ff
+72975	77773	7874333081554960	esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_pagemanager.cpp.obj	1a11f3c1f3c71e6d
+223464	225640	7874334586439869	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_gap.c.obj	84164efbeabea990
+73460	78558	7874333086406731	esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_handle_simple.cpp.obj	fdbcdd1027b2c26b
+74225	77392	7874333094059852	esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_partition.cpp.obj	bc52a8615745e81d
+98713	100502	7874333338930669	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/sar_periph_ctrl.c.obj	dd054e574f4ac92e
+77333	81885	7874333125136916	esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_partition_manager.cpp.obj	9d03046bd92995e4
+77392	81817	7874333125722342	esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_types.cpp.obj	3ee381de7e85ca21
+1537	3674	7874607415178518	bootloader/bootloader.elf	eedf260065dbdb06
+108390	109156	7874333435708394	esp-idf/hal/CMakeFiles/__idf_hal.dir/sdm_hal.c.obj	56b872be95ca54d9
+77648	79271	7874333128293117	esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_bootloader.c.obj	ca316eaccab78923
+106283	107269	7874333414633800	esp-idf/hal/CMakeFiles/__idf_hal.dir/systimer_hal.c.obj	716f1365475440a8
+77773	82629	7874333129543948	esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_encrypted_partition.cpp.obj	e6ee4c68818a577b
+146939	149002	7874333821190582	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/bignum_mod.c.obj	56ddb02dd1731f8a
+208033	209577	7874334432136663	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/btc/core/btc_manage.c.obj	2cedb4df469945df
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/efuse/cmake_install.cmake	f938a352126f27ff
+77911	79235	7874333130909412	esp-idf/nvs_flash/CMakeFiles/__idf_nvs_flash.dir/src/nvs_bootloader_aes.c.obj	f03abdc83b1bcfa0
+78630	80154	7874333138107281	esp-idf/esp_event/CMakeFiles/__idf_esp_event.dir/esp_event.c.obj	2a883f1504656bda
+126898	128140	7874333620783956	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/esp_efuse_utility.c.obj	a875a27fe1650cd
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/mbedtls/cmake_install.cmake	f938a352126f27ff
+79707	81919	7874333148876920	esp-idf/esp_driver_uart/CMakeFiles/__idf_esp_driver_uart.dir/src/uhci.c.obj	7cac20cf83f5f310
+137198	141819	7874333723783158	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/87bb28860113d593894c990b8818e639/port/dynamic/esp_ssl_cli.c.obj	803a2605928ee531
+79922	81742	7874333151027804	esp-idf/esp_driver_uart/CMakeFiles/__idf_esp_driver_uart.dir/src/uart_vfs.c.obj	904a5101bcc9edbc
+148848	152317	7874333840283988	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/ccm.c.obj	53a49e43094da50d
+80154	82076	7874333153348770	esp-idf/esp_ringbuf/CMakeFiles/__idf_esp_ringbuf.dir/ringbuf.c.obj	2a8b490cf037570f
+119025	120468	7874333542053851	esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_chip_drivers.c.obj	a500b8f0cbf5fc40
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/freertos/cmake_install.cmake	f938a352126f27ff
+81405	83314	7874333165849117	esp-idf/esp_timer/CMakeFiles/__idf_esp_timer.dir/src/esp_timer.c.obj	7002fb65209d23c7
+174492	177104	7874334096729145	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/version_features.c.obj	94798366a7be209
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/rt/cmake_install.cmake	f938a352126f27ff
+81742	82770	7874333169225470	esp-idf/esp_timer/CMakeFiles/__idf_esp_timer.dir/src/esp_timer_init.c.obj	db2f6796052dba82
+275400	277050	7874335105805897	esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/src/handlers.c.obj	c836445d8ab5c609
+243621	244513	7874334788007964	esp-idf/espressif__esp-serial-flasher/CMakeFiles/__idf_espressif__esp-serial-flasher.dir/src/protocol_uart.c.obj	c70054b7f19c3e29
+226859	229687	7874334620393802	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_gattc_cache.c.obj	d0b4d3ce9375c0f4
+81885	83157	7874333170656429	esp-idf/esp_timer/CMakeFiles/__idf_esp_timer.dir/src/system_time.c.obj	78d8fc88c5ed62b6
+82296	83569	7874333174767993	esp-idf/cxx/CMakeFiles/__idf_cxx.dir/cxx_exception_stubs.cpp.obj	aea99fe79627bb46
+181932	190234	7874334171127883	esp-idf/hal/libhal.a	75ced3ae5dca8d30
+82770	84334	7874333179505042	esp-idf/cxx/CMakeFiles/__idf_cxx.dir/cxx_init.cpp.obj	1001ed0ee8527c9f
+105163	106093	7874333403438425	esp-idf/hal/CMakeFiles/__idf_hal.dir/esp32c3/efuse_hal.c.obj	bc5427311b169744
+257858	260548	7874334930393905	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/core/esp_rmaker_time_service.c.obj	3a25fb61a3a38eca
+83157	84973	7874333183381814	esp-idf/pthread/CMakeFiles/__idf_pthread.dir/pthread_cond_var.c.obj	ba9118c7902d5b8b
+90209	91452	7874333253898279	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/esp_clk.c.obj	193cbc60b18a8c71
+110976	113426	7874333461564338	esp-idf/esp_vfs_console/libesp_vfs_console.a	c4d8c0d994a9043a
+83570	84856	7874333187493653	esp-idf/newlib/CMakeFiles/__idf_newlib.dir/src/abort.c.obj	169fe3ab45309b0f
+209577	211062	7874334447577661	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/osi/config.c.obj	b50aa3b81051cdd0
+225682	226362	7874334608628875	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_hs_resolv.c.obj	a307f6fd9c2d00d5
+236247	237397	7874334714272461	esp-idf/protobuf-c/libprotobuf-c.a	ae99594324774776
+84683	85539	7874333198638975	esp-idf/newlib/CMakeFiles/__idf_newlib.dir/src/heap.c.obj	aaa28ab59ff0aea0
+233452	235453	7874334686321050	esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_rex.c.obj	201e38890f946307
+245800	247306	7874334809807338	esp-idf/espressif__network_provisioning/CMakeFiles/__idf_espressif__network_provisioning.dir/proto-c/network_config.pb-c.c.obj	10d5f0fc9d980169
+84736	86179	7874333199168961	esp-idf/newlib/CMakeFiles/__idf_newlib.dir/src/locks.c.obj	c06adfc1ca14bb40
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/espcoredump/cmake_install.cmake	f938a352126f27ff
+84974	85880	7874333201545421	esp-idf/newlib/CMakeFiles/__idf_newlib.dir/src/getentropy.c.obj	cb63b282e1c614c
+85057	86144	7874333202375505	esp-idf/newlib/CMakeFiles/__idf_newlib.dir/src/termios.c.obj	a828b22c33cd6b9a
+118917	119779	7874333540978398	esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/flash_brownout_hook.c.obj	c3552ce999f4cfbd
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_uart/cmake_install.cmake	f938a352126f27ff
+85539	86990	7874333207192452	esp-idf/newlib/CMakeFiles/__idf_newlib.dir/src/time.c.obj	751f420c422dd694
+85637	87534	7874333208178164	esp-idf/newlib/CMakeFiles/__idf_newlib.dir/src/sysconf.c.obj	b35821a8ef4beabb
+222990	224867	7874334581702992	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_eddystone.c.obj	eeded78201698c90
+151429	153784	7874333866094965	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/ecdh.c.obj	254486b88e73d114
+102053	103440	7874333372329642	esp-idf/heap/CMakeFiles/__idf_heap.dir/heap_caps.c.obj	46fe1f01195178da
+207510	208364	7874334426904193	esp-idf/riscv/CMakeFiles/__idf_riscv.dir/interrupt_intc.c.obj	ce0ae78f0af2d94e
+85764	87444	7874333209443725	esp-idf/newlib/CMakeFiles/__idf_newlib.dir/src/realpath.c.obj	e2dff33214ea5677
+86145	87926	7874333213255311	esp-idf/newlib/CMakeFiles/__idf_newlib.dir/src/reent_syscalls.c.obj	3b023f618eb57093
+86264	87488	7874333214450896	esp-idf/newlib/CMakeFiles/__idf_newlib.dir/src/flockfile.c.obj	ad0e301f73dce170
+157909	160103	7874333930898662	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/padlock.c.obj	f8f8f0eaf85580f3
+87372	88789	7874333225526088	esp-idf/freertos/CMakeFiles/__idf_freertos.dir/heap_idf.c.obj	b9827e7d0d0b6cf7
+93189	96229	7874333283701174	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/sleep_modes.c.obj	ad8212394bdbe5f3
+87445	89132	7874333226256220	esp-idf/freertos/CMakeFiles/__idf_freertos.dir/app_startup.c.obj	a2811bea5f932f13
+163436	167542	7874333986168320	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/psa_crypto_cipher.c.obj	28cea5d03818aec6
+281741	281938	7874335170957558	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/server.crt.S	aac44a2c92864e6d
+271587	273155	7874335067680583	esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/port/freertos/ffsystem.c.obj	9cfc30a07ffaef88
+87488	88896	7874333226691629	esp-idf/freertos/CMakeFiles/__idf_freertos.dir/port_common.c.obj	90af83a326ab61db
+1563	1848	7874343239459524	esp-idf/esp_app_format/libesp_app_format.a	dd660341ca2588a2
+87959	89541	7874333231393701	esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/tasks.c.obj	e13614ea978df697
+88338	89727	7874333235185376	esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/event_groups.c.obj	119300ac94fa202f
+179991	183159	7874334151708779	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/87bb28860113d593894c990b8818e639/port/bignum/bignum_alt.c.obj	ba3b56d57fb2072c
+101008	102052	7874333361885427	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32c3/ledc_periph.c.obj	87b432c6f24503e4
+88896	90566	7874333240767753	esp-idf/freertos/CMakeFiles/__idf_freertos.dir/FreeRTOS-Kernel/portable/riscv/port.c.obj	9a9a544eb03e152c
+117660	119141	7874333528627865	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/arch/riscv/debug_stubs.c.obj	b8b68023d25523b3
+89132	90529	7874333243128745	esp-idf/freertos/CMakeFiles/__idf_freertos.dir/esp_additions/idf_additions_event_groups.c.obj	1da7e61126eb86ae
+89668	90724	7874333248475930	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/esp_memory_utils.c.obj	7efedc5979083c20
+237903	239539	7874334730839089	esp-idf/protocomm/CMakeFiles/__idf_protocomm.dir/src/transports/protocomm_console.c.obj	3433ccbf1e9f4f93
+89727	90759	7874333249081170	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/cpu_region_protect.c.obj	644a12c0a7dc4199
+90529	91379	7874333257104623	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/hw_random.c.obj	51fadefbe816202c
+123240	124350	7874333584213026	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_clock_init.c.obj	dbcf9019e5082291
+90601	91828	7874333257820079	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/mac_addr.c.obj	631441c80970615a
+90725	91504	7874333259055470	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/revision.c.obj	6041a02d0dafd012
+110040	110964	7874333452205621	esp-idf/hal/CMakeFiles/__idf_hal.dir/usb_serial_jtag_hal.c.obj	333b0dafeb06ea76
+98906	100413	7874333340861423	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/adc2_init_cal.c.obj	576ac1ce5d37fa88
+90759	92314	7874333259395624	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/rtc_module.c.obj	3f73c81bffb13a1c
+90869	92211	7874333260501036	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/regi2c_ctrl.c.obj	65b369dc7ae2f1f2
+1537	3674	7874607415178518	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/bootloader/bootloader.elf	eedf260065dbdb06
+91380	91605	7874333265603388	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/esp_gpio_reserve.c.obj	9f0e1f6ae931867a
+91605	93091	7874333267864274	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/esp_clk_tree.c.obj	b9ba035f09e40957
+180837	184593	7874334160168142	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/87bb28860113d593894c990b8818e639/port/sha/core/esp_sha256.c.obj	51c04b1aad029975
+91865	93292	7874333270455218	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/dma/gdma_link.c.obj	ca6715ef4c82b100
+233169	235264	7874334683494833	esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_lit.c.obj	367c3a58f773ae1b
+91923	93493	7874333271030530	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/spi_bus_lock.c.obj	984c32d9860fef86
+146477	149577	7874333816583257	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/base64.c.obj	d9eb2a945bbc339f
+95637	98712	7874333308181162	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/sleep_wake_stub.c.obj	c80305192644877f
+92129	93741	7874333273091339	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/clk_utils.c.obj	fc3ca21355ced4e9
+164735	166981	7874333999149127	esp-idf/esp_security/libesp_security.a	f5a9d815a2734801
+268348	269646	7874335035287316	esp-idf/esp_lcd/CMakeFiles/__idf_esp_lcd.dir/src/esp_lcd_panel_io.c.obj	7744ba231ebdf05
+93292	94227	7874333284726568	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/sleep_console.c.obj	ba17a16282fd21a5
+200160	201055	7874334353398727	esp-idf/mbedtls/mbedtls/library/libmbedtls.a	2c081aa0c24aeba0
+93493	96458	7874333286737380	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/sleep_gpio.c.obj	e79c02aafe0fdfaf
+111722	114078	7874333469027604	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/crosscore_int.c.obj	a930454391f89912
+102675	104255	7874333378562702	esp-idf/log/CMakeFiles/__idf_log.dir/src/os/log_timestamp.c.obj	ce41da0febabad24
+173971	176970	7874334091511683	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/version.c.obj	73fc207f7aadc9de
+94446	95637	7874333296265978	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/systimer.c.obj	1bc78c85164caf78
+158724	162027	7874333939052228	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/pk.c.obj	bbaf64eaf7152a06
+84747	88494	7874333199279012	esp-idf/esp_netif/libesp_netif.a	84cc2606ace46288
+97452	99232	7874333326319820	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/rtc_init.c.obj	89f957f64af49878
+265	1562	7874343226483835	esp-idf/esp_app_format/CMakeFiles/__idf_esp_app_format.dir/esp_app_desc.c.obj	541c87c6221a8fed
+156470	160045	7874333916506898	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/md.c.obj	67abd4a6fba82a19
+97501	99695	7874333326815305	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/rtc_sleep.c.obj	5dad3a9ff4facc55
+98034	99324	7874333332142796	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32c3/chip_info.c.obj	cff6fec4b5b40487
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/openthread/cmake_install.cmake	f938a352126f27ff
+100057	100310	7874333352381100	esp-idf/soc/CMakeFiles/__idf_soc.dir/lldesc.c.obj	d9e92cf493b27853
+100413	100768	7874333355932805	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32c3/interrupts.c.obj	7af2f952aaf0a420
+100558	101566	7874333357388363	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32c3/uart_periph.c.obj	56ea85ae459ad6f7
+100769	101527	7874333359489267	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32c3/dedic_gpio_periph.c.obj	b921633f348d3010
+100804	101008	7874333359844535	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32c3/gdma_periph.c.obj	d7ed52d79f0925af
+100864	101930	7874333360444663	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32c3/spi_periph.c.obj	85bd85f5ffcc7fae
+122726	123810	7874333579065663	esp-idf/esp_mm/CMakeFiles/__idf_esp_mm.dir/heap_align_hw.c.obj	4361ebbcaec81b80
+256707	257125	7874334922235401	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/rmaker_claim_service_server.crt.S	330f8176f54a64e5
+184097	187492	7874334192772314	esp-idf/mbedtls/mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/everest.c.obj	873da8072faa03c9
+101245	102211	7874333364256333	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32c3/i2c_periph.c.obj	c4ab52c9b5cbc06f
+111142	112018	7874333463235089	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_efuse.c.obj	b6d13a1c2f2c1c2e
+239594	240255	7874334747751311	esp-idf/json/CMakeFiles/__idf_json.dir/cJSON/cJSON.c.obj	4f589c75ca1b0938
+101295	102577	7874333364761808	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32c3/temperature_sensor_periph.c.obj	196aa3c2162a3843
+181230	184096	7874334164109824	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/87bb28860113d593894c990b8818e639/port/sha/core/esp_sha512.c.obj	f46b07256eab04a
+101472	102675	7874333366527332	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32c3/timer_periph.c.obj	375c718ed62fe69f
+101528	102639	7874333367082545	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32c3/mpi_periph.c.obj	1343d92227942c
+101566	101758	7874333367462672	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32c3/twai_periph.c.obj	4d78720adf1ea7b2
+266778	268495	7874335019585642	esp-idf/unity/libunity.a	9d29bf1bd19304f3
+103674	105055	7874333388546958	esp-idf/log/CMakeFiles/__idf_log.dir/src/os/util.c.obj	d75d2ec92a186e68
+167542	172532	7874334027232842	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/psa_crypto_pake.c.obj	b0b6a3c9af57bcce
+102017	103674	7874333371969644	esp-idf/heap/CMakeFiles/__idf_heap.dir/heap_caps_base.c.obj	d93f71a95a888581
+137603	142335	7874333727835043	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/87bb28860113d593894c990b8818e639/port/dynamic/esp_ssl_srv.c.obj	650f978907386c89
+102952	104530	7874333381328760	esp-idf/log/CMakeFiles/__idf_log.dir/src/log_timestamp_common.c.obj	a55af0382edf1fc9
+229266	231662	7874334644463896	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/porting/npl/freertos/src/npl_os_freertos.c.obj	88ccc5b6eb10180d
+102211	103983	7874333373920557	esp-idf/heap/CMakeFiles/__idf_heap.dir/multi_heap.c.obj	6974ba5c7bbe4413
+207430	207932	7874334426104199	esp-idf/riscv/CMakeFiles/__idf_riscv.dir/vectors.S.obj	5534e60c421dfd7e
+102248	103640	7874333374280571	esp-idf/heap/CMakeFiles/__idf_heap.dir/tlsf/tlsf.c.obj	1508ce06d7cd5c14
+102578	104220	7874333377592353	esp-idf/heap/CMakeFiles/__idf_heap.dir/port/memory_layout_utils.c.obj	7b45b82c7abe0b7b
+214015	215671	7874334491956254	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/services/bas/src/ble_svc_bas.c.obj	7389053570400e55
+223768	225682	7874334589486258	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_hs_pvcy.c.obj	b60b4b1a8ec266f7
+102640	104022	7874333378202498	esp-idf/heap/CMakeFiles/__idf_heap.dir/port/esp32c3/memory_layout.c.obj	e660c55ed5b5d7fb
+108160	109217	7874333433412182	esp-idf/hal/CMakeFiles/__idf_hal.dir/i2s_hal.c.obj	2d41641d73074919
+108979	110040	7874333441595808	esp-idf/hal/CMakeFiles/__idf_hal.dir/brownout_hal.c.obj	93db3298f0e16a3b
+104685	105918	7874333398656624	esp-idf/log/CMakeFiles/__idf_log.dir/src/log_level/tag_log_level/tag_log_level.c.obj	c9164351cc0be0f5
+241499	243993	7874334766794472	esp-idf/espressif__rmaker_common/CMakeFiles/__idf_espressif__rmaker_common.dir/src/esp-mqtt/esp-mqtt-glue.c.obj	be4bab3de3ee3b16
+81364	81410	7874307502927050	CMakeFiles/7_insights.elf.dir/project_elf_src_esp32c3.c.obj	d2213c774b477662
+105019	106239	7874333401993095	esp-idf/log/CMakeFiles/__idf_log.dir/src/log_level/tag_log_level/linked_list/log_linked_list.c.obj	344ce41545b44097
+105055	106125	7874333402353098	esp-idf/log/CMakeFiles/__idf_log.dir/src/log_level/tag_log_level/cache/log_binary_heap.c.obj	ee0f9de62c1dfdda
+105129	106283	7874333403098425	esp-idf/hal/CMakeFiles/__idf_hal.dir/efuse_hal.c.obj	7ea763132a2cf829
+105200	106506	7874333403803981	esp-idf/hal/CMakeFiles/__idf_hal.dir/wdt_hal_iram.c.obj	5bcb7011311bc2fc
+105395	106471	7874333405764867	esp-idf/hal/CMakeFiles/__idf_hal.dir/cache_hal.c.obj	9b0825d9efc68188
+153568	156470	7874333887479245	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/entropy.c.obj	d17b9663e192d781
+105918	107399	7874333410992059	esp-idf/hal/CMakeFiles/__idf_hal.dir/spi_flash_hal.c.obj	74971ae02e8a1bae
+256562	256706	7874334917423758	esp-idf/wear_levelling/CMakeFiles/__idf_wear_levelling.dir/crc32.cpp.obj	dbe55ed46ed9c51b
+248290	249503	7874334834703073	esp-idf/esp_schedule/CMakeFiles/__idf_esp_schedule.dir/src/esp_schedule_nvs.c.obj	ced8086d09d0bc53
+106093	107308	7874333412742878	esp-idf/hal/CMakeFiles/__idf_hal.dir/spi_flash_hal_iram.c.obj	4a56eb2fc0f683c0
+234790	235888	7874334699701520	esp-idf/protobuf-c/CMakeFiles/__idf_protobuf-c.dir/protobuf-c/protobuf-c/protobuf-c.c.obj	372efd858718fe2b
+106125	107232	7874333413062892	esp-idf/hal/CMakeFiles/__idf_hal.dir/spi_flash_encrypt_hal_iram.c.obj	8d591ae1aead3fb1
+106240	107486	7874333414198317	esp-idf/hal/CMakeFiles/__idf_hal.dir/esp32c3/clk_tree_hal.c.obj	afb2f44fe7f9afb6
+256988	257792	7874334921685329	esp-idf/qrcode/CMakeFiles/__idf_qrcode.dir/esp_qrcode_main.c.obj	3ef67838c193ff56
+152796	155399	7874333879765817	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/ecjpake.c.obj	5ceb5ffead3335ff
+207693	209372	7874334428735049	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/btc/core/btc_alarm.c.obj	9a9b086c0575a15a
+256459	257279	7874334916398342	esp-idf/wear_levelling/CMakeFiles/__idf_wear_levelling.dir/WL_Ext_Safe.cpp.obj	70602597181faf89
+106542	107892	7874333417224723	esp-idf/hal/CMakeFiles/__idf_hal.dir/gpio_hal.c.obj	33b0f6d448f64dfa
+106631	107765	7874333418120116	esp-idf/hal/CMakeFiles/__idf_hal.dir/timer_hal.c.obj	bdd52599edadb42e
+251764	253631	7874334869452708	esp-idf/esp_diagnostics/CMakeFiles/__idf_esp_diagnostics.dir/src/esp_diagnostics_metrics.c.obj	c4f1cf0b49b28ba1
+141819	148362	7874333770003388	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedx509.dir/x509_crt.c.obj	dda4cb563f14fd5e
+107233	108390	7874333424133211	esp-idf/hal/CMakeFiles/__idf_hal.dir/ledc_hal.c.obj	5e427529d2dd1a18
+204861	205164	7874334400413703	esp-idf/mbedtls/mbedtls/3rdparty/p256-m/libp256m.a	799438203b52cf80
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/heap/cmake_install.cmake	f938a352126f27ff
+107269	108160	7874333424493295	esp-idf/hal/CMakeFiles/__idf_hal.dir/ledc_hal_iram.c.obj	bc36701e53004a32
+107308	108539	7874333424888630	esp-idf/hal/CMakeFiles/__idf_hal.dir/i2c_hal.c.obj	9a17fb8a455d25dd
+153785	156417	7874333889650015	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/entropy_poll.c.obj	85138b3c1f9ef05b
+272658	274123	7874335078379814	esp-idf/nvs_sec_provider/CMakeFiles/__idf_nvs_sec_provider.dir/nvs_sec_provider.c.obj	4b60dd1bbb5d7be3
+107399	108794	7874333425794039	esp-idf/hal/CMakeFiles/__idf_hal.dir/i2c_hal_iram.c.obj	22d877c3e0672921
+107486	108593	7874333426669613	esp-idf/hal/CMakeFiles/__idf_hal.dir/rmt_hal.c.obj	a42c720583ccdc95
+117446	119249	7874333526267009	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/arch/riscv/debug_helpers.c.obj	f3dca312ae442127
+132066	137165	7874333672460392	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_debug_helpers_generated.c.obj	bf9630adc522c846
+247590	248918	7874334827705095	esp-idf/espressif__mdns/libespressif__mdns.a	18c19b37014b4416
+107519	108907	7874333426999482	esp-idf/hal/CMakeFiles/__idf_hal.dir/uhci_hal.c.obj	85f84f1ee52191d5
+107555	108838	7874333427359481	esp-idf/hal/CMakeFiles/__idf_hal.dir/twai_hal_sja1000.c.obj	60257e5df30eac96
+218303	220255	7874334534828691	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_hs_stop.c.obj	a58257b8026324d8
+148762	149206	7874608887427736	esp-idf/esptool_py/CMakeFiles/app_check_size	73e407c2268f58c9
+107765	108943	7874333429460386	esp-idf/hal/CMakeFiles/__idf_hal.dir/gdma_hal_top.c.obj	96bf1add7abba5a3
+108539	109668	7874333437203912	esp-idf/hal/CMakeFiles/__idf_hal.dir/adc_hal_common.c.obj	143f306428b08dc7
+206292	207755	7874334414729066	esp-idf/esp_driver_gpio/CMakeFiles/__idf_esp_driver_gpio.dir/src/gpio_pin_glitch_filter.c.obj	19c5073272d7dbc7
+108795	110003	7874333439790220	esp-idf/hal/CMakeFiles/__idf_hal.dir/adc_hal.c.obj	8c4a4b242eba8919
+260467	263089	7874334956474849	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/core/esp_rmaker_secure_boot_digest.c.obj	a4ac58b59d9e9fd7
+108907	109730	7874333440875616	esp-idf/hal/CMakeFiles/__idf_hal.dir/sha_hal.c.obj	3c4b346d5499d05e
+124752	127331	7874333599334770	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_utility.c.obj	d0d50118263d490a
+246208	247587	7874334813889067	esp-idf/espressif__network_provisioning/CMakeFiles/__idf_espressif__network_provisioning.dir/proto-c/network_ctrl.pb-c.c.obj	f3588f8a3ca18f2
+108943	109897	7874333441235622	esp-idf/hal/CMakeFiles/__idf_hal.dir/aes_hal.c.obj	c4a166101312092
+277237	278130	7874335124172425	esp-idf/app_storage/CMakeFiles/__idf_app_storage.dir/app_storage.c.obj	68de22451cd74830
+109156	110319	7874333443366593	esp-idf/hal/CMakeFiles/__idf_hal.dir/spi_hal.c.obj	212f4c55de46cba0
+232225	234098	7874334674060790	esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_int.c.obj	34106902684c20e9
+109730	110894	7874333449109248	esp-idf/hal/CMakeFiles/__idf_hal.dir/spi_slave_hal_iram.c.obj	a63dd958ddf47073
+109864	111142	7874333450444745	esp-idf/hal/CMakeFiles/__idf_hal.dir/spi_slave_hd_hal.c.obj	5602f785e04f10f0
+109897	110930	7874333450780267	esp-idf/hal/CMakeFiles/__idf_hal.dir/spi_flash_hal_gpspi.c.obj	f11e85e23b2344ff
+124676	126670	7874333598569503	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/bootloader_flash/src/bootloader_flash_config_esp32c3.c.obj	5378874fedf2af01
+109968	110824	7874333451490342	esp-idf/hal/CMakeFiles/__idf_hal.dir/hmac_hal.c.obj	39141ddbbe6f2f87
+116557	118362	7874333517377738	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/image_process.c.obj	a0fb381c851a67f8
+110003	111289	7874333451835620	esp-idf/hal/CMakeFiles/__idf_hal.dir/ds_hal.c.obj	34d0b8214e3e54fc
+110824	111722	7874333460048837	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_sys.c.obj	df686eac71415fe5
+110895	111519	7874333460754231	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_print.c.obj	48fdc024b2e36615
+110965	112262	7874333461454211	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_uart.c.obj	275ef9e1f67f6115
+217856	220680	7874334530366953	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_sm_alg.c.obj	da2802d17f36fafb
+224149	226182	7874334593297896	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_l2cap.c.obj	cb6f3545e083d872
+111049	112142	7874333462299635	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_spiflash.c.obj	2315d3c0fcb2f6bb
+116426	118290	7874333516062345	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/esp_system_chip.c.obj	4071884078125c07
+111477	116803	7874333466581555	esp-idf/esp_common/CMakeFiles/__idf_esp_common.dir/src/esp_err_to_name.c.obj	1baa35739c4c78d9
+88494	107998	7874333236746108	esp-idf/lwip/liblwip.a	8470326e94fbe07c
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_netif_stack/cmake_install.cmake	f938a352126f27ff
+112053	113829	7874333472333709	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/esp_system_console.c.obj	11f4aa06b5417f41
+5552	41800	7874353908646730	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/CMakeFiles/flash	201c2ed4a8c3b0d4
+250257	251846	7874334854371476	esp-idf/espressif__esp_rcp_update/CMakeFiles/__idf_espressif__esp_rcp_update.dir/src/esp_rcp_update.c.obj	aa04506319152fbc
+205379	206117	7874334412738274	x509_crt_bundle.S	a1ec121e45c1059a
+112087	114193	7874333472679094	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/freertos_hooks.c.obj	a222193f95888d95
+279217	280619	7874335143970317	esp-idf/spiffs/libspiffs.a	57bb9e0e567b1a9c
+257279	258576	7874334924601461	esp-idf/app_trace/CMakeFiles/__idf_app_trace.dir/app_trace_util.c.obj	5d46f0b3dbb4b852
+113830	117446	7874333490101100	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/startup_funcs.c.obj	87b5f3afd2b78862
+141831	144242	7874333770113362	esp-idf/pthread/libpthread.a	9d62036c1d714a6d
+107998	110976	7874333431786686	esp-idf/vfs/libvfs.a	f1855b0eb4148a90
+205164	205379	7874334403449633	esp-idf/mbedtls/mbedtls/3rdparty/everest/libeverest.a	b87a87790fde43cf
+114194	116062	7874333493742687	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/stack_check.c.obj	3216da7cfa2522c1
+116343	118119	7874333515236837	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/panic_handler.c.obj	46696fd20d7ae438
+176271	179383	7874334114516922	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/67902cbc777040fee24f5f8e9f446b1d/mbedtls/port/esp_mem.c.obj	b38550419b2c9455
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_mcpwm/cmake_install.cmake	f938a352126f27ff
+114429	116557	7874333496093554	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/xt_wdt.c.obj	d1602ad7b25777c8
+217441	219267	7874334526215416	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_gatts_lcl.c.obj	35b47199116cc603
+115023	117659	7874333502026302	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/task_wdt/task_wdt.c.obj	d1a84f0b541c859d
+116063	118200	7874333512430624	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/hw_stack_guard.c.obj	e1ee00425541d5f6
+116241	118917	7874333514211457	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/cpu_start.c.obj	be0029ed2801c706
+116803	118463	7874333519834081	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/arch/riscv/expression_with_stack.c.obj	21ce5f4b847d8f45
+244841	246768	7874334800208242	esp-idf/espressif__network_provisioning/CMakeFiles/__idf_espressif__network_provisioning.dir/src/network_scan.c.obj	656d3a1cc915ffeb
+117137	119025	7874333523170497	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/arch/riscv/panic_arch.c.obj	9077677731c22569
+118120	119928	7874333533004861	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/soc/esp32c3/clk.c.obj	46b9b97a08e13cc8
+118200	119462	7874333533810294	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/soc/esp32c3/reset_reason.c.obj	7c66d44f5fe5f93
+260725	264727	7874334959055789	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/core/esp_rmaker_claim.c.obj	921374bd23720713
+270682	272496	7874335058621951	esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/diskio/diskio_rawflash.c.obj	2b1c4071dcd83b9e
+113426	118000	7874333486069406	esp-idf/esp_driver_usb_serial_jtag/libesp_driver_usb_serial_jtag.a	5d4a80374bb92ff7
+118463	120275	7874333536431073	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/port/soc/esp32c3/apb_backup_dma.c.obj	2836992ded7aab3
+119141	120567	7874333543219207	esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_chip_generic.c.obj	74a4e27af798335a
+148363	150870	7874333835426823	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/camellia.c.obj	10526f271f2630c2
+150234	153484	7874333854150004	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/cmac.c.obj	d45b1edb89bda86d
+119250	120412	7874333544304621	esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_chip_issi.c.obj	c63a5e99d143608c
+119462	121041	7874333546425468	esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_chip_mxic.c.obj	72f888f2d242ff75
+257239	258649	7874334924196201	esp-idf/app_trace/CMakeFiles/__idf_app_trace.dir/app_trace.c.obj	4e09b767554b71fe
+119893	121463	7874333550732974	esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_chip_winbond.c.obj	be3df36ced13bacc
+230190	231991	7874334653712558	esp-idf/console/CMakeFiles/__idf_console.dir/commands.c.obj	a9dae08f35bc7a85
+119928	120857	7874333551092952	esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_chip_boya.c.obj	931f158efb011f4c
+120379	121222	7874333555595679	esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_chip_th.c.obj	dbcd1bf3a8f162be
+120413	121740	7874333555930972	esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/memspi_host_driver.c.obj	9cf90aa580dc4ca1
+120567	122687	7874333557476392	esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/flash_mmap.c.obj	83b89e89e2c970de
+120857	122883	7874333560382839	esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/flash_ops.c.obj	7b37c2051b8dbe91
+121222	123407	7874333564034638	esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/esp_flash_spi_init.c.obj	a9339943103b48d1
+121464	123240	7874333566445327	esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_os_func_app.c.obj	a7e47b9b503297ed
+160953	163808	7874333961331903	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/platform.c.obj	aa2ad16635de97f8
+122131	123331	7874333573113220	esp-idf/esp_mm/CMakeFiles/__idf_esp_mm.dir/port/esp32c3/ext_mem_layout.c.obj	647be7dbc03887ae
+122817	124604	7874333579981167	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_common.c.obj	43ec6543f62c5fd
+219352	221415	7874334545328239	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_att.c.obj	269bfa1162e03380
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_https_server/cmake_install.cmake	f938a352126f27ff
+123276	124790	7874333584563209	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_mem.c.obj	c13aa5a70c1047f0
+124422	125824	7874333596018441	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/bootloader_flash/src/bootloader_flash.c.obj	e1f22989a749a00f
+220255	222989	7874334554356957	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_gattc.c.obj	4aec6def72031eb7
+238112	239682	7874334732919964	esp-idf/protocomm/CMakeFiles/__idf_protocomm.dir/src/security/security0.c.obj	703a911b1aea14a7
+123407	124971	7874333585873906	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_efuse.c.obj	dc32abe0b2dca0ec
+247175	249054	7874334823553052	esp-idf/espressif__network_provisioning/CMakeFiles/__idf_espressif__network_provisioning.dir/src/scheme_ble.c.obj	baddadab066ba784
+123811	125132	7874333589905669	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/flash_encrypt.c.obj	5aefa2c8c4d863df
+253868	256630	7874334890486490	esp-idf/espressif__cbor/libespressif__cbor.a	4c4a280ebe430de8
+124199	125655	7874333593797377	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/secure_boot.c.obj	361e895e829de992
+124350	125559	7874333595302741	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_random_esp32c3.c.obj	a30c8e91b7ebcb99
+155137	157580	7874333903175892	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/hkdf.c.obj	c5e6b9f837a5c5ed
+124790	126183	7874333599710214	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/flash_partitions.c.obj	4c233016ddb0437e
+124971	126898	7874333601525594	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/esp_image_format.c.obj	a69aeaa6d42503da
+221286	223504	7874334564661107	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_att_clt.c.obj	17dfb479eba243f9
+125132	126748	7874333603126419	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_sha.c.obj	83164ce9ea219c5
+125559	127024	7874333607398050	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/esp32c3/secure_boot_secure_features.c.obj	f485504e2acdaa63
+125656	126982	7874333608363492	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/esp32c3/esp_efuse_table.c.obj	b0e1b8c033c6dc79
+126681	129094	7874333618617799	esp-idf/esp_event/libesp_event.a	1ea2e27e735842ea
+126416	127623	7874333615956789	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/esp32c3/esp_efuse_utility.c.obj	61fb0ee4574eb9f2
+126670	128108	7874333618507752	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/esp_efuse_api.c.obj	b56a07808c0fa917
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_diagnostics/cmake_install.cmake	f938a352126f27ff
+254286	256381	7874334894658904	esp-idf/espressif__network_provisioning/libespressif__network_provisioning.a	96c305ac4e08ef6f
+126748	128309	7874333619283058	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/esp_efuse_fields.c.obj	64eb5b60a9151996
+126982	128002	7874333621624088	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/efuse_controller/keys/with_key_purposes/esp_efuse_api_key.c.obj	901b6af04f371caf
+127025	128263	7874333622049354	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/esp_efuse_startup.c.obj	f0e7ba497e451171
+199104	199390	7874334342849316	esp-idf/esp_partition/libesp_partition.a	e4ae74ee9ed3e9c1
+127195	128465	7874333623750165	esp-idf/esp_partition/CMakeFiles/__idf_esp_partition.dir/partition.c.obj	eb00488a3b164a1e
+127331	128682	7874333625115560	esp-idf/esp_partition/CMakeFiles/__idf_esp_partition.dir/partition_target.c.obj	324ab7700cbf5c09
+127416	129435	7874333625970952	esp-idf/app_update/CMakeFiles/__idf_app_update.dir/esp_ota_ops.c.obj	c8500dfdd0503046
+231957	233452	7874334671369826	esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_dbl.c.obj	a51c2d5219812e8a
+269362	271587	7874335045421720	esp-idf/esp_lcd/CMakeFiles/__idf_esp_lcd.dir/i2c/esp_lcd_panel_io_i2c_v1.c.obj	d5bb87795a62aeb9
+127623	128621	7874333628041773	esp-idf/app_update/CMakeFiles/__idf_app_update.dir/esp_ota_app_desc.c.obj	30fee57914131c55
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_hw_support/lowpower/cmake_install.cmake	f938a352126f27ff
+128140	132228	7874333633208814	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/debug.c.obj	b7d8e732663f96be
+128310	132079	7874333634899749	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/mps_trace.c.obj	6da65900c909e84c
+128466	132178	7874333636465246	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_cache.c.obj	420fc6371df099dc
+161926	164879	7874333971066256	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/platform_util.c.obj	f6cd32bd01223611
+128622	132162	7874333638025947	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_ciphersuites.c.obj	55aa74b1224ff37d
+128683	132468	7874333638636095	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_client.c.obj	58e9de4e84d0d702
+132162	138452	7874333673425844	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_tls.c.obj	83df668c3b4f174d
+183160	186903	7874334183402910	esp-idf/mbedtls/mbedtls/3rdparty/p256-m/CMakeFiles/p256m.dir/p256-m_driver_entrypoints.c.obj	73fcacf0f9ed8386
+243522	243715	7874334787022540	esp-idf/espressif__esp-serial-flasher/CMakeFiles/__idf_espressif__esp-serial-flasher.dir/src/esp_stubs.c.obj	d0b075f12b32126d
+132203	137603	7874333673831278	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_tls12_server.c.obj	cbcb9d800dfbaa4e
+272347	274980	7874335075278376	esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/vfs/vfs_fat.c.obj	5d9e3ea3a2f58b87
+132228	135862	7874333674091259	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/ssl_tls13_keys.c.obj	2ae393a33c7f1535
+136015	140155	7874333711957664	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/67902cbc777040fee24f5f8e9f446b1d/mbedtls/port/mbedtls_debug.c.obj	a7bdb82c4957d7a0
+136820	139443	7874333720011169	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/87bb28860113d593894c990b8818e639/port/esp_platform_time.c.obj	5fc933fc80c8cc82
+128002	132065	7874333631833432	esp-idf/esp_bootloader_format/CMakeFiles/__idf_esp_bootloader_format.dir/esp_bootloader_desc.c.obj	baeef90c39da1b5
+137165	142504	7874333723457646	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/8ad8fbc504b84c2d8bb76859d6a24bd0/esp_mbedtls_dynamic_impl.c.obj	4eb2026197c725df
+137616	142916	7874333727964940	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/87bb28860113d593894c990b8818e639/port/dynamic/esp_ssl_tls.c.obj	59f71771046e0679
+266215	266382	7874335013962692	esp-idf/esp_insights/CMakeFiles/__idf_esp_insights.dir/__/__/mqtt_server.crt.S.obj	f3024abde45b2368
+137958	143920	7874333731391263	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedtls.dir/67902cbc777040fee24f5f8e9f446b1d/mbedtls/port/net_sockets.c.obj	799351fd273b609b
+227046	229418	7874334622264585	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_gattc_cache_conn.c.obj	e3c44293f36e86c8
+138064	143121	7874333732436750	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedx509.dir/pkcs7.c.obj	b357da07b99ab209
+139443	143152	7874333746242627	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedx509.dir/x509_create.c.obj	7a8c2876063fb94e
+244786	246208	7874334799672928	esp-idf/espressif__network_provisioning/CMakeFiles/__idf_espressif__network_provisioning.dir/src/network_config.c.obj	3c81dafabf39190e
+140155	144381	7874333753360684	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedx509.dir/x509_crl.c.obj	e4fdf3712739389d
+142336	146489	7874333775160599	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedx509.dir/x509_csr.c.obj	d46a6fd55e38c355
+142504	146309	7874333776851455	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedx509.dir/x509write.c.obj	b3f38fd4e242b31a
+143122	146938	7874333783024004	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedx509.dir/x509write_csr.c.obj	c83bff7b21468be1
+143152	146698	7874333783324001	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/aes.c.obj	3ba11c22f5d4f56d
+129094	131048	7874333642753207	esp-idf/esp_driver_uart/libesp_driver_uart.a	3a3a366d0a2632d9
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/mbedtls/mbedtls/3rdparty/cmake_install.cmake	f938a352126f27ff
+145793	148848	7874333809735228	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/asn1parse.c.obj	f0112369f8b8e6fb
+146310	149593	7874333814897781	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/asn1write.c.obj	70bffa6957791e4b
+146489	150846	7874333816703431	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/bignum.c.obj	5917f2c2e772c501
+146698	150234	7874333818789434	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/bignum_core.c.obj	8237a9dd1260f96
+147771	150064	7874333829514221	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/block_cipher.c.obj	bfa29e8312d37e4a
+149577	153117	7874333847571955	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/cipher.c.obj	2349b83d9ff24417
+153802	157513	7874333889825439	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/error.c.obj	3bd48d274cc06132
+132798	136492	7874333679784087	esp-idf/esp_driver_gptimer/libesp_driver_gptimer.a	f94229bb68257a7
+150847	154061	7874333860272568	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/ctr_drbg.c.obj	14c1e01ecc7d4e89
+150870	153567	7874333860502576	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/des.c.obj	57c73a4eb6ac129a
+155399	158658	7874333905796991	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/hmac_drbg.c.obj	ad40237e430f0aac
+156418	160083	7874333915976913	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/lms.c.obj	b459082271186f6
+206184	207062	7874334413643734	esp-idf/esp_driver_gpio/CMakeFiles/__idf_esp_driver_gpio.dir/src/gpio_glitch_filter_ops.c.obj	685137ec9693426a
+136493	138991	7874333716729617	esp-idf/esp_timer/libesp_timer.a	ed9c076db1891521
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_local_ctrl/cmake_install.cmake	f938a352126f27ff
+156870	159463	7874333920508867	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/md5.c.obj	48005779c2add954
+231698	233169	7874334668783469	esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_date.c.obj	e394cf987b6d94a4
+157124	159689	7874333923045034	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/memory_buffer_alloc.c.obj	8820f10e6af61f22
+157514	159896	7874333926936820	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/nist_kw.c.obj	9781a33792e4807d
+157580	160952	7874333927606840	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/oid.c.obj	31058e126d3bfd13
+149206	165503	7874608891880058	CMakeFiles/app.util	4294f51d4b6040e5
+158659	161925	7874333938396820	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/pem.c.obj	f1ab594a70331d4e
+220680	223403	7874334558608530	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_store.c.obj	c9122ed1697039fe
+159464	162889	7874333946440301	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/pk_ecc.c.obj	dcbdb264e65e7df6
+159689	163150	7874333948701419	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/pk_wrap.c.obj	256c9f34d5086940
+176971	180418	7874334121515089	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/87bb28860113d593894c990b8818e639/port/aes/esp_aes_xts.c.obj	107fc8f16caa9e4
+160045	163476	7874333952263075	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/pkcs5.c.obj	820c8e07dafcac3d
+160104	163941	7874333952843218	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/pkwrite.c.obj	6a2021cb689b3bd6
+196990	197404	7874334321705744	esp-idf/esp_mm/libesp_mm.a	178c9c343c23e98a
+162027	164914	7874333972081766	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/poly1305.c.obj	7c8b94e3e576f76a
+162889	169897	7874333980695127	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/psa_crypto.c.obj	f6896b076c546964
+247306	249515	7874334824868475	esp-idf/espressif__rmaker_common/libespressif__rmaker_common.a	7cb01a63e591bb8f
+163150	167680	7874333983301701	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/psa_crypto_aead.c.obj	af3fe808bf767d0b
+258576	261134	7874334937571667	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/core/esp_rmaker_system_service.c.obj	5316f5f920d59a76
+163476	167828	7874333986568308	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/psa_crypto_client.c.obj	6806eccba1d5858a
+163808	168763	7874333989890119	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/psa_crypto_driver_wrappers_no_static.c.obj	2650791273293134
+163941	169036	7874333991215570	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/psa_crypto_ecp.c.obj	c21df98307cf3eb0
+167681	173042	7874334028618570	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/psa_crypto_rsa.c.obj	ace13785d496da9e
+167829	171824	7874334030089649	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/psa_crypto_se.c.obj	710b6871b055168
+168750	173971	7874334039308894	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/psa_crypto_slot_management.c.obj	61e796cacfd05bbb
+169897	173593	7874334050779016	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/psa_util.c.obj	f47bc6e84df4367c
+169910	172708	7874334050914254	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/ripemd160.c.obj	eaf3b8be71b3906e
+171825	174492	7874334070047200	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/rsa_alt_helpers.c.obj	9b14b0fa3ee99e59
+172532	175368	7874334077125121	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/sha1.c.obj	edb19e8d82f74f81
+182339	186438	7874334175199546	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/87bb28860113d593894c990b8818e639/port/aes/esp_aes_gcm.c.obj	3f70059d2e38305f
+232109	233809	7874334672895246	esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_file.c.obj	eadd6cdfd310ad2
+173042	175508	7874334082222778	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/sha3.c.obj	43abb471808f28eb
+173593	176349	7874334087739966	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/timing.c.obj	d2a8954e88ce9f52
+242924	243521	7874334781040243	esp-idf/espressif__esp-serial-flasher/CMakeFiles/__idf_espressif__esp-serial-flasher.dir/src/md5_hash.c.obj	3106c04b1291adc3
+175261	178325	7874334104422622	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/d130f51cce1d391a88d35c2e7102cb8a/core/esp_sha_gdma_impl.c.obj	5b6b13b6d0377a4
+175508	180836	7874334106883585	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/d137f33e629c5f458f8d8735f729c379/aes/dma/esp_aes_dma_core.c.obj	d73d0a7fd66ff249
+176241	179990	7874334114216969	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/87bb28860113d593894c990b8818e639/port/esp_hardware.c.obj	1c4774b2a7966022
+176349	179732	7874334115302441	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/67902cbc777040fee24f5f8e9f446b1d/mbedtls/port/esp_timing.c.obj	4189a80326150b61
+217574	219659	7874334527550810	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_ibeacon.c.obj	4ad152ea7a3b8f71
+177104	181230	7874334122850720	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/87bb28860113d593894c990b8818e639/port/aes/esp_aes_common.c.obj	f6872c44bae90d4e
+178590	182339	7874334137702510	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/67902cbc777040fee24f5f8e9f446b1d/mbedtls/port/sha/esp_sha.c.obj	d6ada7f77127ece4
+179383	183803	7874334145636028	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/87bb28860113d593894c990b8818e639/port/sha/core/sha.c.obj	8b4275ea96287a30
+179978	184516	7874334151578724	esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/87bb28860113d593894c990b8818e639/port/bignum/esp_bignum.c.obj	6d3196bdac86ff07
+144242	150083	7874333794223655	esp-idf/newlib/libnewlib.a	a6811cfde41d4852
+183803	186707	7874334189835914	esp-idf/mbedtls/mbedtls/3rdparty/p256-m/CMakeFiles/p256m.dir/p256-m/p256-m.c.obj	bfc9bd0a87814291
+184516	186177	7874334210450037	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir	39f95d3b9f586b22
+186178	187350	7874334224606272	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/bootloader-prefix/src/bootloader-stamp/bootloader-download	feb1fcc00251bdc0
+187350	188240	7874334233125074	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/bootloader-prefix/src/bootloader-stamp/bootloader-update	c92b0c6a8de3ac3c
+249054	249816	7874334842346405	esp-idf/espressif__cbor/CMakeFiles/__idf_espressif__cbor.dir/tinycbor/src/cborparser_dup_string.c.obj	6bef7a9ad32d54cd
+188240	188649	7874334237776810	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/bootloader-prefix/src/bootloader-stamp/bootloader-patch	1542dd88aca97d20
+150083	154231	7874333852629183	esp-idf/freertos/libfreertos.a	a6c9079355b3b4cc
+223403	225512	7874334585834459	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_l2cap_sig.c.obj	9e7091cf4efbdd79
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_hw_support/cmake_install.cmake	f938a352126f27ff
+154231	164735	7874333894117040	esp-idf/esp_hw_support/libesp_hw_support.a	cf367de3b92d9967
+191539	192186	7874334267190870	esp-idf/esp_common/libesp_common.a	aa9266e77d151cc9
+192186	195175	7874334273663502	esp-idf/esp_system/libesp_system.a	72d697f90c251106
+198361	199104	7874334335411339	esp-idf/efuse/libefuse.a	4acaf4fe6ea87935
+199390	199747	7874334345705573	esp-idf/app_update/libapp_update.a	73c0739e2ba4e0f
+199747	199941	7874334349277226	esp-idf/esp_bootloader_format/libesp_bootloader_format.a	96868cc3de1e25ad
+201056	201602	7874334362357516	esp-idf/mbedtls/mbedtls/library/libmbedx509.a	51d4f192bd5bfa14
+34995	35477	7874307043629567	esp-idf/mbedtls/x509_crt_bundle	d478279bbdc1186d
+205379	206117	7874334412738274	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/x509_crt_bundle.S	a1ec121e45c1059a
+206140	207239	7874334413213743	esp-idf/esp_pm/CMakeFiles/__idf_esp_pm.dir/pm_locks.c.obj	c73a9ac36d9f58c2
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/idf_test/cmake_install.cmake	f938a352126f27ff
+206162	207615	7874334413423772	esp-idf/esp_pm/CMakeFiles/__idf_esp_pm.dir/pm_impl.c.obj	c25ec68c878dddab
+206173	207549	7874334413533754	esp-idf/esp_driver_gpio/CMakeFiles/__idf_esp_driver_gpio.dir/src/gpio.c.obj	41e9058a35bea7d8
+281961	283172	7874335171423035	esp-idf/main/CMakeFiles/__idf_main.dir/app_pm.c.obj	3181ec0d1854f077
+206987	207693	7874334421677098	esp-idf/riscv/CMakeFiles/__idf_riscv.dir/instruction_decode.c.obj	a02b5c345674bc70
+207240	208074	7874334424203437	esp-idf/riscv/CMakeFiles/__idf_riscv.dir/rv_utils.c.obj	af99f32e11ccf89c
+272428	274319	7874335076083734	esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/vfs/vfs_fat_sdmmc.c.obj	a527db87e942a729
+207549	208120	7874334427299643	esp-idf/riscv/CMakeFiles/__idf_riscv.dir/vectors_intc.S.obj	d3fb114b4a9e5250
+207615	209331	7874334427949792	esp-idf/bt/CMakeFiles/__idf_bt.dir/controller/esp32c3/bt.c.obj	291162daa5783d72
+207755	209503	7874334429360521	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/api/esp_blufi_api.c.obj	f8b95c58ecd182b6
+208074	209883	7874334432546664	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/btc/core/btc_task.c.obj	978c5d1bf6a36f76
+225299	227046	7874334604797040	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_hs_misc.c.obj	c4a3a6bf20d89ddb
+208120	210265	7874334433006772	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/btc/profile/esp/blufi/blufi_prf.c.obj	657a2950b0f4c3fd
+208364	210306	7874334435452874	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/btc/profile/esp/blufi/blufi_protocol.c.obj	4d7deab59e825d5a
+209331	211253	7874334445116789	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/osi/alarm.c.obj	542d014ae820db99
+235983	237834	7874334711636339	esp-idf/esp_https_server/CMakeFiles/__idf_esp_https_server.dir/src/https_server.c.obj	f2b0e5583d32cf40
+209372	210558	7874334445526770	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/osi/allocator.c.obj	7cdcfe036b8ce622
+218728	220939	7874334539090452	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_hs.c.obj	bf49ac3fc06f4296
+257793	260466	7874334929738505	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/core/esp_rmaker_client_data.c.obj	b82fb38f95c59ad8
+209503	210921	7874334446832266	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/osi/buffer.c.obj	7f13700770219f26
+256515	257454	7874334916958338	esp-idf/wear_levelling/CMakeFiles/__idf_wear_levelling.dir/WL_Flash.cpp.obj	a297e3e747701f5d
+262317	263876	7874334974972236	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/mqtt/esp_rmaker_mqtt_budget.c.obj	4477f2260f3ef3da
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/protocomm/cmake_install.cmake	f938a352126f27ff
+208528	210401	7874334437083559	esp-idf/esp_pm/libesp_pm.a	a16e35a3fd56e5be
+216372	216607	7874334515525888	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_hs_shutdown.c.obj	59b659430fa30cac
+209883	211358	7874334450633955	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/osi/pkt_queue.c.obj	fd92725726496684
+210266	211615	7874334454465714	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/osi/fixed_pkt_queue.c.obj	3fb08bcebfb551c2
+210306	211895	7874334454865706	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/osi/future.c.obj	c67c8640bb0deef1
+234098	236247	7874334692783560	esp-idf/esp_eth/CMakeFiles/__idf_esp_eth.dir/src/phy/esp_eth_phy_802_3.c.obj	7216b24f68c139c8
+210559	211492	7874334457391873	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/osi/hash_functions.c.obj	f1582ee2b29dab99
+210921	212225	7874334461018291	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/osi/hash_map.c.obj	f24285b12fc24692
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/espressif__esp_daylight/cmake_install.cmake	f938a352126f27ff
+211253	213065	7874334464329801	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/osi/thread.c.obj	666a76b23a693049
+211358	212896	7874334465395117	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/osi/osi.c.obj	d573839ee8fa5be6
+211492	213021	7874334466730619	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/osi/semaphore.c.obj	5fd4c99e86ba568e
+211616	212649	7874334467966314	esp-idf/bt/CMakeFiles/__idf_bt.dir/porting/mem/bt_osi_mem.c.obj	4509cb6134ada395
+264609	267596	7874334997896179	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/console/esp_rmaker_commands.c.obj	99118e8ece523ad1
+212225	214014	7874334474058653	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/transport/src/transport.c.obj	a0b53904ddf74b62
+212650	214367	7874334478305364	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/services/gatt/src/ble_svc_gatt.c.obj	4a7f3ee024b8f67e
+214864	217090	7874334500444700	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/services/prox/src/ble_svc_prox.c.obj	848b5c80ca8c7104
+210401	211839	7874334455821077	esp-idf/esp_driver_gpio/libesp_driver_gpio.a	afda96ec8142f833
+212897	214626	7874334480776144	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/services/tps/src/ble_svc_tps.c.obj	2d7773e77079b702
+219404	221493	7874334545838251	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_ead.c.obj	9e5a87245e29d78b
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_http_client/cmake_install.cmake	f938a352126f27ff
+215841	217855	7874334510218821	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_store_util.c.obj	3f449703cb316510
+212941	214864	7874334481211549	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/services/ias/src/ble_svc_ias.c.obj	45cae9e377c26ff4
+213021	215107	7874334482021693	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/services/ipss/src/ble_svc_ipss.c.obj	58596582b0ceabcf
+213065	215358	7874334482456969	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/services/ans/src/ble_svc_ans.c.obj	237b381d289ad504
+213406	215431	7874334485863530	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/services/hr/src/ble_svc_hr.c.obj	f61ad64916fa9796
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_lcd/cmake_install.cmake	f938a352126f27ff
+235453	237071	7874334706339326	esp-idf/mqtt/CMakeFiles/__idf_mqtt.dir/esp-mqtt/lib/mqtt_outbox.c.obj	f4a25ec91ca53384
+213671	215497	7874334488519758	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/services/htp/src/ble_svc_htp.c.obj	3aee41bc3bdd2627
+229739	232225	7874334649190991	esp-idf/bt/CMakeFiles/__idf_bt.dir/common/btc/profile/esp/blufi/nimble_host/esp_blufi.c.obj	8680b4288e1c5d2c
+211839	213406	7874334470192398	esp-idf/riscv/libriscv.a	5bee28d303785ef5
+214368	216199	7874334495487639	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/services/dis/src/ble_svc_dis.c.obj	5eb898296e00f15a
+214626	217153	7874334498068545	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/services/lls/src/ble_svc_lls.c.obj	f9986dc541e865e7
+215107	217291	7874334502875594	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/services/cts/src/ble_svc_cts.c.obj	bfe3a3fce9e6718a
+263029	265801	7874334982090085	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/ota/esp_rmaker_ota_using_topics.c.obj	8324c0aec09cb2ca
+215431	217574	7874334506117262	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/services/sps/src/ble_svc_sps.c.obj	3be0f32b7550fc77
+216607	218728	7874334517876650	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_l2cap_sig_cmd.c.obj	2f315eb10478351
+217153	219310	7874334523339226	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_hs_id.c.obj	f0e76c9aca738910
+217292	219352	7874334524724631	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_att_svr.c.obj	4ad61532b87f9900
+217669	219403	7874334528486205	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_hs_atomic.c.obj	aa3af2124cdf632e
+219076	221210	7874334542572153	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_hs_hci_evt.c.obj	f149549e173af7f7
+219267	221285	7874334544472837	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_hs_mqueue.c.obj	d795cf2d1f8a8a14
+219310	221340	7874334544912857	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_hs_periodic_sync.c.obj	479107b8dfe572d7
+219660	221873	7874334548404494	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_aes_ccm.c.obj	f1531d6c4e3e626b
+220939	223259	7874334561194707	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_sm_lgcy.c.obj	8b8e489ef4cb7096
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_parlio/cmake_install.cmake	f938a352126f27ff
+221873	224149	7874334570533307	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_hs_log.c.obj	37fb64740d7f5dbc
+223505	225585	7874334586849894	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_sm_cmd.c.obj	a78b34e1cdf43502
+223546	225443	7874334587265357	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_uuid.c.obj	84c981e2b2d7d80
+224867	227287	7874334600475551	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_sm_sc.c.obj	b94b1cc755c216c2
+225443	227697	7874334606238007	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_gatts.c.obj	dd91adf49ce0872e
+225513	227227	7874334606938002	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/src/ble_hs_adv.c.obj	e9abcdbedb74a421
+5552	41800	7874353908646730	CMakeFiles/flash	201c2ed4a8c3b0d4
+225877	227780	7874334610579676	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/store/ram/src/ble_store_ram.c.obj	91fb40cbf17545dd
+226182	228150	7874334613626079	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/store/config/src/ble_store_config.c.obj	c4539636d8bf5828
+226363	226858	7874334615426862	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/host/store/config/src/ble_store_nvs.c.obj	7cd93fde5d425526
+227288	229739	7874334624685498	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/porting/nimble/src/nimble_port.c.obj	2df044b6131c79d6
+227697	229266	7874334628777189	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/port/src/nvs_port.c.obj	a09d9928a84fe81c
+227831	230349	7874334630112843	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/porting/nimble/src/os_mempool.c.obj	6725c96a97ac1ba
+228068	230190	7874334632478917	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/porting/nimble/src/mem.c.obj	d7358c9738813fe9
+229418	232145	7874334645979249	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/esp-hci/src/esp_nimble_hci.c.obj	d443dc7087f736b
+229688	232026	7874334648685670	esp-idf/bt/CMakeFiles/__idf_bt.dir/host/nimble/nimble/nimble/transport/esp_ipc_legacy/src/hci_esp_ipc_legacy.c.obj	66c6df01f188290
+248855	249927	7874334840355574	esp-idf/espressif__cbor/CMakeFiles/__idf_espressif__cbor.dir/tinycbor/src/cborencoder.c.obj	7175bde34862f4f
+230349	232109	7874334655293359	esp-idf/console/CMakeFiles/__idf_console.dir/esp_console_common.c.obj	5c42e6e59b5f3707
+231246	234564	7874334664271834	esp-idf/console/CMakeFiles/__idf_console.dir/esp_console_repl_chip.c.obj	efc98783af12c953
+231662	233920	7874334668433443	esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_cmd.c.obj	1443b3f45fbc40e9
+232145	233981	7874334673260693	esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_hashtable.c.obj	194eff65bdd70447
+233348	234790	7874334685285664	esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_rem.c.obj	2a0f0074dd850368
+233810	235394	7874334689907298	esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_str.c.obj	5a15b87e45dea3f7
+233920	235585	7874334691002683	esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/arg_utils.c.obj	a17166914c6da22b
+233981	235848	7874334691618181	esp-idf/console/CMakeFiles/__idf_console.dir/argtable3/argtable3.c.obj	a9178bee75666c98
+234026	235982	7874334692068287	esp-idf/esp_eth/CMakeFiles/__idf_esp_eth.dir/src/esp_eth.c.obj	b0cb918cf4c0f298
+235264	238111	7874334704448437	esp-idf/mqtt/CMakeFiles/__idf_mqtt.dir/esp-mqtt/mqtt_client.c.obj	c163cb79ce0db19c
+235586	237114	7874334707664746	esp-idf/mqtt/CMakeFiles/__idf_mqtt.dir/esp-mqtt/lib/platform_esp32_idf.c.obj	bf3605b2700844db
+237071	237903	7874334722515852	esp-idf/protocomm/CMakeFiles/__idf_protocomm.dir/proto-c/constants.pb-c.c.obj	332a165af9433064
+237834	238648	7874334730143814	esp-idf/protocomm/CMakeFiles/__idf_protocomm.dir/proto-c/session.pb-c.c.obj	cfe3ed111c0f28a7
+237956	239641	7874334731364559	esp-idf/protocomm/CMakeFiles/__idf_protocomm.dir/src/transports/protocomm_httpd.c.obj	737ad59f9eec60dc
+238333	240338	7874334735141031	esp-idf/protocomm/CMakeFiles/__idf_protocomm.dir/src/security/security2.c.obj	425672f36cc9c442
+239539	241538	7874334747201329	esp-idf/protocomm/CMakeFiles/__idf_protocomm.dir/src/transports/protocomm_nimble.c.obj	67f9338bcba7a1f4
+239642	240296	7874334748216776	esp-idf/json/CMakeFiles/__idf_json.dir/cJSON/cJSON_Utils.c.obj	79eea28f39ef426d
+240053	241202	7874334752338398	esp-idf/espressif__rmaker_common/CMakeFiles/__idf_espressif__rmaker_common.dir/src/work_queue.c.obj	948ea60829272fd1
+240094	241811	7874334752748371	esp-idf/espressif__rmaker_common/CMakeFiles/__idf_espressif__rmaker_common.dir/src/factory.c.obj	1d6b064b2748c4e6
+240256	241852	7874334754359123	esp-idf/espressif__rmaker_common/CMakeFiles/__idf_espressif__rmaker_common.dir/src/time.c.obj	41d8972a5cd179ac
+240297	241126	7874334754769056	esp-idf/espressif__rmaker_common/CMakeFiles/__idf_espressif__rmaker_common.dir/src/timezone.c.obj	db9e6879a0b5ab8b
+240875	242608	7874334760561599	esp-idf/espressif__rmaker_common/CMakeFiles/__idf_espressif__rmaker_common.dir/src/cmd_resp.c.obj	becaac8bf6f71860
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/nvs_flash/cmake_install.cmake	f938a352126f27ff
+235888	239594	7874334710690904	esp-idf/console/libconsole.a	c69a4b8e407c65e6
+241538	242699	7874334767184637	esp-idf/espressif__rmaker_common/CMakeFiles/__idf_espressif__rmaker_common.dir/src/create_APN3_PPI_string.c.obj	c4316f97dbfeed81
+278922	279798	7874335141024079	esp-idf/nvs_sec_provider/libnvs_sec_provider.a	1f6503de99e8de3b
+241811	243449	7874334769920752	esp-idf/espressif__mdns/CMakeFiles/__idf_espressif__mdns.dir/mdns.c.obj	bf481e082f6a207c
+241853	242998	7874334770336245	esp-idf/espressif__mdns/CMakeFiles/__idf_espressif__mdns.dir/mdns_mem_caps.c.obj	3415d9b3c38f589d
+239682	240875	7874334748626776	esp-idf/mqtt/libmqtt.a	88ae0b65b29b35f
+242533	244059	7874334777138585	esp-idf/espressif__mdns/CMakeFiles/__idf_espressif__mdns.dir/mdns_networking_lwip.c.obj	44e3cd806bbfb601
+268049	270800	7874335032290991	esp-idf/esp_hid/CMakeFiles/__idf_esp_hid.dir/src/nimble_hidh.c.obj	21cbcecfde0d6456
+242608	244102	7874334777893906	esp-idf/espressif__mdns/CMakeFiles/__idf_espressif__mdns.dir/mdns_console.c.obj	dfd59c6440579e73
+242998	243620	7874334781785649	esp-idf/espressif__esp-serial-flasher/CMakeFiles/__idf_espressif__esp-serial-flasher.dir/src/esp_loader.c.obj	8d6cf7175de34cd0
+243450	244146	7874334786302511	esp-idf/espressif__esp-serial-flasher/CMakeFiles/__idf_espressif__esp-serial-flasher.dir/src/protocol_serial.c.obj	fe997cc5b68dbb01
+243485	243676	7874334786662543	esp-idf/espressif__esp-serial-flasher/CMakeFiles/__idf_espressif__esp-serial-flasher.dir/src/esp_targets.c.obj	662d0cdc9593fb39
+243715	244840	7874334788953449	esp-idf/espressif__esp-serial-flasher/CMakeFiles/__idf_espressif__esp-serial-flasher.dir/port/esp32_port.c.obj	4bcf7d053510b962
+244060	245456	7874334792405275	esp-idf/esp_local_ctrl/CMakeFiles/__idf_esp_local_ctrl.dir/src/esp_local_ctrl.c.obj	ff36389d205d7ab1
+244103	245583	7874334792835281	esp-idf/esp_local_ctrl/CMakeFiles/__idf_esp_local_ctrl.dir/src/esp_local_ctrl_handler.c.obj	46f4f1d0c55f20aa
+244147	245190	7874334793270615	esp-idf/esp_local_ctrl/CMakeFiles/__idf_esp_local_ctrl.dir/proto-c/esp_local_ctrl.pb-c.c.obj	9d538c566e336f87
+244335	245721	7874334795156163	esp-idf/esp_local_ctrl/CMakeFiles/__idf_esp_local_ctrl.dir/src/esp_local_ctrl_transport_ble.c.obj	5f92e0abca29e103
+244514	245994	7874334796946833	esp-idf/esp_local_ctrl/CMakeFiles/__idf_esp_local_ctrl.dir/src/esp_local_ctrl_transport_httpd.c.obj	a569f2fe40f42f2f
+245190	246250	7874334803704696	esp-idf/espressif__network_provisioning/CMakeFiles/__idf_espressif__network_provisioning.dir/src/network_ctrl.c.obj	ce87f8392366fec0
+245583	247806	7874334807636403	esp-idf/espressif__network_provisioning/CMakeFiles/__idf_espressif__network_provisioning.dir/src/handlers.c.obj	ae32c09bb34c6341
+245721	247527	7874334809021888	esp-idf/espressif__network_provisioning/CMakeFiles/__idf_espressif__network_provisioning.dir/src/scheme_console.c.obj	25dd3267c270b643
+247527	248337	7874334827079837	esp-idf/json_generator/CMakeFiles/__idf_json_generator.dir/src/json_generator.c.obj	e1241014afd5fe9a
+244649	245800	7874334798287553	esp-idf/json/libjson.a	a0efc4d5679a74ff
+245995	247175	7874334811758152	esp-idf/espressif__network_provisioning/CMakeFiles/__idf_espressif__network_provisioning.dir/proto-c/network_scan.pb-c.c.obj	cda2118809c988d3
+273711	275189	7874335088914818	esp-idf/spiffs/CMakeFiles/__idf_spiffs.dir/spiffs/src/spiffs_check.c.obj	39adf17981a243ad
+246250	247676	7874334814304524	esp-idf/espressif__network_provisioning/CMakeFiles/__idf_espressif__network_provisioning.dir/proto-c/network_constants.pb-c.c.obj	50e9d76c342df4fe
+246768	248905	7874334819491410	esp-idf/espressif__network_provisioning/CMakeFiles/__idf_espressif__network_provisioning.dir/src/scheme_softap.c.obj	f4cebaefebdf4cf8
+247490	248290	7874334826709437	esp-idf/json_parser/CMakeFiles/__idf_json_parser.dir/upstream/src/json_parser.c.obj	57ca4a251c9ea122
+278689	280166	7874335138693106	esp-idf/fatfs/libfatfs.a	b06aaafc777b1386
+248337	249217	7874334835173184	esp-idf/espressif__cbor/CMakeFiles/__idf_espressif__cbor.dir/tinycbor/src/cborencoder_close_container_checked.c.obj	390abee6b49ed37a
+248906	249853	7874334840865588	esp-idf/espressif__cbor/CMakeFiles/__idf_espressif__cbor.dir/tinycbor/src/cborencoder_float.c.obj	c5c64e9a8f84f069
+248918	249889	7874334840985605	esp-idf/espressif__cbor/CMakeFiles/__idf_espressif__cbor.dir/tinycbor/src/cborerrorstrings.c.obj	159532d97c2ab0df
+249217	250088	7874334843981954	esp-idf/espressif__cbor/CMakeFiles/__idf_espressif__cbor.dir/tinycbor/src/cborparser.c.obj	f22b4e6663ad7a63
+249503	250310	7874334846838200	esp-idf/espressif__cbor/CMakeFiles/__idf_espressif__cbor.dir/tinycbor/src/cborpretty_stdio.c.obj	f6ecb702630909fc
+249817	250541	7874334849974433	esp-idf/espressif__cbor/CMakeFiles/__idf_espressif__cbor.dir/tinycbor/src/cbortojson.c.obj	3943908bde276004
+249515	250346	7874334846958368	esp-idf/espressif__cbor/CMakeFiles/__idf_espressif__cbor.dir/tinycbor/src/cborpretty.c.obj	2f14afbb5efa7e86
+278465	279532	7874335136452293	esp-idf/esp_hid/libesp_hid.a	d478afbabff6972f
+247676	248855	7874334828570474	esp-idf/espressif__esp_daylight/libespressif__esp_daylight.a	7a4af32a6f50ad69
+249853	250725	7874334850339885	esp-idf/espressif__cbor/CMakeFiles/__idf_espressif__cbor.dir/tinycbor/src/cborvalidation.c.obj	2cef42edc4de1697
+249890	250765	7874334850699869	esp-idf/espressif__cbor/CMakeFiles/__idf_espressif__cbor.dir/tinycbor/src/open_memstream.c.obj	7cee67ada4a61886
+250088	251039	7874334852690676	esp-idf/espressif__esp_rcp_update/CMakeFiles/__idf_espressif__esp_rcp_update.dir/src/esp_rcp_ota.c.obj	7636434b725d5605
+250347	251952	7874334855266885	esp-idf/espressif__esp_secure_cert_mgr/CMakeFiles/__idf_espressif__esp_secure_cert_mgr.dir/srcs/esp_secure_cert_crypto.c.obj	f6bacb5c99a6f65d
+309948	309999	7874335451289661	CMakeFiles/LedLight.elf.dir/project_elf_src_esp32c3.c.obj	33524533ad333a83
+250725	252192	7874334859063137	esp-idf/esp_diag_data_store/CMakeFiles/__idf_esp_diag_data_store.dir/src/rtc_store/rtc_store.c.obj	6ec431f4e905f230
+250765	254859	7874334859458728	esp-idf/esp_diagnostics/CMakeFiles/__idf_esp_diagnostics.dir/src/esp_diagnostics_log_hook.c.obj	a7985227c0de6797
+251958	254541	7874334871393412	esp-idf/esp_diagnostics/CMakeFiles/__idf_esp_diagnostics.dir/src/esp_diagnostics_wifi_metrics.c.obj	e707c984d5ad4ca1
+252192	254745	7874334873724297	esp-idf/esp_diagnostics/CMakeFiles/__idf_esp_diagnostics.dir/src/esp_diagnostics_network_variables.c.obj	5f9c099754fa1927
+253195	254985	7874334883758529	esp-idf/json_generator/libjson_generator.a	485ca39fbec4bd6b
+255202	255921	7874334903827908	esp-idf/unity/CMakeFiles/__idf_unity.dir/unity_compat.c.obj	1d1e1b6dd3b0fdf3
+255509	256175	7874334906904150	esp-idf/unity/CMakeFiles/__idf_unity.dir/unity_runner.c.obj	f8980ea08a7ae25e
+254745	255652	7874334899255892	esp-idf/espressif__esp_secure_cert_mgr/libespressif__esp_secure_cert_mgr.a	14b7cf46b3ef04fa
+254860	255676	7874334900401512	esp-idf/esp_diag_data_store/libesp_diag_data_store.a	c596996c006edf01
+255640	256515	7874334908209732	esp-idf/unity/CMakeFiles/__idf_unity.dir/unity_utils_freertos.c.obj	bbe1c0335e69f336
+255664	256614	7874334908455034	esp-idf/unity/CMakeFiles/__idf_unity.dir/unity_utils_memory.c.obj	cfab30a537ac5085
+256175	256988	7874334913562114	esp-idf/wear_levelling/CMakeFiles/__idf_wear_levelling.dir/SPI_Flash.cpp.obj	1d4c8fadce856112
+254985	255842	7874334901657069	esp-idf/esp_diagnostics/libesp_diagnostics.a	9e4a07ca89375a36
+257125	257857	7874334923060685	esp-idf/qrcode/CMakeFiles/__idf_qrcode.dir/qrcodegen.c.obj	c593700fd6951413
+266514	267816	7874335016949299	esp-idf/app_trace/CMakeFiles/__idf_app_trace.dir/host_file_io.c.obj	b3bf4b932fc6b535
+277335	281319	7874335125157766	esp-idf/esp_rainmaker/libesp_rainmaker.a	9a797a3bd39e2dd1
+256949	257724	7874334927627729	mqtt_server.crt.S	192adb47f8a7762e
+256949	257724	7874334927627729	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/mqtt_server.crt.S	192adb47f8a7762e
+267311	268348	7874335024912870	esp-idf/esp_driver_cam/CMakeFiles/__idf_esp_driver_cam.dir/esp_cam_ctlr.c.obj	75c82d562696077d
+267597	268767	7874335027769214	esp-idf/esp_driver_cam/CMakeFiles/__idf_esp_driver_cam.dir/dvp_share_ctrl.c.obj	14e01d7911ba12eb
+267817	269120	7874335029970048	esp-idf/esp_hid/CMakeFiles/__idf_esp_hid.dir/src/esp_hidd.c.obj	c0233007c0afa739
+267858	269361	7874335030385437	esp-idf/esp_hid/CMakeFiles/__idf_esp_hid.dir/src/esp_hidh.c.obj	a94813dad3f22edf
+267900	269084	7874335030805436	esp-idf/esp_hid/CMakeFiles/__idf_esp_hid.dir/src/esp_hid_common.c.obj	d80a55e4d0a7b966
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_pm/cmake_install.cmake	f938a352126f27ff
+264995	267311	7874335001757796	esp-idf/esp_insights/CMakeFiles/__idf_esp_insights.dir/src/esp_insights.c.obj	a9aedfc3f7e3bce5
+3675	3954	7874607436558466	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/bootloader-prefix/src/bootloader-stamp/bootloader-install	862696e24be6da14
+265063	266144	7874335002443200	esp-idf/esp_insights/CMakeFiles/__idf_esp_insights.dir/src/esp_insights_transport.c.obj	9962004c5fa09aec
+265122	266514	7874335003023257	esp-idf/esp_insights/CMakeFiles/__idf_esp_insights.dir/src/esp_insights_client_data.c.obj	37e118c9153322dc
+265488	267182	7874335006684761	esp-idf/esp_insights/CMakeFiles/__idf_esp_insights.dir/src/esp_insights_encoder.c.obj	bc84751c4f2b12a7
+265526	266778	7874335007064723	esp-idf/esp_insights/CMakeFiles/__idf_esp_insights.dir/src/esp_insights_cmd_resp.c.obj	c4ba8af5a1911c30
+265801	267900	7874335009820779	esp-idf/esp_insights/CMakeFiles/__idf_esp_insights.dir/src/esp_insights_cbor_decoder.c.obj	d367c2ba8612bee1
+266145	267858	7874335013257474	esp-idf/esp_insights/CMakeFiles/__idf_esp_insights.dir/src/esp_insights_cbor_encoder.c.obj	f1d058673aeb6a1e
+266382	268048	7874335015633723	esp-idf/esp_insights/CMakeFiles/__idf_esp_insights.dir/src/transport/esp_insights_mqtt.c.obj	53ae66c6780553c6
+267971	269741	7874335031520821	esp-idf/esp_hid/CMakeFiles/__idf_esp_hid.dir/src/nimble_hidd.c.obj	dd134c0cb300047d
+268240	269565	7874335034201869	esp-idf/esp_lcd/CMakeFiles/__idf_esp_lcd.dir/src/esp_lcd_common.c.obj	a2f305a8fab48d8d
+250037	254150	7874334852175390	esp-idf/protocomm/libprotocomm.a	8aed7a6194d11605
+268495	270608	7874335036757978	esp-idf/esp_lcd/CMakeFiles/__idf_esp_lcd.dir/src/esp_lcd_panel_nt35510.c.obj	7fa2bb095a4589d
+268767	270681	7874335039479368	esp-idf/esp_lcd/CMakeFiles/__idf_esp_lcd.dir/src/esp_lcd_panel_ssd1306.c.obj	88da9cc6944f9fa1
+269084	271356	7874335042645586	esp-idf/esp_lcd/CMakeFiles/__idf_esp_lcd.dir/src/esp_lcd_panel_st7789.c.obj	fb5f9ee97e1fa235
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/mbedtls/mbedtls/3rdparty/everest/cmake_install.cmake	f938a352126f27ff
+269566	272202	7874335047462531	esp-idf/esp_lcd/CMakeFiles/__idf_esp_lcd.dir/i2c/esp_lcd_panel_io_i2c_v2.c.obj	ebc1410ef1e9c88c
+269647	272347	7874335048272654	esp-idf/esp_lcd/CMakeFiles/__idf_esp_lcd.dir/spi/esp_lcd_panel_io_spi.c.obj	18d22cfa5e593408
+270860	272833	7874335060402671	esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/src/ff.c.obj	adc750c5f94cbccf
+254150	255664	7874334893303417	esp-idf/esp_local_ctrl/libesp_local_ctrl.a	d3ae1fca0ddb861a
+272496	274174	7874335076769010	esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/vfs/vfs_fat_spiflash.c.obj	858a33f6e9baecfb
+272728	274893	7874335079089805	esp-idf/rt/CMakeFiles/__idf_rt.dir/FreeRTOS_POSIX_mqueue.c.obj	8321431a5243e4d7
+278503	280240	7874335136832297	esp-idf/esp_lcd/libesp_lcd.a	6c0c77eb4e9ddab0
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_gpio/cmake_install.cmake	f938a352126f27ff
+269741	272428	7874335049218000	esp-idf/wear_levelling/libwear_levelling.a	7e8d294fcbc9d624
+272833	274579	7874335080145253	esp-idf/rt/CMakeFiles/__idf_rt.dir/FreeRTOS_POSIX_utils.c.obj	ecc6e9bc14ad824
+273472	275296	7874335086523158	esp-idf/spiffs/CMakeFiles/__idf_spiffs.dir/spiffs/src/spiffs_cache.c.obj	968d5c244682f241
+274123	275514	7874335093036301	esp-idf/spiffs/CMakeFiles/__idf_spiffs.dir/spiffs/src/spiffs_gc.c.obj	b73afdeade12a839
+274174	275472	7874335093541645	esp-idf/spiffs/CMakeFiles/__idf_spiffs.dir/spiffs/src/spiffs_hydrogen.c.obj	eab560565764eb55
+274893	276106	7874335100739160	esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/src/wifi_config.c.obj	91d71c7a00aa94f8
+274980	276489	7874335101604483	esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/src/wifi_scan.c.obj	36d8c2dd3ead409e
+275296	277335	7874335104760571	esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/src/manager.c.obj	f391e133a244f898
+256630	257001	7874334920979905	rmaker_mqtt_server.crt.S	d211cf8de6eba1d3
+256630	257001	7874334920979905	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/rmaker_mqtt_server.crt.S	d211cf8de6eba1d3
+256707	257125	7874334922235401	rmaker_claim_service_server.crt.S	330f8176f54a64e5
+256812	257290	7874334923326049	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/rmaker_ota_server.crt.S	b24ee65eb41b59ff
+275473	276912	7874335106531176	esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/src/scheme_console.c.obj	7650f5cad59b42ef
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/cxx/cmake_install.cmake	f938a352126f27ff
+275514	276680	7874335106941201	esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/proto-c/wifi_config.pb-c.c.obj	1740ff52742ae571
+275753	277096	7874335109337208	esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/proto-c/wifi_scan.pb-c.c.obj	545b86de4b507d6c
+276107	277237	7874335112873448	esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/proto-c/wifi_ctrl.pb-c.c.obj	a51fe202d1829928
+276424	277585	7874335116039527	esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/proto-c/wifi_constants.pb-c.c.obj	7473fd3b2caaf1d4
+276489	278424	7874335116694885	esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/src/scheme_softap.c.obj	9df032ce0a95627
+276681	278346	7874335118615596	esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/src/scheme_ble.c.obj	5eaeefe99eeb8479
+257290	260724	7874334924701453	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/core/esp_rmaker_core.c.obj	c5637f8922b7130e
+257454	260224	7874334926352387	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/core/esp_rmaker_node.c.obj	a808a65d3eb7a106
+257643	260270	7874334928237876	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/core/esp_rmaker_device.c.obj	f9aa436a4174652e
+257724	260675	7874334929043089	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/core/esp_rmaker_node_config.c.obj	9b2451c1f884428e
+258649	259851	7874334938297051	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/core/esp_rmaker_user_mapping.pb-c.c.obj	bb9a60746e19fb1e
+259852	262317	7874334950321570	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/core/esp_rmaker_user_mapping.c.obj	2fb75973498c1cb0
+260224	264009	7874334954048421	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/core/esp_rmaker_node_auth.c.obj	9ca8f849c2f7286b
+260271	263301	7874334954513947	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/core/esp_rmaker_schedule.c.obj	4955d0ddc50b3961
+260321	263029	7874334955013833	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/core/esp_rmaker_scenes.c.obj	2c625d1d81c48382
+260549	262449	7874334957290268	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/core/esp_rmaker_cmd_resp_manager.c.obj	f27a4954be574fc8
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_spi/cmake_install.cmake	f938a352126f27ff
+262450	266215	7874334976302963	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/ota/esp_rmaker_ota.c.obj	12ec700fde82ef9e
+262978	264609	7874334981590066	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/ota/esp_rmaker_ota_using_params.c.obj	2945f7a29b793949
+263089	266557	7874334982695432	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/ota/esp_rmaker_https_ota.c.obj	1e56268c9e7fb440
+263302	264995	7874334984826249	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/standard_types/esp_rmaker_standard_params.c.obj	4578b69d738fba12
+263417	264946	7874334985971659	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/standard_types/esp_rmaker_standard_devices.c.obj	842590e1a10b6aea
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_gdbstub/cmake_install.cmake	f938a352126f27ff
+263876	265526	7874334990568589	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/src/standard_types/esp_rmaker_standard_services.c.obj	41f494b34455b406
+264728	264899	7874334999081600	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/__/__/rmaker_mqtt_server.crt.S.obj	80d3058bb6a4307e
+264899	265063	7874335000802404	esp-idf/esp_rainmaker/CMakeFiles/__idf_esp_rainmaker.dir/__/__/rmaker_claim_service_server.crt.S.obj	a48814a1ef05bade
+276950	278168	7874335121306437	esp-idf/button/CMakeFiles/__idf_button.dir/button_adc.c.obj	440ef517a77ae8bd
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_gptimer/cmake_install.cmake	f938a352126f27ff
+277051	278001	7874335122311826	esp-idf/button/CMakeFiles/__idf_button.dir/button_gpio.c.obj	6db6c5d99d35e2bc
+188649	276950	7874335120221097	bootloader-prefix/src/bootloader-stamp/bootloader-configure	254dc3ad7c4077ee
+188649	276950	7874335120221097	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/bootloader-prefix/src/bootloader-stamp/bootloader-configure	254dc3ad7c4077ee
+276821	278465	7874335120020967	esp-idf/ws2812/CMakeFiles/__idf_ws2812.dir/ws2812_led.c.obj	ff5da6f5694b4b8f
+278168	279184	7874335133486049	esp-idf/app_insights/CMakeFiles/__idf_app_insights.dir/app_insights.c.obj	a273218125844614
+277585	278688	7874335127653856	esp-idf/qrcode/libqrcode.a	267e98d5d4d6836b
+278425	279217	7874335136056775	esp-idf/esp_driver_cam/libesp_driver_cam.a	46e9446e510f92f3
+279185	280071	7874335143650303	esp-idf/rt/librt.a	b2f4b3faddc24b8b
+279411	280252	7874335145911163	esp-idf/ws2812/libws2812.a	5d73a9e9c0581a2a
+281333	281741	7874335165134871	esp-idf/app_insights/libapp_insights.a	9c224e713509ea46
+279675	280525	7874335148557444	esp-idf/app_storage/libapp_storage.a	80218771adbd871e
+279532	280448	7874335147126640	esp-idf/button/libbutton.a	4ab28f90056a4b52
+279368	281143	7874335145481151	esp-idf/wifi_provisioning/libwifi_provisioning.a	3f55fb1826210aa4
+281319	281741	7874335164994785	esp-idf/app_wifi/libapp_wifi.a	e3b2b603da3f7a2c
+282006	282116	7874335171863028	esp-idf/main/CMakeFiles/__idf_main.dir/__/__/server.crt.S.obj	6c4699367b92bfff
+1513	1920	7874607414938521	esp-idf/main/CMakeFiles/__idf_main.dir/app_driver.c.obj	751ea67eaab797e0
+1423	1868	7874607414038519	esp-idf/main/CMakeFiles/__idf_main.dir/app_main.c.obj	1be8c433be7c51a5
+1537	3674	7874607415178518	bootloader/bootloader.bin	eedf260065dbdb06
+1537	3674	7874607415178518	bootloader/bootloader.map	eedf260065dbdb06
+1537	3674	7874607415178518	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/bootloader-prefix/src/bootloader-stamp/bootloader-build	eedf260065dbdb06
+1537	3674	7874607415178518	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/bootloader/bootloader.map	eedf260065dbdb06
+3675	3954	7874607436558466	bootloader-prefix/src/bootloader-stamp/bootloader-install	862696e24be6da14
+3955	4971	7874607447728508	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/bootloader-prefix/src/bootloader-stamp/bootloader-done	5aa3af0fd0e9be26
+4634	126886	7874608658659014	esp-idf/esp_system/ld/sections.ld	2657b1c3e9f154d0
+174	29095	7874343179518491	build.ninja	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/riscv/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/mbedtls/mbedtls/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/mbedtls/mbedtls/include/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/mbedtls/mbedtls/library/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/mbedtls/mbedtls/pkgconfig/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/bootloader/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esptool_py/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/partition_table/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/app_update/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_partition/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/bootloader_support/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_diag_data_store/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_mm/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/spi_flash/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_system/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_system/port/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_common/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_rom/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/soc/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_netif/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_security/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/newlib/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/pthread/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_timer/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_ringbuf/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_event/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_vfs_console/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/vfs/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/lwip/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/wpa_supplicant/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_coex/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_wifi/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/unity/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/cmock/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/console/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_pcnt/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_ana_cmpr/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_i2s/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/sdmmc/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_sdmmc/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_sdio/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_rmt/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_tsens/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_sdm/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_i2c/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_twai/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/http_parser/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp-tls/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_adc/cmake_install.cmake	f938a352126f27ff
+146374	148762	7874608887247740	.bin_timestamp	8a7b4bdfde59e985
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_isp/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_cam/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_psram/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_driver_touch_sens/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_eth/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_hid/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/tcp_transport/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_http_server/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_https_ota/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/protobuf-c/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/wear_levelling/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/fatfs/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/ieee802154/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/json/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/mqtt/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/spiffs/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/ulp/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/usb/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/main/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/button/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/app_storage/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/espressif__network_provisioning/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/json_parser/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/json_generator/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/espressif__mdns/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_schedule/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/espressif__cbor/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/espressif__esp-serial-flasher/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/espressif__esp_secure_cert_mgr/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_rainmaker/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/qrcode/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/app_wifi/cmake_install.cmake	f938a352126f27ff
+174	29095	7874343179518491	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esp_insights/cmake_install.cmake	f938a352126f27ff
+128	15069	7874331729767204	CMakeFiles/menuconfig	4d910b2ee55d8f3b
+126887	146373	7874608668676294	LedLight.elf	6b0518c80bbe89af
+146374	148762	7874608887247740	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/.bin_timestamp	8a7b4bdfde59e985
+148762	149206	7874608887427736	C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/esp-idf/esptool_py/CMakeFiles/app_check_size	73e407c2268f58c9

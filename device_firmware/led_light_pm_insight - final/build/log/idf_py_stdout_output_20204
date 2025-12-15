@@ -1,0 +1,149 @@
+Command: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:\Espressif\frameworks\esp-idf-v5.5\tools/idf_monitor.py -p com4 -b 115200 --toolchain-prefix riscv32-esp-elf- --target esp32c3 --revision 3 --decode-panic backtrace C:\Espressif\frameworks\esp-idf-v5.5\examples\book-esp32c3-iot-projects-main\device_firmware\led_light_pm_insight - Copy\build\LedLight.elf C:\Espressif\frameworks\esp-idf-v5.5\examples\book-esp32c3-iot-projects-main\device_firmware\led_light_pm_insight - Copy\build\7_insights.elf C:\Espressif\frameworks\esp-idf-v5.5\examples\book-esp32c3-iot-projects-main\device_firmware\led_light_pm_insight - Copy\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe' 'C:\Espressif\frameworks\esp-idf-v5.5\tools\idf.py' '-p' 'com4'
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x1 (POWERON),boot:0xd (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (30) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (30) boot: compile time Dec 14 2025 22:52:07[0m
+[0;32mI (30) boot: chip revision: v0.3[0m
+[0;32mI (30) boot: efuse block revision: v1.1[0m
+[0;32mI (34) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (38) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (45) boot: Enabling RNG early entropy source...[0m
+[0;32mI (50) boot: Partition Table:[0m
+[0;32mI (52) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 sec_cert         unknown          3f 06 0000d000 00003000[0m
+[0;32mI (65) boot:  1 nvs              WiFi data        01 02 00010000 00006000[0m
+[0;32mI (72) boot:  2 otadata          OTA data         01 00 00016000 00002000[0m
+[0;32mI (78) boot:  3 phy_init         RF data          01 01 00018000 00001000[0m
+[0;32mI (85) boot:  4 ota_0            OTA app          00 10 00020000 001c0000[0m
+[0;32mI (91) boot:  5 ota_1            OTA app          00 11 001e0000 001c0000[0m
+[0;32mI (98) boot:  6 fctry            WiFi data        01 02 003a0000 00006000[0m
+[0;32mI (104) boot:  7 coredump         Unknown data     01 03 003a6000 00010000[0m
+[0;32mI (111) boot: End of partition table[0m
+[0;32mI (114) esp_image: segment 0: paddr=00020020 vaddr=3c120020 size=526fch (337660) map[0m
+[0;32mI (175) esp_image: segment 1: paddr=00072724 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (178) esp_image: segment 2: paddr=00075bd0 vaddr=40380000 size=0a448h ( 42056) load[0m
+[0;32mI (187) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=11f068h (1175656) map[0m
+[0;32mI (375) esp_image: segment 4: paddr=0019f090 vaddr=4038a448 size=1305ch ( 77916) load[0m
+[0;32mI (389) esp_image: segment 5: paddr=001b20f4 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (398) boot: Loaded app from partition at offset 0x20000[0m
+[0;32mI (398) boot: Disabling RNG early entropy source...[0m
+[0;32mI (408) cpu_start: Unicore app[0m
+[0;32mI (417) cpu_start: Pro cpu start user code[0m
+[0;32mI (417) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (417) app_init: Application information:[0m
+[0;32mI (417) app_init: Project name:     LedLight[0m
+[0;32mI (421) app_init: App version:      2.0.0[0m
+[0;32mI (425) app_init: Compile time:     Dec 15 2025 07:23:58[0m
+[0;32mI (430) app_init: ELF file SHA256:  5d0ac7bdd...[0m
+[0;32mI (434) app_init: ESP-IDF:          v5.5[0m
+[0;32mI (438) efuse_init: Min chip rev:     v0.3[0m
+[0;32mI (441) efuse_init: Max chip rev:     v1.99 [0m
+[0;32mI (445) efuse_init: Chip rev:         v0.3[0m
+[0;32mI (449) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (456) heap_init: At 3FCA7CA0 len 00018360 (96 KiB): RAM[0m
+[0;32mI (461) heap_init: At 3FCC0000 len 0001C710 (113 KiB): Retention RAM[0m
+[0;32mI (467) heap_init: At 3FCDC710 len 00002950 (10 KiB): Retention RAM[0m
+[0;32mI (473) heap_init: At 50000020 len 00001FC8 (7 KiB): RTCRAM[0m
+[0;32mI (479) spi_flash: detected chip: generic[0m
+[0;32mI (482) spi_flash: flash io: dio[0m
+[0;33mW (485) rmt(legacy): legacy driver is deprecated, please migrate to `driver/rmt_tx.h` and/or `driver/rmt_rx.h`[0m
+[0;32mI (495) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (501) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (507) esp_core_dump_flash: Init core dump to flash[0m
+[0;32mI (512) esp_core_dump_flash: Found partition 'coredump' @ 3a6000 65536 bytes[0m
+[0;32mI (530) coexist: coex firmware version: 831ec70[0m
+[0;32mI (531) coexist: coexist rom version 9387209[0m
+[0;32mI (531) main_task: Started on CPU0[0m
+[0;32mI (531) main_task: Calling app_main()[0m
+[1;31mE (533) rainmaker: app_main[0m
+[0;32mI (536) rainmaker: NVS Flash initialization[0m
+[0;32mI (550) rainmaker: Application driver initialization[0m
+[0;32mI (551) ws2812_led: WS2812 initialized with 64 LEDs.[0m
+[0;32mI (557) pp: pp rom version: 9387209[0m
+[0;32mI (558) net80211: net80211 rom version: 9387209[0m
+[0;32mI (559) wifi:wifi driver task: 3fcb1aec, prio:23, stack:6656, core=0[0m
+[0;32mI (568) wifi:wifi firmware version: f3dbad7[0m
+[0;32mI (569) wifi:wifi certification version: v7.0[0m
+[0;32mI (571) wifi:config NVS flash: enabled[0m
+[0;32mI (574) wifi:config nano formatting: disabled[0m
+[0;32mI (578) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (583) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (587) wifi:Init management short buffer num: 32[0m
+[0;32mI (592) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (596) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (600) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (604) wifi:Init static rx buffer num: 10[0m
+[0;32mI (608) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (612) wifi_init: rx ba win: 6[0m
+[0;32mI (614) wifi_init: accept mbox: 6[0m
+[0;32mI (617) wifi_init: tcpip mbox: 32[0m
+[0;32mI (620) wifi_init: udp mbox: 6[0m
+[0;32mI (623) wifi_init: tcp mbox: 6[0m
+[0;32mI (626) wifi_init: tcp tx win: 5760[0m
+[0;32mI (629) wifi_init: tcp rx win: 5760[0m
+[0;32mI (632) wifi_init: tcp mss: 1440[0m
+[0;32mI (635) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (639) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (647) esp_rmaker_work_queue: Work Queue created.[0m
+[0;32mI (652) esp_mqtt_glue: AWS PPI: ?Platform=APN3|A0|RM|EX00|RMDev|1x0|84F7030A5AB0[0m
+[0;32mI (654) esp_mqtt_glue: Initialising MQTT[0m
+[0;32mI (658) esp_rmaker_mqtt_budget: MQTT Budgeting initialised. Default: 100, Max: 1024, Revive count: 1, Revive period: 5[0m
+[0;32mI (669) esp_rmaker_node: Node ID ----- 84F7030A5AB0[0m
+[0;32mI (674) esp_rmaker_ota_using_topics: OTA enabled with Topics[0m
+[0;32mI (679) esp_rmaker_ota: OTA state = 2[0m
+[0;32mI (682) esp_rmaker_time: Initializing SNTP. Using the SNTP server: pool.ntp.org[0m
+[0;32mI (691) esp_rmaker_time_service: Time service enabled[0m
+[0;32mI (694) esp_rmaker_time: SNTP already initialized.[0m
+[0;32mI (699) esp_rmaker_time: SNTP already initialized.[0m
+[0;32mI (703) esp_rmaker_core: Starting RainMaker Work Queue task[0m
+[0;32mI (708) esp_rmaker_work_queue: RainMaker Work Queue task started.[0m
+[0;32mI (714) network_prov_scheme_ble: BT memory released[0m
+[0;32mI (719) app_wifi: Already provisioned, starting Wi-Fi STA[0m
+[0;32mI (724) network_prov_scheme_ble: BTDM memory released[0m
+[0;32mI (729) phy_init: phy_version 1201,bae5dd99,Mar  3 2025,15:36:21[0m
+[0;32mI (769) wifi:mode : sta (84:f7:03:0a:5a:b0)[0m
+[0;32mI (769) wifi:enable tsf[0m
+[0;32mI (3180) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (3182) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (3186) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (3192) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (3328) wifi:connected with Be Mong, aid = 8, channel 6, BW20, bssid = 24:0b:2a:d8:76:33[0m
+[0;32mI (3329) wifi:security: WPA2-PSK, phy: bgn, rssi: -30[0m
+[0;32mI (3331) wifi:pm start, type: 1[0m
+
+[0;32mI (3333) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (3341) wifi:set rx beacon pti, rx_bcn_pti: 14, bcn_timeout: 25000, mt_pti: 14, mt_time: 10000[0m
+[0;32mI (3368) wifi:<ba-add>idx:0 (ifx:0, 24:0b:2a:d8:76:33), tid:0, ssn:2, winSize:64[0m
+[0;32mI (3369) wifi:<ba-add>idx:1 (ifx:0, 24:0b:2a:d8:76:33), tid:7, ssn:2, winSize:64[0m
+[0;32mI (3423) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (4363) app_wifi: Connected with IP Address:192.168.2.68[0m
+[0;32mI (4363) esp_netif_handlers: sta ip: 192.168.2.68, mask: 255.255.255.0, gw: 192.168.2.1[0m
+[0;32mI (4365) esp_rmaker_cmd_resp: Enabling Command-Response Module.[0m
+[0;32mI (4371) esp_rmaker_node: Node attribute cmd-resp created[0m
+[0;32mI (4376) esp_rmaker_param_cmd_resp: Enabling parameter command-response functionality[0m
+[0;32mI (4383) esp_rmaker_param_cmd_resp: Allocated 2048 bytes for command response buffer[0m
+[0;32mI (4391) esp_rmaker_common_cmd_resp: Registered command 1[0m
+[0;32mI (4396) esp_rmaker_param_cmd_resp: Registered standard set params command handler (id=1)[0m
+[0;32mI (4404) esp_mqtt_glue: Connecting to mqtt.rainmaker.espressif.com[0m
+[0;32mI (4410) esp_rmaker_core: Waiting for MQTT connection[0m
+[0;32mI (4415) rainmaker: [00] Hello world![0m
+[0;32mI (5458) esp-x509-crt-bundle: Certificate validated[0m
+[0;32mI (8448) esp_mqtt_glue: MQTT Connected[0m
+[0;32mI (8449) esp_rmaker_cmd_resp: Checking for pending commands.[0m
+[0;32mI (8456) esp_rmaker_node_config: Generated Node config of length 1517[0m
+[0;32mI (8464) esp_rmaker_param: Params MQTT Init done.[0m
+[0;32mI (8465) esp_rmaker_param: Reporting params (init): {"Light":{"Name":"Light","Power":true,"Brightness":5,"Hue":180,"Saturation":100},"Time":{"TZ":"Asia/Ho_Chi_Minh","TZ-POSIX":"<+07>-7"},"Schedule":{"Schedules":[]}}[0m
+[0;32mI (8478) esp_rmaker_ota_using_topics: Subscribing to: node/84F7030A5AB0/otaurl[0m
+[0;32mI (9418) rainmaker: [01] Hello world![0m
+[0;32mI (13485) esp_rmaker_ota_using_topics: Fetching OTA details, if any.[0m
+[0;32mI (14418) rainmaker: [02] Hello world![0m
+[0;32mI (19418) rainmaker: [03] Hello world![0m
+[0;32mI (24418) rainmaker: [04] Hello world![0m

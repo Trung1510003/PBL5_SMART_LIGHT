@@ -1,0 +1,778 @@
+Command: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:\Espressif\frameworks\esp-idf-v5.5\tools/idf_monitor.py -p com4 -b 115200 --toolchain-prefix riscv32-esp-elf- --target esp32c3 --revision 3 --decode-panic backtrace C:\Espressif\frameworks\esp-idf-v5.5\examples\book-esp32c3-iot-projects-main\device_firmware\led_light_pm_insight - Copy\build\7_insights.elf C:\Espressif\frameworks\esp-idf-v5.5\examples\book-esp32c3-iot-projects-main\device_firmware\led_light_pm_insight - Copy\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe' 'C:\Espressif\frameworks\esp-idf-v5.5\tools\idf.py' '-p' 'com4'
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x1 (POWERON),boot:0xd (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (30) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (30) boot: compile time Dec 13 2025 22:34:51[0m
+[0;32mI (30) boot: chip revision: v0.3[0m
+[0;32mI (30) boot: efuse block revision: v1.1[0m
+[0;32mI (34) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (38) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (45) boot: Enabling RNG early entropy source...[0m
+[0;32mI (50) boot: Partition Table:[0m
+[0;32mI (52) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 sec_cert         unknown          3f 06 0000d000 00003000[0m
+[0;32mI (65) boot:  1 nvs              WiFi data        01 02 00010000 00006000[0m
+[0;32mI (72) boot:  2 otadata          OTA data         01 00 00016000 00002000[0m
+[0;32mI (78) boot:  3 phy_init         RF data          01 01 00018000 00001000[0m
+[0;32mI (85) boot:  4 ota_0            OTA app          00 10 00020000 001c0000[0m
+[0;32mI (91) boot:  5 ota_1            OTA app          00 11 001e0000 001c0000[0m
+[0;32mI (98) boot:  6 fctry            WiFi data        01 02 003a0000 00006000[0m
+[0;32mI (104) boot:  7 coredump         Unknown data     01 03 003a6000 00010000[0m
+[0;32mI (111) boot: End of partition table[0m
+[0;32mI (114) esp_image: segment 0: paddr=00020020 vaddr=3c130020 size=54548h (345416) map[0m
+[0;32mI (177) esp_image: segment 1: paddr=00074570 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (179) esp_image: segment 2: paddr=00077a1c vaddr=40380000 size=085fch ( 34300) load[0m
+[0;32mI (187) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=1270a4h (1208484) map[0m
+[0;32mI (381) esp_image: segment 4: paddr=001a70cc vaddr=403885fc size=14ec0h ( 85696) load[0m
+[0;32mI (397) esp_image: segment 5: paddr=001bbf94 vaddr=50000000 size=00020h (    32) load[0m
+[1;31mE (397) esp_image: Checksum failed. Calculated 0x17 read 0x16[0m
+[1;31mE (398) boot: OTA app partition slot 0 is not bootable[0m
+[1;31mE (403) esp_image: image at 0x1e0000 has invalid magic byte (nothing flashed here?)[0m
+[1;31mE (411) boot: OTA app partition slot 1 is not bootable[0m
+[1;31mE (416) boot: No bootable app partitions in the partition table[0m
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40048b82
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (35) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (35) boot: compile time Dec 13 2025 22:34:51[0m
+[0;32mI (35) boot: chip revision: v0.3[0m
+[0;32mI (35) boot: efuse block revision: v1.1[0m
+[0;32mI (39) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (42) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (54) boot: Partition Table:[0m
+[0;32mI (57) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (63) boot:  0 sec_cert         unknown          3f 06 0000d000 00003000[0m
+[0;32mI (70) boot:  1 nvs              WiFi data        01 02 00010000 00006000[0m
+[0;32mI (76) boot:  2 otadata          OTA data         01 00 00016000 00002000[0m
+[0;32mI (83) boot:  3 phy_init         RF data          01 01 00018000 00001000[0m
+[0;32mI (89) boot:  4 ota_0            OTA app          00 10 00020000 001c0000[0m
+[0;32mI (96) boot:  5 ota_1            OTA app          00 11 001e0000 001c0000[0m
+[0;32mI (102) boot:  6 fctry            WiFi data        01 02 003a0000 00006000[0m
+[0;32mI (109) boot:  7 coredump         Unknown data     01 03 003a6000 00010000[0m
+[0;32mI (116) boot: End of partition table[0m
+[0;32mI (119) esp_image: segment 0: paddr=00020020 vaddr=3c130020 size=54548h (345416) map[0m
+[0;32mI (182) esp_image: segment 1: paddr=00074570 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (184) esp_image: segment 2: paddr=00077a1c vaddr=40380000 size=085fch ( 34300) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=1270a4h (1208484) map[0m
+[0;32mI (386) esp_image: segment 4: paddr=001a70cc vaddr=403885fc size=14ec0h ( 85696) load[0m
+[0;32mI (402) esp_image: segment 5: paddr=001bbf94 vaddr=50000000 size=00020h (    32) load[0m
+[1;31mE (402) esp_image: Checksum failed. Calculated 0x17 read 0x16[0m
+[1;31mE (403) boot: OTA app partition slot 0 is not bootable[0m
+[1;31mE (408) esp_image: image at 0x1e0000 has invalid magic byte (nothing flashed here?)[0m
+[1;31mE (416) boot: OTA app partition slot 1 is not bootable[0m
+[1;31mE (420) boot: No bootable app partitions in the partition table[0m
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40048b82
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (35) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (35) boot: compile time Dec 13 2025 22:34:51[0m
+[0;32mI (35) boot: chip revision: v0.3[0m
+[0;32mI (35) boot: efuse block revision: v1.1[0m
+[0;32mI (39) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (42) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (54) boot: Partition Table:[0m
+[0;32mI (57) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (63) boot:  0 sec_cert         unknown          3f 06 0000d000 00003000[0m
+[0;32mI (70) boot:  1 nvs              WiFi data        01 02 00010000 00006000[0m
+[0;32mI (76) boot:  2 otadata          OTA data         01 00 00016000 00002000[0m
+[0;32mI (83) boot:  3 phy_init         RF data          01 01 00018000 00001000[0m
+[0;32mI (89) boot:  4 ota_0            OTA app          00 10 00020000 001c0000[0m
+[0;32mI (96) boot:  5 ota_1            OTA app          00 11 001e0000 001c0000[0m
+[0;32mI (102) boot:  6 fctry            WiFi data        01 02 003a0000 00006000[0m
+[0;32mI (109) boot:  7 coredump         Unknown data     01 03 003a6000 00010000[0m
+[0;32mI (116) boot: End of partition table[0m
+[0;32mI (119) esp_image: segment 0: paddr=00020020 vaddr=3c130020 size=54548h (345416) map[0m
+[0;32mI (182) esp_image: segment 1: paddr=00074570 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (184) esp_image: segment 2: paddr=00077a1c vaddr=40380000 size=085fch ( 34300) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=1270a4h (1208484) map[0m
+[0;32mI (386) esp_image: segment 4: paddr=001a70cc vaddr=403885fc size=14ec0h ( 85696) load[0m
+[0;32mI (402) esp_image: segment 5: paddr=001bbf94 vaddr=50000000 size=00020h (    32) load[0m
+[1;31mE (402) esp_image: Checksum failed. Calculated 0x17 read 0x16[0m
+[1;31mE (403) boot: OTA app partition slot 0 is not bootable[0m
+[1;31mE (408) esp_image: image at 0x1e0000 has invalid magic byte (nothing flashed here?)[0m
+[1;31mE (416) boot: OTA app partition slot 1 is not bootable[0m
+[1;31mE (420) boot: No bootable app partitions in the partition table[0m
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40048b82
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (35) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (35) boot: compile time Dec 13 2025 22:34:51[0m
+[0;32mI (35) boot: chip revision: v0.3[0m
+[0;32mI (35) boot: efuse block revision: v1.1[0m
+[0;32mI (39) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (42) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (54) boot: Partition Table:[0m
+[0;32mI (57) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (63) boot:  0 sec_cert         unknown          3f 06 0000d000 00003000[0m
+[0;32mI (70) boot:  1 nvs              WiFi data        01 02 00010000 00006000[0m
+[0;32mI (76) boot:  2 otadata          OTA data         01 00 00016000 00002000[0m
+[0;32mI (83) boot:  3 phy_init         RF data          01 01 00018000 00001000[0m
+[0;32mI (89) boot:  4 ota_0            OTA app          00 10 00020000 001c0000[0m
+[0;32mI (96) boot:  5 ota_1            OTA app          00 11 001e0000 001c0000[0m
+[0;32mI (102) boot:  6 fctry            WiFi data        01 02 003a0000 00006000[0m
+[0;32mI (109) boot:  7 coredump         Unknown data     01 03 003a6000 00010000[0m
+[0;32mI (116) boot: End of partition table[0m
+[0;32mI (119) esp_image: segment 0: paddr=00020020 vaddr=3c130020 size=54548h (345416) map[0m
+[0;32mI (182) esp_image: segment 1: paddr=00074570 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (184) esp_image: segment 2: paddr=00077a1c vaddr=40380000 size=085fch ( 34300) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=1270a4h (1208484) map[0m
+[0;32mI (386) esp_image: segment 4: paddr=001a70cc vaddr=403885fc size=14ec0h ( 85696) load[0m
+[0;32mI (402) esp_image: segment 5: paddr=001bbf94 vaddr=50000000 size=00020h (    32) load[0m
+[1;31mE (402) esp_image: Checksum failed. Calculated 0x17 read 0x16[0m
+[1;31mE (403) boot: OTA app partition slot 0 is not bootable[0m
+[1;31mE (408) esp_image: image at 0x1e0000 has invalid magic byte (nothing flashed here?)[0m
+[1;31mE (416) boot: OTA app partition slot 1 is not bootable[0m
+[1;31mE (420) boot: No bootable app partitions in the partition table[0m
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40048b82
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (35) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (35) boot: compile time Dec 13 2025 22:34:51[0m
+[0;32mI (35) boot: chip revision: v0.3[0m
+[0;32mI (35) boot: efuse block revision: v1.1[0m
+[0;32mI (39) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (42) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (54) boot: Partition Table:[0m
+[0;32mI (57) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (63) boot:  0 sec_cert         unknown          3f 06 0000d000 00003000[0m
+[0;32mI (70) boot:  1 nvs              WiFi data        01 02 00010000 00006000[0m
+[0;32mI (76) boot:  2 otadata          OTA data         01 00 00016000 00002000[0m
+[0;32mI (83) boot:  3 phy_init         RF data          01 01 00018000 00001000[0m
+[0;32mI (89) boot:  4 ota_0            OTA app          00 10 00020000 001c0000[0m
+[0;32mI (96) boot:  5 ota_1            OTA app          00 11 001e0000 001c0000[0m
+[0;32mI (102) boot:  6 fctry            WiFi data        01 02 003a0000 00006000[0m
+[0;32mI (109) boot:  7 coredump         Unknown data     01 03 003a6000 00010000[0m
+[0;32mI (116) boot: End of partition table[0m
+[0;32mI (119) esp_image: segment 0: paddr=00020020 vaddr=3c130020 size=54548h (345416) map[0m
+[0;32mI (182) esp_image: segment 1: paddr=00074570 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (184) esp_image: segment 2: paddr=00077a1c vaddr=40380000 size=085fch ( 34300) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=1270a4h (1208484) map[0m
+[0;32mI (386) esp_image: segment 4: paddr=001a70cc vaddr=403885fc size=14ec0h ( 85696) load[0m
+[0;32mI (402) esp_image: segment 5: paddr=001bbf94 vaddr=50000000 size=00020h (    32) load[0m
+[1;31mE (402) esp_image: Checksum failed. Calculated 0x17 read 0x16[0m
+[1;31mE (403) boot: OTA app partition slot 0 is not bootable[0m
+[1;31mE (408) esp_image: image at 0x1e0000 has invalid magic byte (nothing flashed here?)[0m
+[1;31mE (416) boot: OTA app partition slot 1 is not bootable[0m
+[1;31mE (420) boot: No bootable app partitions in the partition table[0m
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40048b82
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (35) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (35) boot: compile time Dec 13 2025 22:34:51[0m
+[0;32mI (35) boot: chip revision: v0.3[0m
+[0;32mI (35) boot: efuse block revision: v1.1[0m
+[0;32mI (39) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (42) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (54) boot: Partition Table:[0m
+[0;32mI (57) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (63) boot:  0 sec_cert         unknown          3f 06 0000d000 00003000[0m
+[0;32mI (70) boot:  1 nvs              WiFi data        01 02 00010000 00006000[0m
+[0;32mI (76) boot:  2 otadata          OTA data         01 00 00016000 00002000[0m
+[0;32mI (83) boot:  3 phy_init         RF data          01 01 00018000 00001000[0m
+[0;32mI (89) boot:  4 ota_0            OTA app          00 10 00020000 001c0000[0m
+[0;32mI (96) boot:  5 ota_1            OTA app          00 11 001e0000 001c0000[0m
+[0;32mI (102) boot:  6 fctry            WiFi data        01 02 003a0000 00006000[0m
+[0;32mI (109) boot:  7 coredump         Unknown data     01 03 003a6000 00010000[0m
+[0;32mI (116) boot: End of partition table[0m
+[0;32mI (119) esp_image: segment 0: paddr=00020020 vaddr=3c130020 size=54548h (345416) map[0m
+[0;32mI (182) esp_image: segment 1: paddr=00074570 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (184) esp_image: segment 2: paddr=00077a1c vaddr=40380000 size=085fch ( 34300) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=1270a4h (1208484) map[0m
+[0;32mI (386) esp_image: segment 4: paddr=001a70cc vaddr=403885fc size=14ec0h ( 85696) load[0m
+[0;32mI (402) esp_image: segment 5: paddr=001bbf94 vaddr=50000000 size=00020h (    32) load[0m
+[1;31mE (402) esp_image: Checksum failed. Calculated 0x17 read 0x16[0m
+[1;31mE (403) boot: OTA app partition slot 0 is not bootable[0m
+[1;31mE (408) esp_image: image at 0x1e0000 has invalid magic byte (nothing flashed here?)[0m
+[1;31mE (416) boot: OTA app partition slot 1 is not bootable[0m
+[1;31mE (420) boot: No bootable app partitions in the partition table[0m
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40048b82
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (35) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (35) boot: compile time Dec 13 2025 22:34:51[0m
+[0;32mI (35) boot: chip revision: v0.3[0m
+[0;32mI (35) boot: efuse block revision: v1.1[0m
+[0;32mI (39) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (42) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (54) boot: Partition Table:[0m
+[0;32mI (57) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (63) boot:  0 sec_cert         unknown          3f 06 0000d000 00003000[0m
+[0;32mI (70) boot:  1 nvs              WiFi data        01 02 00010000 00006000[0m
+[0;32mI (76) boot:  2 otadata          OTA data         01 00 00016000 00002000[0m
+[0;32mI (83) boot:  3 phy_init         RF data          01 01 00018000 00001000[0m
+[0;32mI (89) boot:  4 ota_0            OTA app          00 10 00020000 001c0000[0m
+[0;32mI (96) boot:  5 ota_1            OTA app          00 11 001e0000 001c0000[0m
+[0;32mI (102) boot:  6 fctry            WiFi data        01 02 003a0000 00006000[0m
+[0;32mI (109) boot:  7 coredump         Unknown data     01 03 003a6000 00010000[0m
+[0;32mI (116) boot: End of partition table[0m
+[0;32mI (119) esp_image: segment 0: paddr=00020020 vaddr=3c130020 size=54548h (345416) map[0m
+[0;32mI (182) esp_image: segment 1: paddr=00074570 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (184) esp_image: segment 2: paddr=00077a1c vaddr=40380000 size=085fch ( 34300) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=1270a4h (1208484) map[0m
+[0;32mI (386) esp_image: segment 4: paddr=001a70cc vaddr=403885fc size=14ec0h ( 85696) load[0m
+[0;32mI (402) esp_image: segment 5: paddr=001bbf94 vaddr=50000000 size=00020h (    32) load[0m
+[1;31mE (402) esp_image: Checksum failed. Calculated 0x17 read 0x16[0m
+[1;31mE (403) boot: OTA app partition slot 0 is not bootable[0m
+[1;31mE (408) esp_image: image at 0x1e0000 has invalid magic byte (nothing flashed here?)[0m
+[1;31mE (416) boot: OTA app partition slot 1 is not bootable[0m
+[1;31mE (420) boot: No bootable app partitions in the partition table[0m
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40048b82
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (35) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (35) boot: compile time Dec 13 2025 22:34:51[0m
+[0;32mI (35) boot: chip revision: v0.3[0m
+[0;32mI (35) boot: efuse block revision: v1.1[0m
+[0;32mI (39) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (42) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (54) boot: Partition Table:[0m
+[0;32mI (57) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (63) boot:  0 sec_cert         unknown          3f 06 0000d000 00003000[0m
+[0;32mI (70) boot:  1 nvs              WiFi data        01 02 00010000 00006000[0m
+[0;32mI (76) boot:  2 otadata          OTA data         01 00 00016000 00002000[0m
+[0;32mI (83) boot:  3 phy_init         RF data          01 01 00018000 00001000[0m
+[0;32mI (89) boot:  4 ota_0            OTA app          00 10 00020000 001c0000[0m
+[0;32mI (96) boot:  5 ota_1            OTA app          00 11 001e0000 001c0000[0m
+[0;32mI (102) boot:  6 fctry            WiFi data        01 02 003a0000 00006000[0m
+[0;32mI (109) boot:  7 coredump         Unknown data     01 03 003a6000 00010000[0m
+[0;32mI (116) boot: End of partition table[0m
+[0;32mI (119) esp_image: segment 0: paddr=00020020 vaddr=3c130020 size=54548h (345416) map[0m
+[0;32mI (182) esp_image: segment 1: paddr=00074570 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (184) esp_image: segment 2: paddr=00077a1c vaddr=40380000 size=085fch ( 34300) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=1270a4h (1208484) map[0m
+[0;32mI (386) esp_image: segment 4: paddr=001a70cc vaddr=403885fc size=14ec0h ( 85696) load[0m
+[0;32mI (402) esp_image: segment 5: paddr=001bbf94 vaddr=50000000 size=00020h (    32) load[0m
+[1;31mE (402) esp_image: Checksum failed. Calculated 0x17 read 0x16[0m
+[1;31mE (403) boot: OTA app partition slot 0 is not bootable[0m
+[1;31mE (408) esp_image: image at 0x1e0000 has invalid magic byte (nothing flashed here?)[0m
+[1;31mE (416) boot: OTA app partition slot 1 is not bootable[0m
+[1;31mE (420) boot: No bootable app partitions in the partition table[0m
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40048b82
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (35) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (35) boot: compile time Dec 13 2025 22:34:51[0m
+[0;32mI (35) boot: chip revision: v0.3[0m
+[0;32mI (35) boot: efuse block revision: v1.1[0m
+[0;32mI (39) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (42) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (54) boot: Partition Table:[0m
+[0;32mI (57) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (63) boot:  0 sec_cert         unknown          3f 06 0000d000 00003000[0m
+[0;32mI (70) boot:  1 nvs              WiFi data        01 02 00010000 00006000[0m
+[0;32mI (76) boot:  2 otadata          OTA data         01 00 00016000 00002000[0m
+[0;32mI (83) boot:  3 phy_init         RF data          01 01 00018000 00001000[0m
+[0;32mI (89) boot:  4 ota_0            OTA app          00 10 00020000 001c0000[0m
+[0;32mI (96) boot:  5 ota_1            OTA app          00 11 001e0000 001c0000[0m
+[0;32mI (102) boot:  6 fctry            WiFi data        01 02 003a0000 00006000[0m
+[0;32mI (109) boot:  7 coredump         Unknown data     01 03 003a6000 00010000[0m
+[0;32mI (116) boot: End of partition table[0m
+[0;32mI (119) esp_image: segment 0: paddr=00020020 vaddr=3c130020 size=54548h (345416) map[0m
+[0;32mI (182) esp_image: segment 1: paddr=00074570 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (184) esp_image: segment 2: paddr=00077a1c vaddr=40380000 size=085fch ( 34300) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=1270a4h (1208484) map[0m
+[0;32mI (386) esp_image: segment 4: paddr=001a70cc vaddr=403885fc size=14ec0h ( 85696) load[0m
+[0;32mI (402) esp_image: segment 5: paddr=001bbf94 vaddr=50000000 size=00020h (    32) load[0m
+[1;31mE (402) esp_image: Checksum failed. Calculated 0x17 read 0x16[0m
+[1;31mE (403) boot: OTA app partition slot 0 is not bootable[0m
+[1;31mE (408) esp_image: image at 0x1e0000 has invalid magic byte (nothing flashed here?)[0m
+[1;31mE (416) boot: OTA app partition slot 1 is not bootable[0m
+[1;31mE (420) boot: No bootable app partitions in the partition table[0m
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40048b82
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (35) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (35) boot: compile time Dec 13 2025 22:34:51[0m
+[0;32mI (35) boot: chip revision: v0.3[0m
+[0;32mI (35) boot: efuse block revision: v1.1[0m
+[0;32mI (39) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (42) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (54) boot: Partition Table:[0m
+[0;32mI (57) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (63) boot:  0 sec_cert         unknown          3f 06 0000d000 00003000[0m
+[0;32mI (70) boot:  1 nvs              WiFi data        01 02 00010000 00006000[0m
+[0;32mI (76) boot:  2 otadata          OTA data         01 00 00016000 00002000[0m
+[0;32mI (83) boot:  3 phy_init         RF data          01 01 00018000 00001000[0m
+[0;32mI (89) boot:  4 ota_0            OTA app          00 10 00020000 001c0000[0m
+[0;32mI (96) boot:  5 ota_1            OTA app          00 11 001e0000 001c0000[0m
+[0;32mI (102) boot:  6 fctry            WiFi data        01 02 003a0000 00006000[0m
+[0;32mI (109) boot:  7 coredump         Unknown data     01 03 003a6000 00010000[0m
+[0;32mI (116) boot: End of partition table[0m
+[0;32mI (119) esp_image: segment 0: paddr=00020020 vaddr=3c130020 size=54548h (345416) map[0m
+[0;32mI (182) esp_image: segment 1: paddr=00074570 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (184) esp_image: segment 2: paddr=00077a1c vaddr=40380000 size=085fch ( 34300) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=1270a4h (1208484) map[0m
+[0;32mI (386) esp_image: segment 4: paddr=001a70cc vaddr=403885fc size=14ec0h ( 85696) load[0m
+[0;32mI (402) esp_image: segment 5: paddr=001bbf94 vaddr=50000000 size=00020h (    32) load[0m
+[1;31mE (402) esp_image: Checksum failed. Calculated 0x17 read 0x16[0m
+[1;31mE (403) boot: OTA app partition slot 0 is not bootable[0m
+[1;31mE (408) esp_image: image at 0x1e0000 has invalid magic byte (nothing flashed here?)[0m
+[1;31mE (416) boot: OTA app partition slot 1 is not bootable[0m
+[1;31mE (420) boot: No bootable app partitions in the partition table[0m
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40048b82
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (35) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (35) boot: compile time Dec 13 2025 22:34:51[0m
+[0;32mI (35) boot: chip revision: v0.3[0m
+[0;32mI (35) boot: efuse block revision: v1.1[0m
+[0;32mI (39) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (42) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (54) boot: Partition Table:[0m
+[0;32mI (57) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (63) boot:  0 sec_cert         unknown          3f 06 0000d000 00003000[0m
+[0;32mI (70) boot:  1 nvs              WiFi data        01 02 00010000 00006000[0m
+[0;32mI (76) boot:  2 otadata          OTA data         01 00 00016000 00002000[0m
+[0;32mI (83) boot:  3 phy_init         RF data          01 01 00018000 00001000[0m
+[0;32mI (89) boot:  4 ota_0            OTA app          00 10 00020000 001c0000[0m
+[0;32mI (96) boot:  5 ota_1            OTA app          00 11 001e0000 001c0000[0m
+[0;32mI (102) boot:  6 fctry            WiFi data        01 02 003a0000 00006000[0m
+[0;32mI (109) boot:  7 coredump         Unknown data     01 03 003a6000 00010000[0m
+[0;32mI (116) boot: End of partition table[0m
+[0;32mI (119) esp_image: segment 0: paddr=00020020 vaddr=3c130020 size=54548h (345416) map[0m
+[0;32mI (182) esp_image: segment 1: paddr=00074570 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (184) esp_image: segment 2: paddr=00077a1c vaddr=40380000 size=085fch ( 34300) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=1270a4h (1208484) map[0m
+[0;32mI (386) esp_image: segment 4: paddr=001a70cc vaddr=403885fc size=14ec0h ( 85696) load[0m
+[0;32mI (402) esp_image: segment 5: paddr=001bbf94 vaddr=50000000 size=00020h (    32) load[0m
+[1;31mE (402) esp_image: Checksum failed. Calculated 0x17 read 0x16[0m
+[1;31mE (403) boot: OTA app partition slot 0 is not bootable[0m
+[1;31mE (408) esp_image: image at 0x1e0000 has invalid magic byte (nothing flashed here?)[0m
+[1;31mE (416) boot: OTA app partition slot 1 is not bootable[0m
+[1;31mE (420) boot: No bootable app partitions in the partition table[0m
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40048b82
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (35) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (35) boot: compile time Dec 13 2025 22:34:51[0m
+[0;32mI (35) boot: chip revision: v0.3[0m
+[0;32mI (35) boot: efuse block revision: v1.1[0m
+[0;32mI (39) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (42) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (54) boot: Partition Table:[0m
+[0;32mI (57) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (63) boot:  0 sec_cert         unknown          3f 06 0000d000 00003000[0m
+[0;32mI (70) boot:  1 nvs              WiFi data        01 02 00010000 00006000[0m
+[0;32mI (76) boot:  2 otadata          OTA data         01 00 00016000 00002000[0m
+[0;32mI (83) boot:  3 phy_init         RF data          01 01 00018000 00001000[0m
+[0;32mI (89) boot:  4 ota_0            OTA app          00 10 00020000 001c0000[0m
+[0;32mI (96) boot:  5 ota_1            OTA app          00 11 001e0000 001c0000[0m
+[0;32mI (102) boot:  6 fctry            WiFi data        01 02 003a0000 00006000[0m
+[0;32mI (109) boot:  7 coredump         Unknown data     01 03 003a6000 00010000[0m
+[0;32mI (116) boot: End of partition table[0m
+[0;32mI (119) esp_image: segment 0: paddr=00020020 vaddr=3c130020 size=54548h (345416) map[0m
+[0;32mI (182) esp_image: segment 1: paddr=00074570 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (184) esp_image: segment 2: paddr=00077a1c vaddr=40380000 size=085fch ( 34300) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=1270a4h (1208484) map[0m
+[0;32mI (386) esp_image: segment 4: paddr=001a70cc vaddr=403885fc size=14ec0h ( 85696) load[0m
+[0;32mI (402) esp_image: segment 5: paddr=001bbf94 vaddr=50000000 size=00020h (    32) load[0m
+[1;31mE (402) esp_image: Checksum failed. Calculated 0x17 read 0x16[0m
+[1;31mE (403) boot: OTA app partition slot 0 is not bootable[0m
+[1;31mE (408) esp_image: image at 0x1e0000 has invalid magic byte (nothing flashed here?)[0m
+[1;31mE (416) boot: OTA app partition slot 1 is not bootable[0m
+[1;31mE (420) boot: No bootable app partitions in the partition table[0m
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40048b82
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (35) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (35) boot: compile time Dec 13 2025 22:34:51[0m
+[0;32mI (35) boot: chip revision: v0.3[0m
+[0;32mI (35) boot: efuse block revision: v1.1[0m
+[0;32mI (39) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (42) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (54) boot: Partition Table:[0m
+[0;32mI (57) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (63) boot:  0 sec_cert         unknown          3f 06 0000d000 00003000[0m
+[0;32mI (70) boot:  1 nvs              WiFi data        01 02 00010000 00006000[0m
+[0;32mI (76) boot:  2 otadata          OTA data         01 00 00016000 00002000[0m
+[0;32mI (83) boot:  3 phy_init         RF data          01 01 00018000 00001000[0m
+[0;32mI (89) boot:  4 ota_0            OTA app          00 10 00020000 001c0000[0m
+[0;32mI (96) boot:  5 ota_1            OTA app          00 11 001e0000 001c0000[0m
+[0;32mI (102) boot:  6 fctry            WiFi data        01 02 003a0000 00006000[0m
+[0;32mI (109) boot:  7 coredump         Unknown data     01 03 003a6000 00010000[0m
+[0;32mI (116) boot: End of partition table[0m
+[0;32mI (119) esp_image: segment 0: paddr=00020020 vaddr=3c130020 size=54548h (345416) map[0m
+[0;32mI (182) esp_image: segment 1: paddr=00074570 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (184) esp_image: segment 2: paddr=00077a1c vaddr=40380000 size=085fch ( 34300) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=1270a4h (1208484) map[0m
+[0;32mI (386) esp_image: segment 4: paddr=001a70cc vaddr=403885fc size=14ec0h ( 85696) load[0m
+[0;32mI (402) esp_image: segment 5: paddr=001bbf94 vaddr=50000000 size=00020h (    32) load[0m
+[1;31mE (402) esp_image: Checksum failed. Calculated 0x17 read 0x16[0m
+[1;31mE (403) boot: OTA app partition slot 0 is not bootable[0m
+[1;31mE (408) esp_image: image at 0x1e0000 has invalid magic byte (nothing flashed here?)[0m
+[1;31mE (416) boot: OTA app partition slot 1 is not bootable[0m
+[1;31mE (420) boot: No bootable app partitions in the partition table[0m
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40048b82
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (35) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (35) boot: compile time Dec 13 2025 22:34:51[0m
+[0;32mI (35) boot: chip revision: v0.3[0m
+[0;32mI (35) boot: efuse block revision: v1.1[0m
+[0;32mI (39) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (42) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (54) boot: Partition Table:[0m
+[0;32mI (57) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (63) boot:  0 sec_cert         unknown          3f 06 0000d000 00003000[0m
+[0;32mI (70) boot:  1 nvs              WiFi data        01 02 00010000 00006000[0m
+[0;32mI (76) boot:  2 otadata          OTA data         01 00 00016000 00002000[0m
+[0;32mI (83) boot:  3 phy_init         RF data          01 01 00018000 00001000[0m
+[0;32mI (89) boot:  4 ota_0            OTA app          00 10 00020000 001c0000[0m
+[0;32mI (96) boot:  5 ota_1            OTA app          00 11 001e0000 001c0000[0m
+[0;32mI (102) boot:  6 fctry            WiFi data        01 02 003a0000 00006000[0m
+[0;32mI (109) boot:  7 coredump         Unknown data     01 03 003a6000 00010000[0m
+[0;32mI (116) boot: End of partition table[0m
+[0;32mI (119) esp_image: segment 0: paddr=00020020 vaddr=3c130020 size=54548h (345416) map[0m
+[0;32mI (182) esp_image: segment 1: paddr=00074570 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (184) esp_image: segment 2: paddr=00077a1c vaddr=40380000 size=085fch ( 34300) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=1270a4h (1208484) map[0m
+[0;32mI (386) esp_image: segment 4: paddr=001a70cc vaddr=403885fc size=14ec0h ( 85696) load[0m
+[0;32mI (402) esp_image: segment 5: paddr=001bbf94 vaddr=50000000 size=00020h (    32) load[0m
+[1;31mE (402) esp_image: Checksum failed. Calculated 0x17 read 0x16[0m
+[1;31mE (403) boot: OTA app partition slot 0 is not bootable[0m
+[1;31mE (408) esp_image: image at 0x1e0000 has invalid magic byte (nothing flashed here?)[0m
+[1;31mE (416) boot: OTA app partition slot 1 is not bootable[0m
+[1;31mE (420) boot: No bootable app partitions in the partition table[0m
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40048b82
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (35) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (35) boot: compile time Dec 13 2025 22:34:51[0m
+[0;32mI (35) boot: chip revision: v0.3[0m
+[0;32mI (35) boot: efuse block revision: v1.1[0m
+[0;32mI (39) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (42) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (54) boot: Partition Table:[0m
+[0;32mI (57) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (63) boot:  0 sec_cert         unknown          3f 06 0000d000 00003000[0m
+[0;32mI (70) boot:  1 nvs              WiFi data        01 02 00010000 00006000[0m
+[0;32mI (76) boot:  2 otadata          OTA data         01 00 00016000 00002000[0m
+[0;32mI (83) boot:  3 phy_init         RF data          01 01 00018000 00001000[0m
+[0;32mI (89) boot:  4 ota_0            OTA app          00 10 00020000 001c0000[0m
+[0;32mI (96) boot:  5 ota_1            OTA app          00 11 001e0000 001c0000[0m
+[0;32mI (102) boot:  6 fctry            WiFi data        01 02 003a0000 00006000[0m
+[0;32mI (109) boot:  7 coredump         Unknown data     01 03 003a6000 00010000[0m
+[0;32mI (116) boot: End of partition table[0m
+[0;32mI (119) esp_image: segment 0: paddr=00020020 vaddr=3c130020 size=54548h (345416) map[0m
+[0;32mI (182) esp_image: segment 1: paddr=00074570 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (184) esp_image: segment 2: paddr=00077a1c vaddr=40380000 size=085fch ( 34300) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=1270a4h (1208484) map[0m
+"�artition table
+[0;32mI (119) esp_image: segment 0: paddr=00020020 vaddr=3c130020 size=54548h (345416) map[0m
+[0;32mI (182) esp_image: segment 1: paddr=00074570 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (184) esp_image: segment 2: paddr=00077a1c vaddr=40380000 size=085fch ( 34300) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=1270a4h (1208484) map[0m
+[0;32mI (386) esp_image: segment 4: paddr=001a70cc vaddr=403885fc size=14ec0h ( 85696) load[0m
+[0;32mI (402) esp_image: segment 5: paddr=001bbf94 vaddr=50000000 size=00020h (    32) load[0m
+[1;31mE (402) esp_image: Checksum failed. Calculated 0x17 read 0x16[0m
+[1;31mE (403) boot: OTA app partition slot 0 is not bootable[0m
+[1;31mE (408) esp_image: image at 0x1e0000 has invalid magic byte (nothing flashed here?)[0m
+[1;31mE (416) boot: OTA app partition slot 1 is not bootable[0m
+[1;31mE (420) boot: No bootable app partitions in the partition table[0m
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40048b82
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (35) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (35) boot: compile time Dec 13 2025 22:34:51[0m
+[0;32mI (35) boot: chip revision: v0.3[0m
+[0;32mI (35) boot: efuse block revision: v1.1[0m
+[0;32mI (39) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (42) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (54) boot: Partition Table:[0m
+[0;32mI (57) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (63) boot:  0 sec_cert         unknown          3f 06 0000d000 00003000[0m
+[0;32mI (70) boot:  1 nvs              WiFi data        01 02 00010000 00006000[0m
+[0;32mI (76) boot:  2 otadata          OTA data         01 00 00016000 00002000[0m
+[0;32mI (83) boot:  3 phy_init         RF data          01 01 00018000 00001000[0m
+[0;32mI (89) boot:  4 ota_0            OTA app          00 10 00020000 001c0000[0m
+[0;32mI (96) boot:  5 ota_1            OTA app          00 11 001e0000 001c0000[0m
+[0;32mI (102) boot:  6 fctry            WiFi data        01 02 003a0000 00006000[0m
+[0;32mI (109) boot:  7 coredump         Unknown data     01 03 003a6000 00010000[0m
+[0;32mI (116) boot: End of partition table[0m
+[0;32mI (119) esp_image: segment 0: paddr=00020020 vaddr=3c130020 size=54548h (345416) map[0m
+[0;32mI (182) esp_image: segment 1: paddr=00074570 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (184) esp_image: segment 2: paddr=00077a1c vaddr=40380000 size=085fch ( 34300) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=1270a4h (1208484) map[0m
+[0;32mI (386) esp_image: segment 4: paddr=001a70cc vaddr=403885fc size=14ec0h ( 85696) load[0m
+[0;32mI (402) esp_image: segment 5: paddr=001bbf94 vaddr=50000000 size=00020h (    32) load[0m
+[1;31mE (402) esp_image: Checksum failed. Calculated 0x17 read 0x16[0m
+[1;31mE (403) boot: OTA app partition slot 0 is not bootable[0m
+[1;31mE (408) esp_image: image at 0x1e0000 has invalid magic byte (nothing flashed here?)[0m
+[1;31mE (416) boot: OTA app partition slot 1 is not bootable[0m
+[1;31mE (420) boot: No bootable app partitions in the partition table[0m
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40048b82
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (35) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (35) boot: compile time Dec 13 2025 22:34:51[0m
+[0;32mI (35) boot: chip revision: v0.3[0m
+[0;32mI (35) boot: efuse block revision: v1.1[0m
+[0;32mI (39) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (42) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (54) boot: Partition Table:[0m
+[0;32mI (57) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (63) boot:  0 sec_cert         unknown          3f 06 0000d000 00003000[0m
+[0;32mI (70) boot:  1 nvs              WiFi data        01 02 00010000 00006000[0m
+[0;32mI (76) boot:  2 otadata          OTA data         01 00 00016000 00002000[0m
+[0;32mI (83) boot:  3 phy_init         RF data          01 01 00018000 00001000[0m
+[0;32mI (89) boot:  4 ota_0            OTA app          00 10 00020000 001c0000[0m
+[0;32mI (96) boot:  5 ota_1            OTA app          00 11 001e0000 001c0000[0m
+[0;32mI (102) boot:  6 fctry            WiFi data        01 02 003a0000 00006000[0m
+[0;32mI (109) boot:  7 coredump         Unknown data     01 03 003a6000 00010000[0m
+[0;32mI (116) boot: End of partition table[0m
+[0;32mI (119) esp_image: segment 0: paddr=00020020 vaddr=3c130020 size=54548h (345416) map[0m
+[0;32mI (182) esp_image: segment 1: paddr=00074570 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (184) esp_image: segment 2: paddr=00077a1c vaddr=40380000 size=085fch ( 34300) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=1270a4h (1208484) map[0m
+[0;32mI (386) esp_image: segment 4: paddr=001a70cc vaddr=403885fc size=14ec0h ( 85696) load[0m
+[0;32mI (402) esp_image: segment 5: paddr=001bbf94 vaddr=50000000 size=00020h (    32) load[0m
+[1;31mE (402) esp_image: Checksum failed. Calculated 0x17 read 0x16[0m
+[1;31mE (403) boot: OTA app partition slot 0 is not bootable[0m
+[1;31mE (408) esp_image: image at 0x1e0000 has invalid magic byte (nothing flashed here?)[0m
+[1;31mE (416) boot: OTA app partition slot 1 is not bootable[0m
+[1;31mE (420) boot: No bootable app partitions in the partition table[0m
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40048b82
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (35) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (35) boot: compile time Dec 13 2025 22:34:51[0m
+[0;32mI (35) boot: chip revision: v0.3[0m
+[0;32mI (35) boot: efuse block revision: v1.1[0m
+[0;32mI (39) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (42) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (54) boot: Partition Table:[0m
+[0;32mI (57) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (63) boot:  0 sec_cert         unknown          3f 06 0000d000 00003000[0m
+[0;32mI (70) boot:  1 nvs              WiFi data        01 02 00010000 00006000[0m
+[0;32mI (76) boot:  2 otadata          OTA data         01 00 00016000 00002000[0m
+[0;32mI (83) boot:  3 phy_init         RF data          01 01 00018000 00001000[0m
+[0;32mI (89) boot:  4 ota_0            OTA app          00 10 00020000 001c0000[0m
+[0;32mI (96) boot:  5 ota_1            OTA app          00 11 001e0000 001c0000[0m
+[0;32mI (102) boot:  6 fctry            WiFi data        01 02 003a0000 00006000[0m
+[0;32mI (109) boot:  7 coredump         Unknown data     01 03 003a6000 00010000[0m
+[0;32mI (116) boot: End of partition table[0m
+[0;32mI (119) esp_image: segment 0: paddr=00020020 vaddr=3c130020 size=54548h (345416) map[0m
+[0;32mI (182) esp_image: segment 1: paddr=00074570 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (184) esp_image: segment 2: paddr=00077a1c vaddr=40380000 size=085fch ( 34300) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=1270a4h (1208484) map[0m
+[0;32mI (386) esp_image: segment 4: paddr=001a70cc vaddr=403885fc size=14ec0h ( 85696) load[0m
+[0;32mI (402) esp_image: segment 5: paddr=001bbf94 vaddr=50000000 size=00020h (    32) load[0m
+[1;31mE (402) esp_image: Checksum failed. Calculated 0x17 read 0x16[0m
+[1;31mE (403) boot: OTA app partition slot 0 is not bootable[0m
+[1;31mE (408) esp_image: image at 0x1e0000 has invalid magic byte (nothing flashed here?)[0m
+[1;31mE (416) boot: OTA app partition slot 1 is not bootable[0m
+[1;31mE (420) boot: No bootable app partitions in the partition table[0m
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40048b82
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (35) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (35) boot: compile time Dec 13 2025 22:34:51[0m
+[0;32mI (35) boot: chip revision: v0.3[0m
+[0;32mI (35) boot: efuse block revision: v1.1[0m
+[0;32mI (39) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (42) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (46) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (54) boot: Partition Table:[0m
+[0;32mI (57) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (63) boot:  0 sec_cert         unknown          3f 06 0000d000 00003000[0m
+[0;32mI (70) boot:  1 nvs              WiFi data        01 02 00010000 00006000[0m
+[0;32mI (76) boot:  2 otadata          OTA data         01 00 00016000 00002000[0m
+[0;32mI (83) boot:  3 phy_init         RF data          01 01 00018000 00001000[0m
+[0;32mI (89) boot:  4 ota_0            OTA app          00 10 00020000 001c0000[0m
+[0;32mI (96) boot:  5 ota_1            OTA app          00 11 001e0000 001c0000[0m
+[0;32mI (102) boot:  6 fctry            WiFi data        01 02 003a0000 00006000[0m
+[0;32mI (109) boot:  7 coredump         Unknown data     01 03 003a6000 00010000[0m
+[0;32mI (116) boot: End of partition table[0m
+[0;32mI (119) esp_image: segment 0: paddr=00020020 vaddr=3c130020 size=54548h (345416) map[0m
+[0;32mI (182) esp_image: segment 1: paddr=00074570 vaddr=3fc9d600 size=034a4h ( 13476) load[0m
+[0;32mI (184) esp_image: segment 2: paddr=00077a1c vaddr=40380000 size=085fch ( 34300) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=1270a4h (1208484) map[0m
+[0;32mI (386) esp_image: segment 4: paddr=001a70cc vaddr=403885fc size=14ec0h ( 85696) load[0m
+[0;32mI (402) esp_image: segment 5: paddr=001bbf94 vaddr=50000000 size=00020h (    32) load[0m
+[1;31mE (402) esp_image: Checksum failed. Calculated 0x17 read 0x16[0m
+[1;31mE (403) boot: OTA app partition slot 0 is not bootable[0m
+[1;31mE (408) esp_image: image at 0x1e0000 has invalid magic byte (nothing flashed here?)[0m
+[1;31mE (416) boot: OTA app partition slot 1 is not bootable[0m
+[1;31mE (420) boot: No bootable app partitions in the partition table[0m
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40048b82
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x15c0
+load:0x403cbf10,len:0xc34
+load:0x403ce710,len:0x2ff0
+entry 0x403cbf1a
+[0;32mI (35) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (35) boot: compile time Dec 13 2025 22:34:51[0m
+[0;32mI (35) boot: chip revision: v0.3[0m

@@ -1,0 +1,14 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "esp-idf/esp_diagnostics",
+		"source" : "C:/Espressif/frameworks/esp-rainmaker/components/esp-insights/components/esp_diagnostics"
+	}
+}

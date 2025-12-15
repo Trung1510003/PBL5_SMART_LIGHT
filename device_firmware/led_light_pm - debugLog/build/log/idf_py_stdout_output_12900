@@ -1,0 +1,116 @@
+Command: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:\Espressif\frameworks\esp-idf-v5.5\tools/idf_monitor.py -p com8 -b 115200 --toolchain-prefix riscv32-esp-elf- --target esp32c3 --revision 3 --decode-panic backtrace C:\Espressif\frameworks\esp-idf-v5.5\examples\book-esp32c3-iot-projects-main\device_firmware\led_light_pm - Copy\build\6_performance_optimize.elf C:\Espressif\frameworks\esp-idf-v5.5\examples\book-esp32c3-iot-projects-main\device_firmware\led_light_pm - Copy\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe' 'C:\Espressif\frameworks\esp-idf-v5.5\tools\idf.py' '-p' 'com8'
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x1 (POWERON),boot:0xd (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:2
+load:0x3fcd5820,len:0x13bc
+load:0x403cbf10,len:0xde8
+load:0x403ce710,len:0x302c
+entry 0x403cbf1a
+[0;32mI (32) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (32) boot: compile time Dec 13 2025 14:54:06[0m
+[0;32mI (32) boot: chip revision: v0.4[0m
+[0;32mI (32) boot: efuse block revision: v1.3[0m
+[0;32mI (36) qio_mode: Enabling default flash chip QIO[0m
+[0;32mI (40) boot.esp32c3: SPI Speed      : 40MHz[0m
+[0;32mI (44) boot.esp32c3: SPI Mode       : QIO[0m
+[0;32mI (47) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (51) boot: Enabling RNG early entropy source...[0m
+[0;32mI (56) boot: Partition Table:[0m
+[0;32mI (58) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (65) boot:  0 otadata          OTA data         01 00 00009000 00002000[0m
+[0;32mI (71) boot:  1 phy_init         RF data          01 01 0000b000 00001000[0m
+[0;32mI (78) boot:  2 sec_cert         unknown          3f 06 0000c000 00003000[0m
+[0;32mI (84) boot:  3 ota_0            OTA app          00 10 00010000 00180000[0m
+[0;32mI (91) boot:  4 ota_1            OTA app          00 11 00190000 00180000[0m
+[0;32mI (97) boot:  5 nvs              WiFi data        01 02 00310000 0000a000[0m
+[0;32mI (104) boot:  6 fctry            WiFi data        01 02 0031a000 00006000[0m
+[0;32mI (110) boot: End of partition table[0m
+[0;32mI (114) esp_image: segment 0: paddr=00010020 vaddr=3c0e0020 size=3b804h (243716) map[0m
+[0;32mI (121) esp_image: segment 1: paddr=0004b82c vaddr=3fc98c00 size=02b68h ( 11112) load[0m
+[0;32mI (129) esp_image: segment 2: paddr=0004e39c vaddr=40380000 size=01c7ch (  7292) load[0m
+[0;32mI (137) esp_image: segment 3: paddr=00050020 vaddr=42000020 size=dc7ach (903084) map[0m
+[0;32mI (144) esp_image: segment 4: paddr=0012c7d4 vaddr=40381c7c size=16ee4h ( 93924) load[0m
+[0;32mI (158) esp_image: segment 5: paddr=001436c0 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (159) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (164) boot: Disabling RNG early entropy source...[0m
+[0;33mW (191) rmt(legacy): legacy driver is deprecated, please migrate to `driver/rmt_tx.h` and/or `driver/rmt_rx.h`[0m
+[1;31mE (201) performance_optimize: app_main[0m
+[0;33mW (271) esp_claim: Generating the private key. This may take time.[0m
+[0;33mW (8961) phy_init: failed to load RF calibration data (0x1102), falling back to full calibration[0m
+[0;33mW (9011) BLE_INIT: light sleep mode will not be able to apply when bluetooth is enabled.[0m
+                                      
+  █▀▀▀▀▀█ ▀▀▀█▄█   ██▄ █  █ █▀▀▀▀▀█   
+  █ ███ █  ▀▄█ █▄ ▀▄▄ ▄█▄ ▀ █ ███ █   
+  █ ▀▀▀ █  ▄▀█▀▄▀ ▀█▄▀ ██▄█ █ ▀▀▀ █   
+  ▀▀▀▀▀▀▀ █▄▀ █▄█▄█ █ ▀ █ ▀ ▀▀▀▀▀▀▀   
+  █▀ ▀█▄▀▄▄▀▄ ▀▄ ▄▀▀▄█  ▄▄▀ ▀▄▄ ▄▄▀   
+   ▄██▄█▀▀▀▀  ▀▀▀▀▄█ ▄▀  ▀ █  ▄█▄█▀   
+  ▄▀▀██▄▀ ▄██ ▄▄██▄ ▀▀▄    ▄▀█ ▀▄▄▀   
+  █▀█▀█ ▀█  ▄ ▄ ▄█▄  █▄ ▄▄▀▄▄█  ▄     
+  ▄█▄▄██▀▀▄█▄█▀▀ █▀▄▄▄▀ ▄█  ███▄ ██   
+  ▀▄ █▄█▀▀█▄▀▄▀▄███ █▀█ ▀█ █▀▀ ▀▄▄▀   
+  ███ ██▀▀█▄ ▀▄▄█▄▀▀█▄█▄█▀▀█ ▀▄ ▄▀    
+  █ ▄█▄ ▀██▄██▄  ▀█▄█▄▀▀█▀█ ▄█ ▀▄▄█   
+  ▀▀▀ ▀ ▀▀█▀▄▀▀▄▄██▄█▀█ ▀██▀▀▀█▄▄▀    
+  █▀▀▀▀▀█  ▄▄█▀▀▀██ ▄▀▄ █▄█ ▀ █ ▄ ▄   
+  █ ███ █ █ ▀▄█▀▀█▀▄█▄▄ ▀██▀▀▀▀▄▄▀▀   
+  █ ▀▀▀ █ ▄▀█▀ ▄█▀█ █▀ ▀▀███▄▀█ █▄█   
+  ▀▀▀▀▀▀▀ ▀ ▀▀  ▀▀ ▀     ▀▀▀▀▀▀       
+                                      
+
+[0;33mW (132271) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+Lock stats:
+Name            Type            Arg    Active  
+bt              APB_FREQ_MAX    0      1       
+btLS            NO_LIGHT_SLEEP  0      1       
+mpi_cpu         CPU_FREQ_MAX    0      0       
+mpi_sleep       NO_LIGHT_SLEEP  0      0       
+wifi            APB_FREQ_MAX    0      0       
+l_apb           APB_FREQ_MAX    0      0       
+rtos0           CPU_FREQ_MAX    0      1       
+[1;31mE (143761) protocomm_nimble: Error setting advertisement data; rc = 30[0m
+Lock stats:
+Name            Type            Arg    Active  
+mpi_cpu         CPU_FREQ_MAX    0      0       
+mpi_sleep       NO_LIGHT_SLEEP  0      0       
+wifi            APB_FREQ_MAX    0      0       
+l_apb           APB_FREQ_MAX    0      0       
+rtos0           CPU_FREQ_MAX    0      1       
+Lock stats:
+Name            Type            Arg    Active  
+aes_cpu         CPU_FREQ_MAX    0      0       
+aes_sleep       NO_LIGHT_SLEEP  0      0       
+mpi_cpu         CPU_FREQ_MAX    0      0       
+mpi_sleep       NO_LIGHT_SLEEP  0      0       
+wifi            APB_FREQ_MAX    0      0       
+l_apb           APB_FREQ_MAX    0      0       
+rtos0           CPU_FREQ_MAX    0      1       
+Lock stats:
+Name            Type            Arg    Active  
+aes_cpu         CPU_FREQ_MAX    0      0       
+aes_sleep       NO_LIGHT_SLEEP  0      0       
+mpi_cpu         CPU_FREQ_MAX    0      0       
+mpi_sleep       NO_LIGHT_SLEEP  0      0       
+wifi            APB_FREQ_MAX    0      0       
+l_apb           APB_FREQ_MAX    0      0       
+rtos0           CPU_FREQ_MAX    0      1       
+Lock stats:
+Name            Type            Arg    Active  
+aes_cpu         CPU_FREQ_MAX    0      0       
+aes_sleep       NO_LIGHT_SLEEP  0      0       
+mpi_cpu         CPU_FREQ_MAX    0      0       
+mpi_sleep       NO_LIGHT_SLEEP  0      0       
+wifi            APB_FREQ_MAX    0      0       
+l_apb           APB_FREQ_MAX    0      0       
+rtos0           CPU_FREQ_MAX    0      1       
+Lock stats:
+Name            Type            Arg    Active  
+aes_cpu         CPU_FREQ_MAX    0      0       
+aes_sleep       NO_LIGHT_SLEEP  0      0       
+mpi_cpu         CPU_FREQ_MAX    0      0       
+mpi_sleep       NO_LIGHT_SLEEP  0      0       
+wifi            APB_FREQ_MAX    0      0       
+l_apb           APB_FREQ_MAX    0      0       
+rtos0           CPU_FREQ_MAX    0      1       

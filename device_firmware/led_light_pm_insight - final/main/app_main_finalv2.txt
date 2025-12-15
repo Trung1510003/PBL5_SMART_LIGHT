@@ -1,0 +1,1266 @@
+/* ESP32-C3 Light Example + ESP Insights Custom Metrics
+ *
+ * This version aligns custom-metric REGISTER style with app_main(1):
+ *   - Tag/Key/Path similar to (1)
+ *   - Proper data types (BOOL / INT)
+ *   - Units: %, degree, etc. (units are for display)
+ *   - Report points:
+ *       + event point in write_cb()
+ *       + periodic snapshot every 30s
+ *
+ * If your SDK headers only provide:
+ *   esp_diag_metrics_add_uint(const char *key, uint32_t u)
+ * then set METRIC_ADD_UINT_ONLY = 1.
+ */
+
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <stdbool.h>
+#include <inttypes.h>
+
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "freertos/event_groups.h"
+
+#include <esp_rmaker_console.h>
+#include <esp_rmaker_core.h>
+#include <esp_rmaker_standard_params.h>
+#include <esp_rmaker_standard_devices.h>
+#include <esp_rmaker_schedule.h>
+#include <esp_rmaker_console.h>
+#include <esp_rmaker_scenes.h>
+#include <esp_rmaker_standard_types.h>
+
+#include "esp_system.h"
+#include "esp_wifi.h"
+#include "esp_event.h"
+#include "esp_log.h"
+#include "nvs_flash.h"
+
+#include "lwip/sockets.h"
+#include "lwip/err.h"
+#include "lwip/sys.h"
+
+#include "esp_pm.h"
+
+#include "esp_rmaker_core.h"
+#include "esp_rmaker_standard_params.h"
+#include "esp_rmaker_standard_devices.h"
+#include "esp_rmaker_ota.h"
+#include "esp_rmaker_schedule.h"
+
+#include "app_wifi.h"
+#include "app_storage.h"
+#include "app_priv.h"
+#include "app_insights.h"
+
+// ESP Insights custom metrics
+#include "esp_diagnostics_metrics.h"
+
+static const char *TAG = "rainmaker_insight";
+
+esp_rmaker_device_t *light_device;
+
+esp_rmaker_device_t *android_fx_device;
+// Trạng thái hiện tại của Android Fx (dùng để truyền đủ bộ xuống driver)
+static bool s_android_fx_enable    = DEFAULT_ANDROID_FX_ENABLE;
+static int  s_android_speed        = DEFAULT_ANDROID_FX_SPEED;
+static int  s_android_width        = DEFAULT_ANDROID_FX_WIDTH;
+static int  s_android_color_fx_hue = DEFAULT_ANDROID_FX_COLOR_FX_HUE;
+static int  s_android_color_bg_hue = DEFAULT_ANDROID_FX_COLOR_BG_HUE;
+
+esp_rmaker_device_t *aurora_fx_device;
+// Trạng thái hiện tại của Aurora Fx
+static bool s_aurora_fx_enable      = DEFAULT_AURORA_FX_ENABLE;
+static int  s_aurora_speed          = DEFAULT_AURORA_FX_SPEED;
+static int  s_aurora_intensity      = DEFAULT_AURORA_FX_INTENSITY;
+static int  s_aurora_color1_hue     = DEFAULT_AURORA_FX_COLOR1_HUE;
+static int  s_aurora_color2_hue     = DEFAULT_AURORA_FX_COLOR2_HUE;
+static int  s_aurora_color3_hue     = DEFAULT_AURORA_FX_COLOR3_HUE;
+
+esp_rmaker_device_t *dj_fx_device;
+// Trạng thái DJ Fx (đơn giản chỉ có enable + speed)
+static bool s_dj_fx_enable  = DEFAULT_DJ_FX_ENABLE;
+static int  s_dj_speed      = DEFAULT_DJ_FX_SPEED;
+
+esp_rmaker_device_t *chunchun_fx_device;
+// Trạng thái Chunchun Fx
+static bool s_chunchun_fx_enable    = DEFAULT_CHUNCHUN_FX_ENABLE;
+static int  s_chunchun_speed        = DEFAULT_CHUNCHUN_FX_SPEED;
+static int  s_chunchun_gap_size     = DEFAULT_CHUNCHUN_FX_GAP;
+static int  s_chunchun_color_fx_hue = DEFAULT_CHUNCHUN_FX_COLOR_FX_HUE;
+static int  s_chunchun_color_bg_hue = DEFAULT_CHUNCHUN_FX_COLOR_BG_HUE;
+
+
+esp_rmaker_device_t *fire_fx_device;
+// Trạng thái Fire Fx
+static bool s_fire_fx_enable   = DEFAULT_FIRE_FX_ENABLE;
+static int  s_fire_speed       = DEFAULT_FIRE_FX_SPEED;
+static int  s_fire_intensity   = DEFAULT_FIRE_FX_INTENSITY;
+
+esp_rmaker_device_t *juggle_fx_device;
+// Trạng thái Juggle Fx
+static bool s_juggle_fx_enable = DEFAULT_JUGGLE_FX_ENABLE;
+static int  s_juggle_speed     = DEFAULT_JUGGLE_FX_SPEED;
+
+esp_rmaker_device_t *fireworks_fx_device;
+// Trạng thái Fireworks Fx
+static bool s_fireworks_fx_enable   = DEFAULT_FIREWORKS_FX_ENABLE;
+static int  s_fireworks_speed       = DEFAULT_FIREWORKS_FX_SPEED;
+static int  s_fireworks_intensity   = DEFAULT_FIREWORKS_FX_INTENSITY;
+
+esp_rmaker_device_t *heartbeat_fx_device;
+// Trạng thái Heartbeat Fx
+static bool s_heartbeat_fx_enable   = DEFAULT_HEARTBEAT_FX_ENABLE;
+static int  s_heartbeat_speed       = DEFAULT_HEARTBEAT_FX_SPEED;
+static int  s_heartbeat_intensity   = DEFAULT_HEARTBEAT_FX_INTENSITY;
+static int  s_heartbeat_color_fx_hue = DEFAULT_HEARTBEAT_FX_COLOR_FX_HUE;
+static int  s_heartbeat_color_bg_hue = DEFAULT_HEARTBEAT_FX_COLOR_BG_HUE;
+
+esp_rmaker_device_t *theater_fx_device;
+// Trạng thái Theater Fx
+static bool s_theater_fx_enable = DEFAULT_THEATER_FX_ENABLE;
+static int  s_theater_speed     = DEFAULT_THEATER_FX_SPEED;
+static int  s_theater_gap_size  = DEFAULT_THEATER_FX_GAP;
+
+
+extern const char ota_server_cert[] asm("_binary_server_crt_start");
+
+/* =======================
+ * METRIC BEHAVIOR SWITCH
+ * ======================= */
+// Set to 1 if your SDK only has esp_diag_metrics_add_uint()
+// (Your original (2) file mentions add_uint signature explicitly)
+#define METRIC_ADD_UINT_ONLY   0
+
+#define METRIC_DEBUG_LOG       1
+
+/* =======================
+ * METRIC CONFIG (aligned to app_main(1))
+ * ======================= */
+// Tags (group)
+#define METRIC_TAG_LIGHT   "Light"
+#define METRIC_TAG_PM      "PM"
+
+// Keys (match (1) naming style; no _v2 unless you intentionally want schema-bust)
+#define METRIC_KEY_LIGHT_POWER      "light_power"
+#define METRIC_KEY_LIGHT_BRI        "light_bri"
+#define METRIC_KEY_PM_SLEEP_PCT     "pm_sleep_pct"
+#define METRIC_KEY_PM_APBMAX_PCT    "pm_apbmax_pct"
+
+// Paths (4th arg of register = path grouping; '.' separated)
+#define METRIC_PATH_LIGHT_STATE     "light.state"
+#define METRIC_PATH_LIGHT_COLOR     "light.color"
+#define METRIC_PATH_PM_SLEEP        "pm.sleep"
+#define METRIC_PATH_PM_APBMAX       "pm.apb_max"
+
+// cached state for periodic snapshots
+static volatile bool g_light_power = false;
+static volatile int  g_light_brightness = 0;
+
+/* =======================
+ * METRIC REGISTER (with error logs + unit)
+ * ======================= */
+static void register_one(const char *tag,
+                         const char *key,
+                         const char *label,
+                         const char *path,
+                         const char *unit,
+                         esp_diag_data_type_t type)
+{
+    esp_err_t err = esp_diag_metrics_register(tag, key, label, path, type);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "metrics_register FAILED: %s/%s label='%s' path='%s' err=0x%x",
+                 tag, key, label, path, err);
+        return;
+    }
+    ESP_LOGI(TAG, "metrics_register OK: %s/%s (path=%s)", tag, key, path);
+
+    // In both (1) and (2) you used esp_diag_metrics_add_unit(key, unit)
+    if (unit) {
+        err = esp_diag_metrics_add_unit(key, unit);
+        if (err != ESP_OK) {
+            ESP_LOGW(TAG, "metrics_add_unit FAILED: %s unit='%s' err=0x%x", key, unit, err);
+        } else {
+            ESP_LOGI(TAG, "metrics_add_unit OK: %s unit='%s'", key, unit);
+        }
+    }
+}
+
+static void register_custom_metrics(void)
+{
+    ESP_LOGI(TAG, "Registering custom metrics (style app_main(1)).");
+
+    // Light metrics (like app_main(1): BOOL + INT, plus units)
+    register_one(METRIC_TAG_LIGHT, METRIC_KEY_LIGHT_POWER,
+                 "Power", METRIC_PATH_LIGHT_STATE,
+                 NULL, ESP_DIAG_DATA_TYPE_BOOL);
+
+    register_one(METRIC_TAG_LIGHT, METRIC_KEY_LIGHT_BRI,
+                 "Brightness", METRIC_PATH_LIGHT_COLOR,
+                 "%", ESP_DIAG_DATA_TYPE_INT);
+
+    // PM metrics (your (2) snapshots are percentages 0..100)
+    register_one(METRIC_TAG_PM, METRIC_KEY_PM_SLEEP_PCT,
+                 "Sleep Time (%)", METRIC_PATH_PM_SLEEP,
+                 "%", ESP_DIAG_DATA_TYPE_INT);
+
+    register_one(METRIC_TAG_PM, METRIC_KEY_PM_APBMAX_PCT,
+                 "APB_MAX Time (%)", METRIC_PATH_PM_APBMAX,
+                 "%", ESP_DIAG_DATA_TYPE_INT);
+}
+
+/* =======================
+ * METRIC REPORT WRAPPERS
+ * ======================= */
+static inline void metric_report_bool(const char *tag, const char *key, bool value)
+{
+    esp_err_t err = ESP_FAIL;
+
+#if METRIC_ADD_UINT_ONLY
+    // fallback: 0/1 as uint32
+    err = esp_diag_metrics_add_uint(key, value ? 1U : 0U);
+#else
+    // preferred (if available in your ESP-IDF/diagnostics version)
+    err = esp_diag_metrics_add_bool(key, value);
+#endif
+
+    if (err != ESP_OK) {
+        ESP_LOGW(TAG, "metrics_add FAILED: %s/%s=%s err=0x%x",
+                 tag, key, value ? "true" : "false", err);
+        return;
+    }
+#if METRIC_DEBUG_LOG
+    ESP_LOGI(TAG, "[METRIC] %s/%s=%s", tag, key, value ? "true" : "false");
+#endif
+}
+
+static inline void metric_report_int(const char *tag, const char *key, int value)
+{
+    esp_err_t err = ESP_FAIL;
+
+#if METRIC_ADD_UINT_ONLY
+    // fallback: only safe if value >= 0 (true for your use: brightness/pct)
+    if (value < 0) value = 0;
+    err = esp_diag_metrics_add_uint(key, (uint32_t)value);
+#else
+    // preferred (if available)
+    err = esp_diag_metrics_add_int(key, value);
+#endif
+
+    if (err != ESP_OK) {
+        ESP_LOGW(TAG, "metrics_add FAILED: %s/%s=%d err=0x%x",
+                 tag, key, value, err);
+        return;
+    }
+#if METRIC_DEBUG_LOG
+    ESP_LOGI(TAG, "[METRIC] %s/%s=%d", tag, key, value);
+#endif
+}
+
+/* =======================
+ * PM DUMP & PARSE (kept from your app_main(2))
+ * ======================= */
+static char *pm_dump_to_buf(void)
+{
+    char *buf = NULL;
+    size_t size = 0;
+
+    FILE *fp = open_memstream(&buf, &size);
+    if (!fp) {
+        ESP_LOGW(TAG, "open_memstream failed");
+        return NULL;
+    }
+
+    esp_pm_dump_locks(fp);
+    fclose(fp);
+    return buf; // caller must free(buf)
+}
+
+static bool parse_mode_pct(const char *dump, const char *mode_name, uint32_t *pct_out)
+{
+    if (!dump || !mode_name || !pct_out) return false;
+
+    const char *p = dump;
+    const size_t name_len = strlen(mode_name);
+
+    while (*p) {
+        const char *eol = strpbrk(p, "\r\n");
+        const size_t len = eol ? (size_t)(eol - p) : strlen(p);
+
+        if (len > 0 && len < 240) {
+            char line[256];
+            memcpy(line, p, len);
+            line[len] = '\0';
+
+            char *s = line;
+            while (*s == ' ' || *s == '\t') s++;
+
+            if (strncmp(s, mode_name, name_len) == 0 &&
+                (s[name_len] == ' ' || s[name_len] == '\t')) {
+
+                // parse trailing percentage number
+                char *end = s + strlen(s);
+                while (end > s && (end[-1] == '\r' || end[-1] == '\n')) end--;
+                while (end > s && (end[-1] == ' ' || end[-1] == '\t')) end--;
+                if (end > s && end[-1] == '%') end--;
+                while (end > s && (end[-1] == ' ' || end[-1] == '\t')) end--;
+
+                char *q = end;
+                while (q > s && (q[-1] >= '0' && q[-1] <= '9')) q--;
+                if (q == end) return false;
+
+                int pct = atoi(q);
+                if (pct < 0 || pct > 100) return false;
+
+                *pct_out = (uint32_t)pct;
+                return true;
+            }
+        }
+
+        if (!eol) break;
+        while (*eol == '\r' || *eol == '\n') eol++;
+        p = eol;
+    }
+
+    return false;
+}
+
+/* =======================
+ * PERIODIC METRIC TASK (30s) - snapshot
+ * ======================= */
+static void pm_metrics_task(void *arg)
+{
+    (void)arg;
+    const TickType_t interval = pdMS_TO_TICKS(30000);
+
+    while (1) {
+        // Light snapshots (dense chart)
+        metric_report_bool(METRIC_TAG_LIGHT, METRIC_KEY_LIGHT_POWER, g_light_power);
+        metric_report_int(METRIC_TAG_LIGHT, METRIC_KEY_LIGHT_BRI, g_light_brightness);
+
+        // PM snapshots
+        char *dump = pm_dump_to_buf();
+        if (dump) {
+            uint32_t sleep_pct = 0;
+            uint32_t apbmax_pct = 0;
+
+            if (parse_mode_pct(dump, "SLEEP", &sleep_pct)) {
+                metric_report_int(METRIC_TAG_PM, METRIC_KEY_PM_SLEEP_PCT, (int)sleep_pct);
+            } else {
+                ESP_LOGW(TAG, "PM parse failed: SLEEP");
+            }
+
+            if (parse_mode_pct(dump, "APB_MAX", &apbmax_pct)) {
+                metric_report_int(METRIC_TAG_PM, METRIC_KEY_PM_APBMAX_PCT, (int)apbmax_pct);
+            } else {
+                ESP_LOGW(TAG, "PM parse failed: APB_MAX");
+            }
+
+            free(dump);
+        }
+
+        vTaskDelay(interval);
+    }
+}
+
+/* =======================
+ * WRITE CALLBACK - event point
+ * ======================= */
+static esp_err_t write_cb(const esp_rmaker_device_t *device,
+                          const esp_rmaker_param_t *param,
+                          const esp_rmaker_param_val_t val,
+                          void *priv_data,
+                          esp_rmaker_write_ctx_t *ctx)
+{
+    (void)device;
+    (void)priv_data;
+
+    if (ctx) {
+        ESP_LOGI(TAG, "Write via: %s", esp_rmaker_device_cb_src_to_str(ctx->src));
+    }
+
+    const char *param_name = esp_rmaker_param_get_name(param);
+
+    if (strcmp(param_name, ESP_RMAKER_DEF_POWER_NAME) == 0) {
+
+        app_light_set_power(val.val.b);
+        g_light_power = val.val.b ? true : false;
+
+        // event point
+        metric_report_bool(METRIC_TAG_LIGHT, METRIC_KEY_LIGHT_POWER, g_light_power);
+
+    } else if (strcmp(param_name, ESP_RMAKER_DEF_BRIGHTNESS_NAME) == 0) {
+
+        app_light_set_brightness(val.val.i);
+        g_light_brightness = val.val.i;
+
+        // event point
+        metric_report_int(METRIC_TAG_LIGHT, METRIC_KEY_LIGHT_BRI, g_light_brightness);
+
+    } else if (strcmp(param_name, ESP_RMAKER_DEF_HUE_NAME) == 0) {
+
+        app_light_set_hue(val.val.i);
+
+    } else if (strcmp(param_name, ESP_RMAKER_DEF_SATURATION_NAME) == 0) {
+
+        app_light_set_saturation(val.val.i);
+
+    } else {
+        // ignore unknown
+    }
+
+    esp_rmaker_param_update_and_report(param, val);
+    return ESP_OK;
+}
+
+/* Callback cho thiết bị "Android Fx" */
+static esp_err_t android_fx_write_cb(const esp_rmaker_device_t *device,
+                                     const esp_rmaker_param_t *param,
+                                     const esp_rmaker_param_val_t val,
+                                     void *priv_data,
+                                     esp_rmaker_write_ctx_t *ctx)
+{
+    const char *param_name = esp_rmaker_param_get_name(param);
+
+    if (ctx) {
+        ESP_LOGI(TAG, "Android Fx write via: %s",
+                 esp_rmaker_device_cb_src_to_str(ctx->src));
+    }
+
+    if (strcmp(param_name, ESP_RMAKER_DEF_POWER_NAME) == 0) {
+        s_android_fx_enable = val.val.b;
+        ESP_LOGI(TAG, "[Android Fx] Power = %s",
+                 s_android_fx_enable ? "true" : "false");
+
+    } else if (strcmp(param_name, "Android Speed") == 0) {
+        s_android_speed = val.val.i;
+        ESP_LOGI(TAG, "[Android Fx] Speed = %d", s_android_speed);
+
+    } else if (strcmp(param_name, "Android Width") == 0) {
+        s_android_width = val.val.i;
+        ESP_LOGI(TAG, "[Android Fx] Width = %d", s_android_width);
+
+    } else if (strcmp(param_name, "Android Color Fx") == 0) {
+        s_android_color_fx_hue = val.val.i;
+        ESP_LOGI(TAG, "[Android Fx] Color Fx (Hue) = %d", s_android_color_fx_hue);
+
+    } else if (strcmp(param_name, "Android Color Bg") == 0) {
+        s_android_color_bg_hue = val.val.i;
+        ESP_LOGI(TAG, "[Android Fx] Color Bg (Hue) = %d", s_android_color_bg_hue);
+    } else {
+        ESP_LOGI(TAG, "Android Fx: Unknown param %s", param_name);
+    }
+
+    // Cập nhật giá trị lên cloud/app
+    esp_rmaker_param_update(param, val);
+
+    // Gọi 1 hàm duy nhất truyền full bộ tham số xuống driver
+    app_light_set_android_fx(s_android_fx_enable,
+                             s_android_speed,
+                             s_android_width,
+                             s_android_color_fx_hue,
+                             s_android_color_bg_hue);
+
+    return ESP_OK;
+}
+
+/* Callback cho thiết bị "Aurora Fx" */
+static esp_err_t aurora_fx_write_cb(const esp_rmaker_device_t *device,
+                                    const esp_rmaker_param_t *param,
+                                    const esp_rmaker_param_val_t val,
+                                    void *priv_data,
+                                    esp_rmaker_write_ctx_t *ctx)
+{
+    const char *param_name = esp_rmaker_param_get_name(param);
+
+    if (ctx) {
+        ESP_LOGI(TAG, "Aurora Fx write via: %s",
+                 esp_rmaker_device_cb_src_to_str(ctx->src));
+    }
+
+    if (strcmp(param_name, ESP_RMAKER_DEF_POWER_NAME) == 0) {
+        s_aurora_fx_enable = val.val.b;
+        ESP_LOGI(TAG, "[Aurora Fx] Power = %s",
+                 s_aurora_fx_enable ? "true" : "false");
+
+    } else if (strcmp(param_name, "Aurora Speed") == 0) {
+        s_aurora_speed = val.val.i;
+        ESP_LOGI(TAG, "[Aurora Fx] Speed = %d", s_aurora_speed);
+
+    } else if (strcmp(param_name, "Aurora Intensity") == 0) {
+        s_aurora_intensity = val.val.i;
+        ESP_LOGI(TAG, "[Aurora Fx] Intensity = %d", s_aurora_intensity);
+
+    } else if (strcmp(param_name, "Aurora Color 1") == 0) {
+        s_aurora_color1_hue = val.val.i;
+        ESP_LOGI(TAG, "[Aurora Fx] Color1 (Hue) = %d", s_aurora_color1_hue);
+
+    } else if (strcmp(param_name, "Aurora Color 2") == 0) {
+        s_aurora_color2_hue = val.val.i;
+        ESP_LOGI(TAG, "[Aurora Fx] Color2 (Hue) = %d", s_aurora_color2_hue);
+
+    } else if (strcmp(param_name, "Aurora Color 3") == 0) {
+        s_aurora_color3_hue = val.val.i;
+        ESP_LOGI(TAG, "[Aurora Fx] Color3 (Hue) = %d", s_aurora_color3_hue);
+
+    } else {
+        ESP_LOGI(TAG, "Aurora Fx: Unknown param %s", param_name);
+    }
+
+    // Cập nhật giá trị lên cloud/app
+    esp_rmaker_param_update(param, val);
+
+    // Gọi 1 hàm duy nhất truyền full bộ tham số xuống driver
+    app_light_set_aurora_fx(s_aurora_fx_enable,
+                            s_aurora_speed,
+                            s_aurora_intensity,
+                            s_aurora_color1_hue,
+                            s_aurora_color2_hue,
+                            s_aurora_color3_hue);
+
+    return ESP_OK;
+}
+
+/* Callback cho thiết bị "DJ Fx" */
+static esp_err_t dj_fx_write_cb(const esp_rmaker_device_t *device,
+                                const esp_rmaker_param_t *param,
+                                const esp_rmaker_param_val_t val,
+                                void *priv_data,
+                                esp_rmaker_write_ctx_t *ctx)
+{
+    const char *param_name = esp_rmaker_param_get_name(param);
+
+    if (ctx) {
+        ESP_LOGI(TAG, "DJ Fx write via: %s",
+                 esp_rmaker_device_cb_src_to_str(ctx->src));
+    }
+
+    if (strcmp(param_name, ESP_RMAKER_DEF_POWER_NAME) == 0) {
+        s_dj_fx_enable = val.val.b;
+        ESP_LOGI(TAG, "[DJ Fx] Power = %s", s_dj_fx_enable ? "true" : "false");
+
+    } else if (strcmp(param_name, "DJ Speed") == 0) {
+        s_dj_speed = val.val.i;
+        ESP_LOGI(TAG, "[DJ Fx] Speed = %d", s_dj_speed);
+
+    } else {
+        ESP_LOGI(TAG, "DJ Fx: Unknown param %s", param_name);
+    }
+
+    // Cập nhật giá trị lên cloud/app
+    esp_rmaker_param_update(param, val);
+
+    // Gọi 1 hàm duy nhất truyền full tham số xuống driver
+    app_light_set_dj_fx(s_dj_fx_enable, s_dj_speed);
+
+    return ESP_OK;
+}
+
+/* Callback cho thiết bị "Chunchun Fx" */
+static esp_err_t chunchun_fx_write_cb(const esp_rmaker_device_t *device,
+                                      const esp_rmaker_param_t *param,
+                                      const esp_rmaker_param_val_t val,
+                                      void *priv_data,
+                                      esp_rmaker_write_ctx_t *ctx)
+{
+    const char *param_name = esp_rmaker_param_get_name(param);
+
+    if (ctx) {
+        ESP_LOGI(TAG, "Chunchun Fx write via: %s",
+                 esp_rmaker_device_cb_src_to_str(ctx->src));
+    }
+
+    if (strcmp(param_name, ESP_RMAKER_DEF_POWER_NAME) == 0) {
+        s_chunchun_fx_enable = val.val.b;
+        ESP_LOGI(TAG, "[Chunchun Fx] Power = %s",
+                 s_chunchun_fx_enable ? "true" : "false");
+
+    } else if (strcmp(param_name, "Chunchun Speed") == 0) {
+        s_chunchun_speed = val.val.i;
+        ESP_LOGI(TAG, "[Chunchun Fx] Speed = %d", s_chunchun_speed);
+
+    } else if (strcmp(param_name, "Gap size") == 0) {
+        s_chunchun_gap_size = val.val.i;
+        ESP_LOGI(TAG, "[Chunchun Fx] Gap size = %d", s_chunchun_gap_size);
+
+    } else if (strcmp(param_name, "Chunchun Color Fx") == 0) {
+        s_chunchun_color_fx_hue = val.val.i;
+        ESP_LOGI(TAG, "[Chunchun Fx] Color Fx (Hue) = %d",
+                 s_chunchun_color_fx_hue);
+
+    } else if (strcmp(param_name, "Chunchun Color Bg") == 0) {
+        s_chunchun_color_bg_hue = val.val.i;
+        ESP_LOGI(TAG, "[Chunchun Fx] Color Bg (Hue) = %d",
+                 s_chunchun_color_bg_hue);
+
+    } else {
+        ESP_LOGI(TAG, "Chunchun Fx: Unknown param %s", param_name);
+    }
+
+    // Cập nhật UI
+    esp_rmaker_param_update(param, val);
+
+    // Đẩy full bộ tham số xuống driver
+    app_light_set_chunchun_fx(s_chunchun_fx_enable,
+                              s_chunchun_speed,
+                              s_chunchun_gap_size,
+                              s_chunchun_color_fx_hue,
+                              s_chunchun_color_bg_hue);
+
+    return ESP_OK;
+}
+
+/* Callback cho thiết bị "Fire Fx" */
+static esp_err_t fire_fx_write_cb(const esp_rmaker_device_t *device,
+                                  const esp_rmaker_param_t *param,
+                                  const esp_rmaker_param_val_t val,
+                                  void *priv_data,
+                                  esp_rmaker_write_ctx_t *ctx)
+{
+    const char *param_name = esp_rmaker_param_get_name(param);
+
+    if (ctx) {
+        ESP_LOGI(TAG, "Fire Fx write via: %s",
+                 esp_rmaker_device_cb_src_to_str(ctx->src));
+    }
+
+    if (strcmp(param_name, ESP_RMAKER_DEF_POWER_NAME) == 0) {
+        s_fire_fx_enable = val.val.b;
+        ESP_LOGI(TAG, "[Fire Fx] Power = %s",
+                 s_fire_fx_enable ? "true" : "false");
+
+    } else if (strcmp(param_name, "Fire Speed") == 0) {
+        s_fire_speed = val.val.i;
+        ESP_LOGI(TAG, "[Fire Fx] Speed = %d", s_fire_speed);
+
+    } else if (strcmp(param_name, "Fire Intensity") == 0) {
+        s_fire_intensity = val.val.i;
+        ESP_LOGI(TAG, "[Fire Fx] Intensity = %d", s_fire_intensity);
+
+    } else {
+        ESP_LOGI(TAG, "Fire Fx: Unknown param %s", param_name);
+    }
+
+    // Cập nhật UI
+    esp_rmaker_param_update(param, val);
+
+    // Đẩy full bộ tham số xuống driver
+    app_light_set_fire_fx(s_fire_fx_enable,
+                          s_fire_speed,
+                          s_fire_intensity);
+
+    return ESP_OK;
+}
+
+/* Callback cho thiết bị "Juggle Fx" */
+static esp_err_t juggle_fx_write_cb(const esp_rmaker_device_t *device,
+                                    const esp_rmaker_param_t *param,
+                                    const esp_rmaker_param_val_t val,
+                                    void *priv_data,
+                                    esp_rmaker_write_ctx_t *ctx)
+{
+    const char *param_name = esp_rmaker_param_get_name(param);
+
+    if (ctx) {
+        ESP_LOGI(TAG, "Juggle Fx write via: %s",
+                 esp_rmaker_device_cb_src_to_str(ctx->src));
+    }
+
+    if (strcmp(param_name, ESP_RMAKER_DEF_POWER_NAME) == 0) {
+        s_juggle_fx_enable = val.val.b;
+        ESP_LOGI(TAG, "[Juggle Fx] Power = %s",
+                 s_juggle_fx_enable ? "true" : "false");
+
+    } else if (strcmp(param_name, "Juggle Speed") == 0) {
+        s_juggle_speed = val.val.i;
+        ESP_LOGI(TAG, "[Juggle Fx] Speed = %d", s_juggle_speed);
+
+    } else {
+        ESP_LOGI(TAG, "Juggle Fx: Unknown param %s", param_name);
+    }
+
+    // Cập nhật UI
+    esp_rmaker_param_update(param, val);
+
+    // Đẩy full bộ tham số xuống driver
+    app_light_set_juggle_fx(s_juggle_fx_enable,
+                            s_juggle_speed);
+
+    return ESP_OK;
+}
+
+/* Callback cho thiết bị "Fireworks Fx" */
+static esp_err_t fireworks_fx_write_cb(const esp_rmaker_device_t *device,
+                                       const esp_rmaker_param_t *param,
+                                       const esp_rmaker_param_val_t val,
+                                       void *priv_data,
+                                       esp_rmaker_write_ctx_t *ctx)
+{
+    const char *param_name = esp_rmaker_param_get_name(param);
+
+    if (ctx) {
+        ESP_LOGI(TAG, "Fireworks Fx write via: %s",
+                 esp_rmaker_device_cb_src_to_str(ctx->src));
+    }
+
+    if (strcmp(param_name, ESP_RMAKER_DEF_POWER_NAME) == 0) {
+        s_fireworks_fx_enable = val.val.b;
+        ESP_LOGI(TAG, "[Fireworks Fx] Power = %s",
+                 s_fireworks_fx_enable ? "true" : "false");
+
+    } else if (strcmp(param_name, "Fireworks Speed") == 0) {
+        s_fireworks_speed = val.val.i;
+        ESP_LOGI(TAG, "[Fireworks Fx] Speed = %d", s_fireworks_speed);
+
+    } else if (strcmp(param_name, "Fireworks Intensity") == 0) {
+        s_fireworks_intensity = val.val.i;
+        ESP_LOGI(TAG, "[Fireworks Fx] Intensity = %d", s_fireworks_intensity);
+
+    } else {
+        ESP_LOGI(TAG, "Fireworks Fx: Unknown param %s", param_name);
+    }
+
+    // Cập nhật UI
+    esp_rmaker_param_update(param, val);
+
+    // Đẩy full bộ tham số xuống driver
+    app_light_set_fireworks_fx(s_fireworks_fx_enable,
+                               s_fireworks_speed,
+                               s_fireworks_intensity);
+
+    return ESP_OK;
+}
+
+/* Callback cho thiết bị "Heartbeat Fx" */
+static esp_err_t heartbeat_fx_write_cb(const esp_rmaker_device_t *device,
+                                       const esp_rmaker_param_t *param,
+                                       const esp_rmaker_param_val_t val,
+                                       void *priv_data,
+                                       esp_rmaker_write_ctx_t *ctx)
+{
+    const char *param_name = esp_rmaker_param_get_name(param);
+
+    if (ctx) {
+        ESP_LOGI(TAG, "Heartbeat Fx write via: %s",
+                 esp_rmaker_device_cb_src_to_str(ctx->src));
+    }
+
+    if (strcmp(param_name, ESP_RMAKER_DEF_POWER_NAME) == 0) {
+        s_heartbeat_fx_enable = val.val.b;
+        ESP_LOGI(TAG, "[Heartbeat Fx] Power = %s",
+                 s_heartbeat_fx_enable ? "true" : "false");
+
+    } else if (strcmp(param_name, "Heartbeat Speed") == 0) {
+        s_heartbeat_speed = val.val.i;
+        ESP_LOGI(TAG, "[Heartbeat Fx] Speed = %d", s_heartbeat_speed);
+
+    } else if (strcmp(param_name, "Heartbeat Intensity") == 0) {
+        s_heartbeat_intensity = val.val.i;
+        ESP_LOGI(TAG, "[Heartbeat Fx] Intensity = %d", s_heartbeat_intensity);
+
+    } else if (strcmp(param_name, "Heartbeat Color Fx") == 0) {
+        s_heartbeat_color_fx_hue = val.val.i;
+        ESP_LOGI(TAG, "[Heartbeat Fx] Color Fx (Hue) = %d",
+                 s_heartbeat_color_fx_hue);
+
+    } else if (strcmp(param_name, "Heartbeat Color Bg") == 0) {
+        s_heartbeat_color_bg_hue = val.val.i;
+        ESP_LOGI(TAG, "[Heartbeat Fx] Color Bg (Hue) = %d",
+                 s_heartbeat_color_bg_hue);
+
+    } else {
+        ESP_LOGI(TAG, "Heartbeat Fx: Unknown param %s", param_name);
+    }
+
+    // Cập nhật UI
+    esp_rmaker_param_update(param, val);
+
+    // Đẩy full bộ tham số xuống driver
+    app_light_set_heartbeat_fx(s_heartbeat_fx_enable,
+                               s_heartbeat_speed,
+                               s_heartbeat_intensity,
+                               s_heartbeat_color_fx_hue,
+                               s_heartbeat_color_bg_hue);
+
+    return ESP_OK;
+}
+
+/* Callback cho thiết bị "Theater Fx" */
+static esp_err_t theater_fx_write_cb(const esp_rmaker_device_t *device,
+                                     const esp_rmaker_param_t *param,
+                                     const esp_rmaker_param_val_t val,
+                                     void *priv_data,
+                                     esp_rmaker_write_ctx_t *ctx)
+{
+    const char *param_name = esp_rmaker_param_get_name(param);
+
+    if (ctx) {
+        ESP_LOGI(TAG, "Theater Fx write via: %s",
+                 esp_rmaker_device_cb_src_to_str(ctx->src));
+    }
+
+    if (strcmp(param_name, ESP_RMAKER_DEF_POWER_NAME) == 0) {
+        s_theater_fx_enable = val.val.b;
+        ESP_LOGI(TAG, "[Theater Fx] Power = %s",
+                 s_theater_fx_enable ? "true" : "false");
+
+    } else if (strcmp(param_name, "Theater Speed") == 0) {
+        s_theater_speed = val.val.i;
+        ESP_LOGI(TAG, "[Theater Fx] Speed = %d", s_theater_speed);
+
+    } else if (strcmp(param_name, "Theater Gap Size") == 0) {
+        s_theater_gap_size = val.val.i;
+        ESP_LOGI(TAG, "[Theater Fx] Gap Size = %d", s_theater_gap_size);
+
+    } else {
+        ESP_LOGI(TAG, "Theater Fx: Unknown param %s", param_name);
+    }
+
+    // Cập nhật UI
+    esp_rmaker_param_update(param, val);
+
+    // Đẩy full bộ tham số xuống driver
+    app_light_set_theater_fx(s_theater_fx_enable,
+                             s_theater_speed,
+                             s_theater_gap_size);
+
+    return ESP_OK;
+}
+
+
+/* =======================
+ * APP MAIN
+ * ======================= */
+void app_main(void)
+{
+    int i = 0;
+    esp_err_t err;
+
+    ESP_LOGI(TAG, "app_main");
+
+    app_storage_init();
+    app_pm_init();
+    app_driver_init();
+    app_wifi_init();
+
+    // init cached state from defaults
+    g_light_power = DEFAULT_POWER ? true : false;
+    g_light_brightness = DEFAULT_BRIGHTNESS;
+
+    esp_rmaker_config_t rainmaker_cfg = {
+        .enable_time_sync = true,
+    };
+
+    esp_rmaker_node_t *node =
+        esp_rmaker_node_init(&rainmaker_cfg, "ESP RainMaker Device", "Lightbulb");
+    if (!node) {
+        ESP_LOGE(TAG, "Node init failed");
+        abort();
+    }
+
+    light_device = esp_rmaker_lightbulb_device_create("Light", NULL, DEFAULT_POWER);
+    esp_rmaker_device_add_cb(light_device, write_cb, NULL);
+
+    esp_rmaker_device_add_param(light_device,
+        esp_rmaker_brightness_param_create(ESP_RMAKER_DEF_BRIGHTNESS_NAME, DEFAULT_BRIGHTNESS));
+    esp_rmaker_device_add_param(light_device,
+        esp_rmaker_hue_param_create(ESP_RMAKER_DEF_HUE_NAME, DEFAULT_HUE));
+    esp_rmaker_device_add_param(light_device,
+        esp_rmaker_saturation_param_create(ESP_RMAKER_DEF_SATURATION_NAME, DEFAULT_SATURATION));
+
+    esp_rmaker_node_add_device(node, light_device);
+
+    /* ===== Android Fx switch device ===== */
+
+    // Tạo một thiết bị kiểu switch
+    android_fx_device = esp_rmaker_switch_device_create("Android Fx", NULL,
+                                                        DEFAULT_ANDROID_FX_ENABLE);
+    // Dùng write_cb riêng cho thiết bị này
+    esp_rmaker_device_add_cb(android_fx_device, android_fx_write_cb, NULL);
+
+    // Nút Power (switch) – dùng standard power param, default từ macro
+    esp_rmaker_device_add_param(android_fx_device,
+            esp_rmaker_power_param_create(ESP_RMAKER_DEF_POWER_NAME,
+                                          DEFAULT_ANDROID_FX_ENABLE));
+
+    // Slider: Android Speed (0–255)
+    esp_rmaker_param_t *android_speed_param = esp_rmaker_param_create(
+            "Android Speed",
+            ESP_RMAKER_PARAM_RANGE,
+            esp_rmaker_int(DEFAULT_ANDROID_FX_SPEED),
+            PROP_FLAG_READ | PROP_FLAG_WRITE);
+    esp_rmaker_param_add_ui_type(android_speed_param, ESP_RMAKER_UI_SLIDER);
+    esp_rmaker_param_add_bounds(android_speed_param,
+            esp_rmaker_int(0), esp_rmaker_int(255), esp_rmaker_int(125));
+    esp_rmaker_device_add_param(android_fx_device, android_speed_param);
+
+    // Slider: Android Width (0–255)
+    esp_rmaker_param_t *android_width_param = esp_rmaker_param_create(
+            "Android Width",
+            ESP_RMAKER_PARAM_RANGE,
+            esp_rmaker_int(DEFAULT_ANDROID_FX_WIDTH),
+            PROP_FLAG_READ | PROP_FLAG_WRITE);
+    esp_rmaker_param_add_ui_type(android_width_param, ESP_RMAKER_UI_SLIDER);
+    esp_rmaker_param_add_bounds(android_width_param,
+            esp_rmaker_int(0), esp_rmaker_int(255), esp_rmaker_int(125));
+    esp_rmaker_device_add_param(android_fx_device, android_width_param);
+
+    // Android Color Fx (Hue-only)
+    esp_rmaker_param_t *android_color_fx_param =
+            esp_rmaker_hue_param_create("Android Color Fx",
+                                        DEFAULT_ANDROID_FX_COLOR_FX_HUE);
+    esp_rmaker_device_add_param(android_fx_device, android_color_fx_param);
+
+    // Android Color Bg (Hue-only)
+    esp_rmaker_param_t *android_color_bg_param =
+            esp_rmaker_hue_param_create("Android Color Bg",
+                                        DEFAULT_ANDROID_FX_COLOR_BG_HUE);
+    esp_rmaker_device_add_param(android_fx_device, android_color_bg_param);
+
+    // Thêm thiết bị Android Fx vào node
+    esp_rmaker_node_add_device(node, android_fx_device);
+
+        /* ===== Aurora Fx switch device ===== */
+
+    // Tạo một thiết bị kiểu switch
+    aurora_fx_device = esp_rmaker_switch_device_create("Aurora Fx", NULL,
+                                                       DEFAULT_AURORA_FX_ENABLE);
+    // Dùng write_cb riêng cho thiết bị này
+    esp_rmaker_device_add_cb(aurora_fx_device, aurora_fx_write_cb, NULL);
+
+    // Nút Power (switch) – dùng standard power param
+    esp_rmaker_device_add_param(aurora_fx_device,
+            esp_rmaker_power_param_create(ESP_RMAKER_DEF_POWER_NAME,
+                                          DEFAULT_AURORA_FX_ENABLE));
+
+    // Slider: Aurora Speed (0–255)
+    esp_rmaker_param_t *aurora_speed_param = esp_rmaker_param_create(
+            "Aurora Speed",
+            ESP_RMAKER_PARAM_RANGE,
+            esp_rmaker_int(DEFAULT_AURORA_FX_SPEED),
+            PROP_FLAG_READ | PROP_FLAG_WRITE);
+    esp_rmaker_param_add_ui_type(aurora_speed_param, ESP_RMAKER_UI_SLIDER);
+    esp_rmaker_param_add_bounds(aurora_speed_param,
+            esp_rmaker_int(0), esp_rmaker_int(255), esp_rmaker_int(128));
+    esp_rmaker_device_add_param(aurora_fx_device, aurora_speed_param);
+
+    // Slider: Aurora Intensity (0–255)
+    esp_rmaker_param_t *aurora_intensity_param = esp_rmaker_param_create(
+            "Aurora Intensity",
+            ESP_RMAKER_PARAM_RANGE,
+            esp_rmaker_int(DEFAULT_AURORA_FX_INTENSITY),
+            PROP_FLAG_READ | PROP_FLAG_WRITE);
+    esp_rmaker_param_add_ui_type(aurora_intensity_param, ESP_RMAKER_UI_SLIDER);
+    esp_rmaker_param_add_bounds(aurora_intensity_param,
+            esp_rmaker_int(0), esp_rmaker_int(255), esp_rmaker_int(128));
+    esp_rmaker_device_add_param(aurora_fx_device, aurora_intensity_param);
+
+    // Aurora Color 1 (Hue-only)
+    esp_rmaker_param_t *aurora_color1_param =
+            esp_rmaker_hue_param_create("Aurora Color 1",
+                                        DEFAULT_AURORA_FX_COLOR1_HUE);
+    esp_rmaker_device_add_param(aurora_fx_device, aurora_color1_param);
+
+    // Aurora Color 2 (Hue-only)
+    esp_rmaker_param_t *aurora_color2_param =
+            esp_rmaker_hue_param_create("Aurora Color 2",
+                                        DEFAULT_AURORA_FX_COLOR2_HUE);
+    esp_rmaker_device_add_param(aurora_fx_device, aurora_color2_param);
+
+    // Aurora Color 3 (Hue-only)
+    esp_rmaker_param_t *aurora_color3_param =
+            esp_rmaker_hue_param_create("Aurora Color 3",
+                                        DEFAULT_AURORA_FX_COLOR3_HUE);
+    esp_rmaker_device_add_param(aurora_fx_device, aurora_color3_param);
+
+    // Thêm thiết bị Aurora Fx vào node
+    esp_rmaker_node_add_device(node, aurora_fx_device);
+
+    /* ===== DJ Fx switch device ===== */
+
+    // Tạo một thiết bị kiểu switch
+    dj_fx_device = esp_rmaker_switch_device_create("DJ Fx", NULL,
+                                                   DEFAULT_DJ_FX_ENABLE);
+    // Dùng write_cb riêng cho thiết bị này
+    esp_rmaker_device_add_cb(dj_fx_device, dj_fx_write_cb, NULL);
+
+    // Nút Power (switch) – dùng standard power param
+    esp_rmaker_device_add_param(dj_fx_device,
+            esp_rmaker_power_param_create(ESP_RMAKER_DEF_POWER_NAME,
+                                          DEFAULT_DJ_FX_ENABLE));
+
+    // Slider: DJ Speed (0–255)
+    esp_rmaker_param_t *dj_speed_param = esp_rmaker_param_create(
+            "DJ Speed",
+            ESP_RMAKER_PARAM_RANGE,
+            esp_rmaker_int(DEFAULT_DJ_FX_SPEED),
+            PROP_FLAG_READ | PROP_FLAG_WRITE);
+    esp_rmaker_param_add_ui_type(dj_speed_param, ESP_RMAKER_UI_SLIDER);
+    esp_rmaker_param_add_bounds(dj_speed_param,
+            esp_rmaker_int(0), esp_rmaker_int(255), esp_rmaker_int(128));
+    esp_rmaker_device_add_param(dj_fx_device, dj_speed_param);
+
+    // Thêm thiết bị DJ Fx vào node
+    esp_rmaker_node_add_device(node, dj_fx_device);
+
+        /* ===== Chunchun Fx switch device ===== */
+
+    chunchun_fx_device = esp_rmaker_switch_device_create("Chunchun Fx", NULL,
+                                                         DEFAULT_CHUNCHUN_FX_ENABLE);
+    esp_rmaker_device_add_cb(chunchun_fx_device, chunchun_fx_write_cb, NULL);
+
+    // Power param
+    esp_rmaker_device_add_param(chunchun_fx_device,
+            esp_rmaker_power_param_create(ESP_RMAKER_DEF_POWER_NAME,
+                                          DEFAULT_CHUNCHUN_FX_ENABLE));
+
+    // Slider: Chunchun Speed (0–255)
+    esp_rmaker_param_t *chunchun_speed_param = esp_rmaker_param_create(
+            "Chunchun Speed",
+            ESP_RMAKER_PARAM_RANGE,
+            esp_rmaker_int(DEFAULT_CHUNCHUN_FX_SPEED),
+            PROP_FLAG_READ | PROP_FLAG_WRITE);
+    esp_rmaker_param_add_ui_type(chunchun_speed_param, ESP_RMAKER_UI_SLIDER);
+    esp_rmaker_param_add_bounds(chunchun_speed_param,
+            esp_rmaker_int(0), esp_rmaker_int(255), esp_rmaker_int(128));
+    esp_rmaker_device_add_param(chunchun_fx_device, chunchun_speed_param);
+
+    // Slider: Gap size (1–16)
+    esp_rmaker_param_t *chunchun_gap_param = esp_rmaker_param_create(
+            "Gap size",
+            ESP_RMAKER_PARAM_RANGE,
+            esp_rmaker_int(DEFAULT_CHUNCHUN_FX_GAP),
+            PROP_FLAG_READ | PROP_FLAG_WRITE);
+    esp_rmaker_param_add_ui_type(chunchun_gap_param, ESP_RMAKER_UI_SLIDER);
+    esp_rmaker_param_add_bounds(chunchun_gap_param,
+            esp_rmaker_int(1), esp_rmaker_int(16), esp_rmaker_int(1));
+    esp_rmaker_device_add_param(chunchun_fx_device, chunchun_gap_param);
+
+    // Chunchun Color Fx (Hue-only)
+    esp_rmaker_param_t *chunchun_color_fx_param =
+            esp_rmaker_hue_param_create("Chunchun Color Fx",
+                                        DEFAULT_CHUNCHUN_FX_COLOR_FX_HUE);
+    esp_rmaker_device_add_param(chunchun_fx_device, chunchun_color_fx_param);
+
+    // Chunchun Color Bg (Hue-only)
+    esp_rmaker_param_t *chunchun_color_bg_param =
+            esp_rmaker_hue_param_create("Chunchun Color Bg",
+                                        DEFAULT_CHUNCHUN_FX_COLOR_BG_HUE);
+    esp_rmaker_device_add_param(chunchun_fx_device, chunchun_color_bg_param);
+
+    // Thêm device vào node
+    esp_rmaker_node_add_device(node, chunchun_fx_device);
+
+    /* ===== Fire Fx switch device ===== */
+
+    fire_fx_device = esp_rmaker_switch_device_create("Fire Fx", NULL,
+                                                     DEFAULT_FIRE_FX_ENABLE);
+    esp_rmaker_device_add_cb(fire_fx_device, fire_fx_write_cb, NULL);
+
+    // Power param
+    esp_rmaker_device_add_param(fire_fx_device,
+            esp_rmaker_power_param_create(ESP_RMAKER_DEF_POWER_NAME,
+                                          DEFAULT_FIRE_FX_ENABLE));
+
+    // Slider: Fire Speed (0–255)
+    esp_rmaker_param_t *fire_speed_param = esp_rmaker_param_create(
+            "Fire Speed",
+            ESP_RMAKER_PARAM_RANGE,
+            esp_rmaker_int(DEFAULT_FIRE_FX_SPEED),
+            PROP_FLAG_READ | PROP_FLAG_WRITE);
+    esp_rmaker_param_add_ui_type(fire_speed_param, ESP_RMAKER_UI_SLIDER);
+    esp_rmaker_param_add_bounds(fire_speed_param,
+            esp_rmaker_int(0), esp_rmaker_int(255), esp_rmaker_int(128));
+    esp_rmaker_device_add_param(fire_fx_device, fire_speed_param);
+
+    // Slider: Fire Intensity (0–255)
+    esp_rmaker_param_t *fire_intensity_param = esp_rmaker_param_create(
+            "Fire Intensity",
+            ESP_RMAKER_PARAM_RANGE,
+            esp_rmaker_int(DEFAULT_FIRE_FX_INTENSITY),
+            PROP_FLAG_READ | PROP_FLAG_WRITE);
+    esp_rmaker_param_add_ui_type(fire_intensity_param, ESP_RMAKER_UI_SLIDER);
+    esp_rmaker_param_add_bounds(fire_intensity_param,
+            esp_rmaker_int(0), esp_rmaker_int(255), esp_rmaker_int(128));
+    esp_rmaker_device_add_param(fire_fx_device, fire_intensity_param);
+
+    // Thêm device vào node
+    esp_rmaker_node_add_device(node, fire_fx_device);
+
+    /* ===== Juggle Fx switch device ===== */
+
+    juggle_fx_device = esp_rmaker_switch_device_create("Juggle Fx", NULL,
+                                                       DEFAULT_JUGGLE_FX_ENABLE);
+    esp_rmaker_device_add_cb(juggle_fx_device, juggle_fx_write_cb, NULL);
+
+    // Power param
+    esp_rmaker_device_add_param(juggle_fx_device,
+            esp_rmaker_power_param_create(ESP_RMAKER_DEF_POWER_NAME,
+                                          DEFAULT_JUGGLE_FX_ENABLE));
+
+    // Slider: Juggle Speed (0–255)
+    esp_rmaker_param_t *juggle_speed_param = esp_rmaker_param_create(
+            "Juggle Speed",
+            ESP_RMAKER_PARAM_RANGE,
+            esp_rmaker_int(DEFAULT_JUGGLE_FX_SPEED),
+            PROP_FLAG_READ | PROP_FLAG_WRITE);
+    esp_rmaker_param_add_ui_type(juggle_speed_param, ESP_RMAKER_UI_SLIDER);
+    esp_rmaker_param_add_bounds(juggle_speed_param,
+            esp_rmaker_int(0), esp_rmaker_int(255), esp_rmaker_int(128));
+    esp_rmaker_device_add_param(juggle_fx_device, juggle_speed_param);
+
+    // Thêm device vào node
+    esp_rmaker_node_add_device(node, juggle_fx_device);
+
+    /* ===== Fireworks Fx switch device ===== */
+
+    fireworks_fx_device = esp_rmaker_switch_device_create("Fireworks Fx", NULL,
+                                                          DEFAULT_FIREWORKS_FX_ENABLE);
+    esp_rmaker_device_add_cb(fireworks_fx_device, fireworks_fx_write_cb, NULL);
+
+    // Power param
+    esp_rmaker_device_add_param(fireworks_fx_device,
+            esp_rmaker_power_param_create(ESP_RMAKER_DEF_POWER_NAME,
+                                          DEFAULT_FIREWORKS_FX_ENABLE));
+
+    // Slider: Fireworks Speed (0–255)
+    esp_rmaker_param_t *fireworks_speed_param = esp_rmaker_param_create(
+            "Fireworks Speed",
+            ESP_RMAKER_PARAM_RANGE,
+            esp_rmaker_int(DEFAULT_FIREWORKS_FX_SPEED),
+            PROP_FLAG_READ | PROP_FLAG_WRITE);
+    esp_rmaker_param_add_ui_type(fireworks_speed_param, ESP_RMAKER_UI_SLIDER);
+    esp_rmaker_param_add_bounds(fireworks_speed_param,
+            esp_rmaker_int(0), esp_rmaker_int(255), esp_rmaker_int(128));
+    esp_rmaker_device_add_param(fireworks_fx_device, fireworks_speed_param);
+
+    // Slider: Fireworks Intensity (0–255)
+    esp_rmaker_param_t *fireworks_intensity_param = esp_rmaker_param_create(
+            "Fireworks Intensity",
+            ESP_RMAKER_PARAM_RANGE,
+            esp_rmaker_int(DEFAULT_FIREWORKS_FX_INTENSITY),
+            PROP_FLAG_READ | PROP_FLAG_WRITE);
+    esp_rmaker_param_add_ui_type(fireworks_intensity_param, ESP_RMAKER_UI_SLIDER);
+    esp_rmaker_param_add_bounds(fireworks_intensity_param,
+            esp_rmaker_int(0), esp_rmaker_int(255), esp_rmaker_int(128));
+    esp_rmaker_device_add_param(fireworks_fx_device, fireworks_intensity_param);
+
+    // Thêm device vào node
+    esp_rmaker_node_add_device(node, fireworks_fx_device);
+
+    /* ===== Heartbeat Fx switch device ===== */
+
+    heartbeat_fx_device = esp_rmaker_switch_device_create("Heartbeat Fx", NULL,
+                                                          DEFAULT_HEARTBEAT_FX_ENABLE);
+    esp_rmaker_device_add_cb(heartbeat_fx_device, heartbeat_fx_write_cb, NULL);
+
+    // Power param
+    esp_rmaker_device_add_param(heartbeat_fx_device,
+            esp_rmaker_power_param_create(ESP_RMAKER_DEF_POWER_NAME,
+                                          DEFAULT_HEARTBEAT_FX_ENABLE));
+
+    // Slider: Heartbeat Speed (0–255)
+    esp_rmaker_param_t *heartbeat_speed_param = esp_rmaker_param_create(
+            "Heartbeat Speed",
+            ESP_RMAKER_PARAM_RANGE,
+            esp_rmaker_int(DEFAULT_HEARTBEAT_FX_SPEED),
+            PROP_FLAG_READ | PROP_FLAG_WRITE);
+    esp_rmaker_param_add_ui_type(heartbeat_speed_param, ESP_RMAKER_UI_SLIDER);
+    esp_rmaker_param_add_bounds(heartbeat_speed_param,
+            esp_rmaker_int(0), esp_rmaker_int(255), esp_rmaker_int(128));
+    esp_rmaker_device_add_param(heartbeat_fx_device, heartbeat_speed_param);
+
+    // Slider: Heartbeat Intensity (0–255)
+    esp_rmaker_param_t *heartbeat_intensity_param = esp_rmaker_param_create(
+            "Heartbeat Intensity",
+            ESP_RMAKER_PARAM_RANGE,
+            esp_rmaker_int(DEFAULT_HEARTBEAT_FX_INTENSITY),
+            PROP_FLAG_READ | PROP_FLAG_WRITE);
+    esp_rmaker_param_add_ui_type(heartbeat_intensity_param, ESP_RMAKER_UI_SLIDER);
+    esp_rmaker_param_add_bounds(heartbeat_intensity_param,
+            esp_rmaker_int(0), esp_rmaker_int(255), esp_rmaker_int(128));
+    esp_rmaker_device_add_param(heartbeat_fx_device, heartbeat_intensity_param);
+    // Heartbeat Color Fx (Hue-only)
+    esp_rmaker_param_t *heartbeat_color_fx_param =
+            esp_rmaker_hue_param_create("Heartbeat Color Fx",
+                                        DEFAULT_HEARTBEAT_FX_COLOR_FX_HUE);
+    esp_rmaker_device_add_param(heartbeat_fx_device, heartbeat_color_fx_param);
+
+    // Heartbeat Color Bg (Hue-only)
+    esp_rmaker_param_t *heartbeat_color_bg_param =
+            esp_rmaker_hue_param_create("Heartbeat Color Bg",
+                                        DEFAULT_HEARTBEAT_FX_COLOR_BG_HUE);
+    esp_rmaker_device_add_param(heartbeat_fx_device, heartbeat_color_bg_param);
+
+
+    // Thêm Heartbeat Fx vào node
+    esp_rmaker_node_add_device(node, heartbeat_fx_device);
+
+    /* ===== Theater Fx switch device ===== */
+
+    theater_fx_device = esp_rmaker_switch_device_create("Theater Fx", NULL,
+                                                        DEFAULT_THEATER_FX_ENABLE);
+    esp_rmaker_device_add_cb(theater_fx_device, theater_fx_write_cb, NULL);
+
+    // Power param
+    esp_rmaker_device_add_param(theater_fx_device,
+            esp_rmaker_power_param_create(ESP_RMAKER_DEF_POWER_NAME,
+                                          DEFAULT_THEATER_FX_ENABLE));
+
+    // Slider: Theater Speed (0–255)
+    esp_rmaker_param_t *theater_speed_param = esp_rmaker_param_create(
+            "Theater Speed",
+            ESP_RMAKER_PARAM_RANGE,
+            esp_rmaker_int(DEFAULT_THEATER_FX_SPEED),
+            PROP_FLAG_READ | PROP_FLAG_WRITE);
+    esp_rmaker_param_add_ui_type(theater_speed_param, ESP_RMAKER_UI_SLIDER);
+    esp_rmaker_param_add_bounds(theater_speed_param,
+            esp_rmaker_int(0), esp_rmaker_int(255), esp_rmaker_int(128));
+    esp_rmaker_device_add_param(theater_fx_device, theater_speed_param);
+
+    // Slider: Theater Gap Size (0–255)
+    esp_rmaker_param_t *theater_gap_param = esp_rmaker_param_create(
+            "Theater Gap Size",
+            ESP_RMAKER_PARAM_RANGE,
+            esp_rmaker_int(DEFAULT_THEATER_FX_GAP),
+            PROP_FLAG_READ | PROP_FLAG_WRITE);
+    esp_rmaker_param_add_ui_type(theater_gap_param, ESP_RMAKER_UI_SLIDER);
+    esp_rmaker_param_add_bounds(theater_gap_param,
+            esp_rmaker_int(0), esp_rmaker_int(255), esp_rmaker_int(8));  // step = 8 cho dễ kéo
+    esp_rmaker_device_add_param(theater_fx_device, theater_gap_param);
+
+    // Thêm device vào node
+    esp_rmaker_node_add_device(node, theater_fx_device);
+
+    esp_rmaker_ota_config_t ota_config = {
+        .server_cert = ota_server_cert,
+    };
+    esp_rmaker_ota_enable(&ota_config, OTA_USING_PARAMS);
+
+    esp_rmaker_timezone_service_enable();
+    esp_rmaker_schedule_enable();
+
+    // Enable Insights + register metrics
+    app_insights_enable();
+    register_custom_metrics();
+
+    // Start periodic task (30s snapshots)
+    xTaskCreate(pm_metrics_task, "pm_metrics", 4096, NULL, 5, NULL);
+
+    // Start RainMaker agent
+    esp_rmaker_start();
+
+    // Start Wi-Fi/provisioning
+    err = app_wifi_start(POP_TYPE_RANDOM);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "WiFi start failed");
+        abort();
+    }
+
+    while (1) {
+        ESP_LOGI(TAG, "[%02d] Hello world!", i++);
+        vTaskDelay(pdMS_TO_TICKS(5000));
+    }
+}

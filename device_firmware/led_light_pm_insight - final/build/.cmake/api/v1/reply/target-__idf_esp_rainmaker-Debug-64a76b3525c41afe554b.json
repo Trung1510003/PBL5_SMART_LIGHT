@@ -1,0 +1,2445 @@
+{
+	"archive" : {},
+	"artifacts" : 
+	[
+		{
+			"path" : "esp-idf/esp_rainmaker/libesp_rainmaker.a"
+		}
+	],
+	"backtrace" : 2,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"idf_component_register",
+			"set_property",
+			"__component_set_dependencies",
+			"__component_set_all_dependencies",
+			"add_compile_options",
+			"add_compile_definitions",
+			"include_directories",
+			"target_include_directories",
+			"__component_add_include_dirs",
+			"add_c_compile_options",
+			"target_sources",
+			"target_add_binary_data"
+		],
+		"files" : 
+		[
+			"C:/Espressif/frameworks/esp-idf-v5.5/tools/cmake/component.cmake",
+			"C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/CMakeLists.txt",
+			"CMakeLists.txt",
+			"C:/Espressif/frameworks/esp-idf-v5.5/tools/cmake/utilities.cmake"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 98,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 491,
+				"parent" : 1
+			},
+			{
+				"command" : 4,
+				"file" : 0,
+				"line" : 524,
+				"parent" : 1
+			},
+			{
+				"command" : 3,
+				"file" : 0,
+				"line" : 362,
+				"parent" : 3
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 341,
+				"parent" : 4
+			},
+			{
+				"command" : 3,
+				"file" : 0,
+				"line" : 359,
+				"parent" : 3
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 344,
+				"parent" : 6
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 341,
+				"parent" : 4
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 341,
+				"parent" : 4
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 341,
+				"parent" : 4
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 341,
+				"parent" : 4
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 341,
+				"parent" : 4
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 341,
+				"parent" : 4
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 341,
+				"parent" : 4
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 341,
+				"parent" : 4
+			},
+			{
+				"file" : 2
+			},
+			{
+				"command" : 5,
+				"file" : 2,
+				"line" : 5,
+				"parent" : 16
+			},
+			{
+				"command" : 5,
+				"file" : 0,
+				"line" : 476,
+				"parent" : 1
+			},
+			{
+				"command" : 6,
+				"file" : 0,
+				"line" : 477,
+				"parent" : 1
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 341,
+				"parent" : 4
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 341,
+				"parent" : 4
+			},
+			{
+				"command" : 7,
+				"file" : 0,
+				"line" : 475,
+				"parent" : 1
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 493,
+				"parent" : 1
+			},
+			{
+				"command" : 8,
+				"file" : 0,
+				"line" : 320,
+				"parent" : 23
+			},
+			{
+				"command" : 9,
+				"file" : 0,
+				"line" : 494,
+				"parent" : 1
+			},
+			{
+				"command" : 8,
+				"file" : 0,
+				"line" : 320,
+				"parent" : 25
+			},
+			{
+				"command" : 8,
+				"file" : 0,
+				"line" : 320,
+				"parent" : 25
+			},
+			{
+				"command" : 8,
+				"file" : 0,
+				"line" : 320,
+				"parent" : 25
+			},
+			{
+				"command" : 8,
+				"file" : 0,
+				"line" : 320,
+				"parent" : 25
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 341,
+				"parent" : 4
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 341,
+				"parent" : 4
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 341,
+				"parent" : 4
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 341,
+				"parent" : 4
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 341,
+				"parent" : 4
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 341,
+				"parent" : 4
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 341,
+				"parent" : 4
+			},
+			{
+				"command" : 10,
+				"file" : 0,
+				"line" : 478,
+				"parent" : 1
+			},
+			{
+				"command" : 5,
+				"file" : 3,
+				"line" : 281,
+				"parent" : 37
+			},
+			{
+				"command" : 12,
+				"file" : 1,
+				"line" : 104,
+				"parent" : 0
+			},
+			{
+				"command" : 11,
+				"file" : 3,
+				"line" : 108,
+				"parent" : 39
+			},
+			{
+				"command" : 12,
+				"file" : 1,
+				"line" : 105,
+				"parent" : 0
+			},
+			{
+				"command" : 11,
+				"file" : 3,
+				"line" : 108,
+				"parent" : 41
+			},
+			{
+				"command" : 12,
+				"file" : 1,
+				"line" : 106,
+				"parent" : 0
+			},
+			{
+				"command" : 11,
+				"file" : 3,
+				"line" : 108,
+				"parent" : 43
+			}
+		]
+	},
+	"compileGroups" : 
+	[
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : "-march=rv32imc_zicsr_zifencei  -g -fdiagnostics-color=always"
+				},
+				{
+					"backtrace" : 17,
+					"fragment" : "-fdiagnostics-color=always"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-ffunction-sections"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-fdata-sections"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Wall"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Werror=all"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Wno-error=unused-function"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Wno-error=unused-variable"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Wno-error=unused-but-set-variable"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Wno-error=deprecated-declarations"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Wextra"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Wno-error=extra"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Wno-unused-parameter"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Wno-sign-compare"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Wno-enum-conversion"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-gdwarf-4"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-ggdb"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-nostartfiles"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Og"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-fno-shrink-wrap"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "\"-fmacro-prefix-map=C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy=.\""
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-fmacro-prefix-map=C:/Espressif/frameworks/esp-idf-v5.5=/IDF"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-fstrict-volatile-bitfields"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-fno-jump-tables"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-fno-tree-switch-conversion"
+				},
+				{
+					"backtrace" : 38,
+					"fragment" : "-std=gnu17"
+				},
+				{
+					"backtrace" : 38,
+					"fragment" : "-Wno-old-style-declaration"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"backtrace" : 19,
+					"define" : "DEVELOPMENT_BOARD=\"board_esp32c3_devkitc.h\""
+				},
+				{
+					"backtrace" : 20,
+					"define" : "ESP_MDNS_VERSION_NUMBER=\"1.8.2\""
+				},
+				{
+					"backtrace" : 19,
+					"define" : "ESP_PLATFORM"
+				},
+				{
+					"backtrace" : 19,
+					"define" : "IDF_VER=\"v5.5\""
+				},
+				{
+					"backtrace" : 21,
+					"define" : "MBEDTLS_CONFIG_FILE=\"mbedtls/esp_config.h\""
+				},
+				{
+					"backtrace" : 13,
+					"define" : "MD5_ENABLED=1"
+				},
+				{
+					"backtrace" : 13,
+					"define" : "SERIAL_FLASHER_BOOT_HOLD_TIME_MS=50"
+				},
+				{
+					"backtrace" : 13,
+					"define" : "SERIAL_FLASHER_BOOT_INVERT=false"
+				},
+				{
+					"backtrace" : 13,
+					"define" : "SERIAL_FLASHER_DEBUG_TRACE=false"
+				},
+				{
+					"backtrace" : 13,
+					"define" : "SERIAL_FLASHER_INTERFACE_UART"
+				},
+				{
+					"backtrace" : 13,
+					"define" : "SERIAL_FLASHER_RESET_HOLD_TIME_MS=100"
+				},
+				{
+					"backtrace" : 13,
+					"define" : "SERIAL_FLASHER_RESET_INVERT=false"
+				},
+				{
+					"backtrace" : 13,
+					"define" : "SERIAL_FLASHER_WRITE_BLOCK_RETRIES=3"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "SOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "SOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ"
+				},
+				{
+					"backtrace" : 19,
+					"define" : "_GLIBCXX_HAVE_POSIX_SEMAPHORE"
+				},
+				{
+					"backtrace" : 19,
+					"define" : "_GLIBCXX_USE_POSIX_SEMAPHORE"
+				},
+				{
+					"backtrace" : 19,
+					"define" : "_GNU_SOURCE"
+				},
+				{
+					"backtrace" : 19,
+					"define" : "_POSIX_READER_WRITER_LOCKS"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 22,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/config"
+				},
+				{
+					"backtrace" : 24,
+					"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/include"
+				},
+				{
+					"backtrace" : 26,
+					"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/core"
+				},
+				{
+					"backtrace" : 27,
+					"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/ota"
+				},
+				{
+					"backtrace" : 28,
+					"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/console"
+				},
+				{
+					"backtrace" : 29,
+					"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/mqtt"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/newlib/platform_include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/freertos/config/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/freertos/config/include/freertos"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/freertos/config/riscv/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/freertos/FreeRTOS-Kernel/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/freertos/FreeRTOS-Kernel/portable/riscv/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/freertos/esp_additions/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_hw_support/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_hw_support/include/soc"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_hw_support/include/soc/esp32c3"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_hw_support/dma/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_hw_support/ldo/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_hw_support/debug_probe/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_hw_support/mspi_timing_tuning/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_hw_support/mspi_timing_tuning/tuning_scheme_impl/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_hw_support/power_supply/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_hw_support/port/esp32c3/."
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_hw_support/port/esp32c3/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/heap/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/heap/tlsf"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/log/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/soc/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/soc/esp32c3"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/soc/esp32c3/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/soc/esp32c3/register"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/hal/platform_port/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/hal/esp32c3/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/hal/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_rom/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_rom/esp32c3/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_rom/esp32c3/include/esp32c3"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_rom/esp32c3"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_common/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_system/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_system/port/soc"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_system/port/include/riscv"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_system/port/include/private"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/riscv/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/lwip/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/lwip/include/apps"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/lwip/include/apps/sntp"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/lwip/lwip/src/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/lwip/port/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/lwip/port/freertos/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/lwip/port/esp32xx/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/lwip/port/esp32xx/include/arch"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/lwip/port/esp32xx/include/sys"
+				},
+				{
+					"backtrace" : 7,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/managed_components/espressif__rmaker_common/include"
+				},
+				{
+					"backtrace" : 7,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_event/include"
+				},
+				{
+					"backtrace" : 15,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/protobuf-c/protobuf-c"
+				},
+				{
+					"backtrace" : 9,
+					"path" : "C:/Espressif/frameworks/esp-rainmaker/components/json_parser/upstream/include"
+				},
+				{
+					"backtrace" : 9,
+					"path" : "C:/Espressif/frameworks/esp-rainmaker/components/json_parser/upstream"
+				},
+				{
+					"backtrace" : 8,
+					"path" : "C:/Espressif/frameworks/esp-rainmaker/components/json_generator/include"
+				},
+				{
+					"backtrace" : 30,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/nvs_flash/include"
+				},
+				{
+					"backtrace" : 30,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_partition/include"
+				},
+				{
+					"backtrace" : 31,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_http_client/include"
+				},
+				{
+					"backtrace" : 32,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/app_update/include"
+				},
+				{
+					"backtrace" : 32,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bootloader_support/include"
+				},
+				{
+					"backtrace" : 32,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bootloader_support/bootloader_flash/include"
+				},
+				{
+					"backtrace" : 32,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_app_format/include"
+				},
+				{
+					"backtrace" : 32,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_bootloader_format/include"
+				},
+				{
+					"backtrace" : 21,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp-tls"
+				},
+				{
+					"backtrace" : 21,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp-tls/esp-tls-crypto"
+				},
+				{
+					"backtrace" : 21,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/mbedtls/port/include"
+				},
+				{
+					"backtrace" : 21,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/mbedtls/mbedtls/include"
+				},
+				{
+					"backtrace" : 21,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/mbedtls/mbedtls/library"
+				},
+				{
+					"backtrace" : 21,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/mbedtls/esp_crt_bundle/include"
+				},
+				{
+					"backtrace" : 21,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/mbedtls/mbedtls/3rdparty/everest/include"
+				},
+				{
+					"backtrace" : 21,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/mbedtls/mbedtls/3rdparty/p256-m"
+				},
+				{
+					"backtrace" : 21,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/mbedtls/mbedtls/3rdparty/p256-m/p256-m"
+				},
+				{
+					"backtrace" : 33,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_https_ota/include"
+				},
+				{
+					"backtrace" : 34,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/console"
+				},
+				{
+					"backtrace" : 34,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/vfs/include"
+				},
+				{
+					"backtrace" : 34,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_vfs_console/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_local_ctrl/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/protocomm/include/common"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/protocomm/include/security"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/protocomm/include/transports"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/protocomm/include/crypto/srp6a"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/protocomm/proto-c"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/include/esp32c3/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/common/osi/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/common/api/include/api"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/common/btc/profile/esp/blufi/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/common/btc/profile/esp/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/common/hci_log/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/common/ble_log/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/ans/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/bas/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/dis/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/gap/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/gatt/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/hr/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/htp/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/ias/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/ipss/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/lls/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/prox/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/cts/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/tps/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/hid/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/sps/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/cte/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/util/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/store/ram/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/store/config/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/porting/nimble/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/port/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/transport/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/porting/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/porting/npl/freertos/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/esp-hci/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_timer/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_wifi/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_wifi/include/local"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_wifi/wifi_apps/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_wifi/wifi_apps/nan_app/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_phy/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_phy/esp32c3/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_netif/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_https_server/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_http_server/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/http_parser"
+				},
+				{
+					"backtrace" : 20,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/managed_components/espressif__mdns/include"
+				},
+				{
+					"backtrace" : 11,
+					"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_schedule/include"
+				},
+				{
+					"backtrace" : 11,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/managed_components/espressif__esp_daylight/include"
+				},
+				{
+					"backtrace" : 35,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/efuse/include"
+				},
+				{
+					"backtrace" : 35,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/efuse/esp32c3/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/driver/deprecated"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/driver/i2c/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/driver/touch_sensor/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/driver/twai/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_pm/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_ringbuf/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_gpio/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_pcnt/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_gptimer/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_spi/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_mcpwm/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_ana_cmpr/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_i2s/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_sdmmc/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/sdmmc/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_sdspi/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_sdio/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_dac/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_rmt/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_tsens/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_sdm/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_i2c/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_uart/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_ledc/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_parlio/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_usb_serial_jtag/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_twai/include"
+				},
+				{
+					"backtrace" : 5,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/managed_components/espressif__network_provisioning/include"
+				},
+				{
+					"backtrace" : 12,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/managed_components/espressif__cbor/port/include"
+				},
+				{
+					"backtrace" : 13,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/managed_components/espressif__esp_rcp_update/include"
+				},
+				{
+					"backtrace" : 13,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/managed_components/espressif__esp-serial-flasher/include"
+				},
+				{
+					"backtrace" : 13,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/managed_components/espressif__esp-serial-flasher/port"
+				},
+				{
+					"backtrace" : 14,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/managed_components/espressif__esp_secure_cert_mgr/include"
+				},
+				{
+					"backtrace" : 14,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/spi_flash/include"
+				}
+			],
+			"language" : "C",
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14,
+				15,
+				16,
+				17,
+				18,
+				19,
+				20,
+				21,
+				22,
+				23,
+				24,
+				25,
+				26,
+				27
+			]
+		},
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : "-g"
+				},
+				{
+					"backtrace" : 17,
+					"fragment" : "-fdiagnostics-color=always"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-ffunction-sections"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-fdata-sections"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Wall"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Werror=all"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Wno-error=unused-function"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Wno-error=unused-variable"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Wno-error=unused-but-set-variable"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Wno-error=deprecated-declarations"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Wextra"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Wno-error=extra"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Wno-unused-parameter"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Wno-sign-compare"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Wno-enum-conversion"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-gdwarf-4"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-ggdb"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-nostartfiles"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-Og"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-fno-shrink-wrap"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "\"-fmacro-prefix-map=C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy=.\""
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-fmacro-prefix-map=C:/Espressif/frameworks/esp-idf-v5.5=/IDF"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-fstrict-volatile-bitfields"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-fno-jump-tables"
+				},
+				{
+					"backtrace" : 18,
+					"fragment" : "-fno-tree-switch-conversion"
+				}
+			],
+			"defines" : 
+			[
+				{
+					"backtrace" : 19,
+					"define" : "DEVELOPMENT_BOARD=\"board_esp32c3_devkitc.h\""
+				},
+				{
+					"backtrace" : 20,
+					"define" : "ESP_MDNS_VERSION_NUMBER=\"1.8.2\""
+				},
+				{
+					"backtrace" : 19,
+					"define" : "ESP_PLATFORM"
+				},
+				{
+					"backtrace" : 19,
+					"define" : "IDF_VER=\"v5.5\""
+				},
+				{
+					"backtrace" : 21,
+					"define" : "MBEDTLS_CONFIG_FILE=\"mbedtls/esp_config.h\""
+				},
+				{
+					"backtrace" : 13,
+					"define" : "MD5_ENABLED=1"
+				},
+				{
+					"backtrace" : 13,
+					"define" : "SERIAL_FLASHER_BOOT_HOLD_TIME_MS=50"
+				},
+				{
+					"backtrace" : 13,
+					"define" : "SERIAL_FLASHER_BOOT_INVERT=false"
+				},
+				{
+					"backtrace" : 13,
+					"define" : "SERIAL_FLASHER_DEBUG_TRACE=false"
+				},
+				{
+					"backtrace" : 13,
+					"define" : "SERIAL_FLASHER_INTERFACE_UART"
+				},
+				{
+					"backtrace" : 13,
+					"define" : "SERIAL_FLASHER_RESET_HOLD_TIME_MS=100"
+				},
+				{
+					"backtrace" : 13,
+					"define" : "SERIAL_FLASHER_RESET_INVERT=false"
+				},
+				{
+					"backtrace" : 13,
+					"define" : "SERIAL_FLASHER_WRITE_BLOCK_RETRIES=3"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "SOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE"
+				},
+				{
+					"backtrace" : 2,
+					"define" : "SOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ"
+				},
+				{
+					"backtrace" : 19,
+					"define" : "_GLIBCXX_HAVE_POSIX_SEMAPHORE"
+				},
+				{
+					"backtrace" : 19,
+					"define" : "_GLIBCXX_USE_POSIX_SEMAPHORE"
+				},
+				{
+					"backtrace" : 19,
+					"define" : "_GNU_SOURCE"
+				},
+				{
+					"backtrace" : 19,
+					"define" : "_POSIX_READER_WRITER_LOCKS"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 22,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/build/config"
+				},
+				{
+					"backtrace" : 24,
+					"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/include"
+				},
+				{
+					"backtrace" : 26,
+					"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/core"
+				},
+				{
+					"backtrace" : 27,
+					"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/ota"
+				},
+				{
+					"backtrace" : 28,
+					"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/console"
+				},
+				{
+					"backtrace" : 29,
+					"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/mqtt"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/newlib/platform_include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/freertos/config/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/freertos/config/include/freertos"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/freertos/config/riscv/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/freertos/FreeRTOS-Kernel/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/freertos/FreeRTOS-Kernel/portable/riscv/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/freertos/FreeRTOS-Kernel/portable/riscv/include/freertos"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/freertos/esp_additions/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_hw_support/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_hw_support/include/soc"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_hw_support/include/soc/esp32c3"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_hw_support/dma/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_hw_support/ldo/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_hw_support/debug_probe/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_hw_support/mspi_timing_tuning/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_hw_support/mspi_timing_tuning/tuning_scheme_impl/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_hw_support/power_supply/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_hw_support/port/esp32c3/."
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_hw_support/port/esp32c3/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/heap/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/heap/tlsf"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/log/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/soc/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/soc/esp32c3"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/soc/esp32c3/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/soc/esp32c3/register"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/hal/platform_port/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/hal/esp32c3/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/hal/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_rom/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_rom/esp32c3/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_rom/esp32c3/include/esp32c3"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_rom/esp32c3"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_common/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_system/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_system/port/soc"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_system/port/include/riscv"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_system/port/include/private"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/riscv/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/lwip/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/lwip/include/apps"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/lwip/include/apps/sntp"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/lwip/lwip/src/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/lwip/port/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/lwip/port/freertos/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/lwip/port/esp32xx/include"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/lwip/port/esp32xx/include/arch"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/lwip/port/esp32xx/include/sys"
+				},
+				{
+					"backtrace" : 7,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/managed_components/espressif__rmaker_common/include"
+				},
+				{
+					"backtrace" : 7,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_event/include"
+				},
+				{
+					"backtrace" : 15,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/protobuf-c/protobuf-c"
+				},
+				{
+					"backtrace" : 9,
+					"path" : "C:/Espressif/frameworks/esp-rainmaker/components/json_parser/upstream/include"
+				},
+				{
+					"backtrace" : 9,
+					"path" : "C:/Espressif/frameworks/esp-rainmaker/components/json_parser/upstream"
+				},
+				{
+					"backtrace" : 8,
+					"path" : "C:/Espressif/frameworks/esp-rainmaker/components/json_generator/include"
+				},
+				{
+					"backtrace" : 30,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/nvs_flash/include"
+				},
+				{
+					"backtrace" : 30,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_partition/include"
+				},
+				{
+					"backtrace" : 31,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_http_client/include"
+				},
+				{
+					"backtrace" : 32,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/app_update/include"
+				},
+				{
+					"backtrace" : 32,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bootloader_support/include"
+				},
+				{
+					"backtrace" : 32,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bootloader_support/bootloader_flash/include"
+				},
+				{
+					"backtrace" : 32,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_app_format/include"
+				},
+				{
+					"backtrace" : 32,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_bootloader_format/include"
+				},
+				{
+					"backtrace" : 21,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp-tls"
+				},
+				{
+					"backtrace" : 21,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp-tls/esp-tls-crypto"
+				},
+				{
+					"backtrace" : 21,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/mbedtls/port/include"
+				},
+				{
+					"backtrace" : 21,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/mbedtls/mbedtls/include"
+				},
+				{
+					"backtrace" : 21,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/mbedtls/mbedtls/library"
+				},
+				{
+					"backtrace" : 21,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/mbedtls/esp_crt_bundle/include"
+				},
+				{
+					"backtrace" : 21,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/mbedtls/mbedtls/3rdparty/everest/include"
+				},
+				{
+					"backtrace" : 21,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/mbedtls/mbedtls/3rdparty/p256-m"
+				},
+				{
+					"backtrace" : 21,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/mbedtls/mbedtls/3rdparty/p256-m/p256-m"
+				},
+				{
+					"backtrace" : 33,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_https_ota/include"
+				},
+				{
+					"backtrace" : 34,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/console"
+				},
+				{
+					"backtrace" : 34,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/vfs/include"
+				},
+				{
+					"backtrace" : 34,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_vfs_console/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_local_ctrl/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/protocomm/include/common"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/protocomm/include/security"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/protocomm/include/transports"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/protocomm/include/crypto/srp6a"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/protocomm/proto-c"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/include/esp32c3/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/common/osi/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/common/api/include/api"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/common/btc/profile/esp/blufi/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/common/btc/profile/esp/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/common/hci_log/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/common/ble_log/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/ans/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/bas/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/dis/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/gap/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/gatt/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/hr/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/htp/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/ias/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/ipss/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/lls/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/prox/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/cts/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/tps/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/hid/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/sps/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/services/cte/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/util/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/store/ram/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/host/store/config/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/porting/nimble/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/port/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/nimble/transport/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/porting/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/nimble/porting/npl/freertos/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/bt/host/nimble/esp-hci/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_timer/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_wifi/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_wifi/include/local"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_wifi/wifi_apps/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_wifi/wifi_apps/nan_app/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_phy/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_phy/esp32c3/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_netif/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_https_server/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_http_server/include"
+				},
+				{
+					"backtrace" : 10,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/http_parser"
+				},
+				{
+					"backtrace" : 20,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/managed_components/espressif__mdns/include"
+				},
+				{
+					"backtrace" : 11,
+					"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_schedule/include"
+				},
+				{
+					"backtrace" : 11,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/managed_components/espressif__esp_daylight/include"
+				},
+				{
+					"backtrace" : 35,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/efuse/include"
+				},
+				{
+					"backtrace" : 35,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/efuse/esp32c3/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/driver/deprecated"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/driver/i2c/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/driver/touch_sensor/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/driver/twai/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_pm/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_ringbuf/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_gpio/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_pcnt/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_gptimer/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_spi/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_mcpwm/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_ana_cmpr/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_i2s/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_sdmmc/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/sdmmc/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_sdspi/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_sdio/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_dac/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_rmt/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_tsens/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_sdm/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_i2c/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_uart/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_ledc/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_parlio/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_usb_serial_jtag/include"
+				},
+				{
+					"backtrace" : 36,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/esp_driver_twai/include"
+				},
+				{
+					"backtrace" : 5,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/managed_components/espressif__network_provisioning/include"
+				},
+				{
+					"backtrace" : 12,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/managed_components/espressif__cbor/port/include"
+				},
+				{
+					"backtrace" : 13,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/managed_components/espressif__esp_rcp_update/include"
+				},
+				{
+					"backtrace" : 13,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/managed_components/espressif__esp-serial-flasher/include"
+				},
+				{
+					"backtrace" : 13,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/managed_components/espressif__esp-serial-flasher/port"
+				},
+				{
+					"backtrace" : 14,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm_insight - Copy/managed_components/espressif__esp_secure_cert_mgr/include"
+				},
+				{
+					"backtrace" : 14,
+					"path" : "C:/Espressif/frameworks/esp-idf-v5.5/components/spi_flash/include"
+				}
+			],
+			"language" : "ASM",
+			"sourceIndexes" : 
+			[
+				28,
+				29,
+				30
+			]
+		}
+	],
+	"dependencies" : 
+	[
+		{
+			"backtrace" : 5,
+			"id" : "__idf_espressif__network_provisioning::@9d30ffbf270e53102124"
+		},
+		{
+			"backtrace" : 7,
+			"id" : "__idf_espressif__rmaker_common::@c6b174d45560089ccfa0"
+		},
+		{
+			"backtrace" : 8,
+			"id" : "__idf_json_generator::@7945e21732932f05bbad"
+		},
+		{
+			"backtrace" : 9,
+			"id" : "__idf_json_parser::@5ad0479e8e1d959fbc7e"
+		},
+		{
+			"backtrace" : 10,
+			"id" : "__idf_espressif__mdns::@d92204a997f34ad8e688"
+		},
+		{
+			"backtrace" : 11,
+			"id" : "__idf_espressif__esp_daylight::@a01601cc9b4ce65f0988"
+		},
+		{
+			"backtrace" : 11,
+			"id" : "__idf_esp_schedule::@82ee23bddf70c8e6e39e"
+		},
+		{
+			"backtrace" : 12,
+			"id" : "__idf_espressif__cbor::@b48c68098eeb87457809"
+		},
+		{
+			"backtrace" : 13,
+			"id" : "__idf_espressif__esp-serial-flasher::@af5f6187507f6c3e241e"
+		},
+		{
+			"backtrace" : 14,
+			"id" : "__idf_espressif__esp_secure_cert_mgr::@2137c484516755352d0e"
+		},
+		{
+			"backtrace" : 13,
+			"id" : "__idf_espressif__esp_rcp_update::@a90eb9c1c3a68c22d521"
+		},
+		{
+			"backtrace" : 10,
+			"id" : "__idf_bt::@0a9ab9982b985d43ed2a"
+		},
+		{
+			"backtrace" : 7,
+			"id" : "__idf_console::@4311ed8d271cc0ee1422"
+		},
+		{
+			"backtrace" : 10,
+			"id" : "__idf_esp_eth::@68140d310044213ed0bc"
+		},
+		{
+			"backtrace" : 10,
+			"id" : "__idf_esp_https_server::@a47490a9e49b7eabdb18"
+		},
+		{
+			"backtrace" : 10,
+			"id" : "__idf_protocomm::@d76d01c8dec06205e1fc"
+		},
+		{
+			"backtrace" : 15,
+			"id" : "__idf_protobuf-c::@b14513c4bd859268ec22"
+		},
+		{
+			"backtrace" : 10,
+			"id" : "__idf_esp_local_ctrl::@d6aad58d2946e56208ef"
+		},
+		{
+			"backtrace" : 7,
+			"id" : "__idf_mqtt::@c1ab2c6a99226d1f4b56"
+		},
+		{
+			"backtrace" : 5,
+			"id" : "__idf_json::@c78a8bdc820334f01148"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "__idf_riscv::@5eeb1a2ca709d020776e"
+		}
+	],
+	"id" : "__idf_esp_rainmaker::@2cd898ef66cbe9e73f80",
+	"name" : "__idf_esp_rainmaker",
+	"nameOnDisk" : "libesp_rainmaker.a",
+	"paths" : 
+	{
+		"build" : "esp-idf/esp_rainmaker",
+		"source" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "Source Files",
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14,
+				15,
+				16,
+				17,
+				18,
+				19,
+				20,
+				21,
+				22,
+				23,
+				24,
+				25,
+				26,
+				27
+			]
+		},
+		{
+			"name" : "",
+			"sourceIndexes" : 
+			[
+				28,
+				29,
+				30,
+				31,
+				32,
+				33
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/core/esp_rmaker_core.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/core/esp_rmaker_node.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/core/esp_rmaker_device.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/core/esp_rmaker_param.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/core/esp_rmaker_node_config.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/core/esp_rmaker_client_data.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/core/esp_rmaker_time_service.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/core/esp_rmaker_system_service.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/core/esp_rmaker_user_mapping.pb-c.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/core/esp_rmaker_user_mapping.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/core/esp_rmaker_node_auth.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/core/esp_rmaker_schedule.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/core/esp_rmaker_scenes.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/core/esp_rmaker_secure_boot_digest.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/core/esp_rmaker_cmd_resp_manager.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/core/esp_rmaker_param_cmd_resp.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/core/esp_rmaker_claim.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/mqtt/esp_rmaker_mqtt.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/mqtt/esp_rmaker_mqtt_budget.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/ota/esp_rmaker_ota.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/ota/esp_rmaker_ota_using_params.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/ota/esp_rmaker_ota_using_topics.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/ota/esp_rmaker_https_ota.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/standard_types/esp_rmaker_standard_params.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/standard_types/esp_rmaker_standard_devices.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/standard_types/esp_rmaker_standard_services.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/console/esp_rmaker_console.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/src/console/esp_rmaker_commands.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 40,
+			"compileGroupIndex" : 1,
+			"isGenerated" : true,
+			"path" : "build/rmaker_mqtt_server.crt.S",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 42,
+			"compileGroupIndex" : 1,
+			"isGenerated" : true,
+			"path" : "build/rmaker_claim_service_server.crt.S",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 44,
+			"compileGroupIndex" : 1,
+			"isGenerated" : true,
+			"path" : "build/rmaker_ota_server.crt.S",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/server_certs/rmaker_mqtt_server.crt",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/server_certs/rmaker_claim_service_server.crt",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 0,
+			"path" : "C:/Espressif/frameworks/esp-rainmaker/components/esp_rainmaker/server_certs/rmaker_ota_server.crt",
+			"sourceGroupIndex" : 1
+		}
+	],
+	"type" : "STATIC_LIBRARY"
+}

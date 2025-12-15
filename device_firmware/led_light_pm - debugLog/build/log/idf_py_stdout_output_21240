@@ -1,0 +1,97 @@
+Command: ninja flash
+[1/5] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\Espressif\frameworks\esp-idf-v5.5\examples\book-esp32c3-iot-projects-main\device_firmware\led_light_pm - Copy\build\esp-idf\esptool_py" && C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/Espressif/frameworks/esp-idf-v5.5/components/partition_table/check_sizes.py --offset 0x8000 partition --type app "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm - Copy/build/partition_table/partition-table.bin" "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm - Copy/build/6_performance_optimize.bin""
+6_performance_optimize.bin binary size 0x13f330 bytes. Smallest app partition is 0x180000 bytes. 0x40cd0 bytes (17%) free.
+[2/5] Performing build step for 'bootloader'
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\Espressif\frameworks\esp-idf-v5.5\examples\book-esp32c3-iot-projects-main\device_firmware\led_light_pm - Copy\build\bootloader\esp-idf\esptool_py" && C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/Espressif/frameworks/esp-idf-v5.5/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 "C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm - Copy/build/bootloader/bootloader.bin""
+Bootloader binary size 0x5230 bytes. 0x2dd0 bytes (36%) free.
+[3/5] No install step for 'bootloader'
+[4/5] Completed 'bootloader'
+[4/5] C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Espressif\frameworks\esp-idf-v5.5\components\esptool_py && C:\Espressif\tools\cmake\3.30.2\bin\cmake.exe -D IDF_PATH=C:/Espressif/frameworks/esp-idf-v5.5 -D SERIAL_TOOL=C:/Espressif/python_env/idf5.5_py3.11_env/Scripts/python.exe;;C:/Espressif/frameworks/esp-idf-v5.5/components/esptool_py/esptool/esptool.py;--chip;esp32c3 -D SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args -D "WORKING_DIRECTORY=C:/Espressif/frameworks/esp-idf-v5.5/examples/book-esp32c3-iot-projects-main/device_firmware/led_light_pm - Copy/build" -P C:/Espressif/frameworks/esp-idf-v5.5/components/esptool_py/run_serial_tool.cmake"
+esptool.py --chip esp32c3 -p com4 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 40m --flash_size 4MB 0x0 bootloader/bootloader.bin 0x10000 6_performance_optimize.bin 0x8000 partition_table/partition-table.bin 0x9000 ota_data_initial.bin
+esptool.py v4.9.1
+Serial port com4
+Connecting...
+Failed to get PID of a device on com4, using standard reset sequence.
+.
+Chip is ESP32-C3 (QFN32) (revision v0.3)
+Features: WiFi, BLE, Embedded Flash 4MB (XMC)
+Crystal is 40MHz
+MAC: 84:f7:03:0a:5a:b0
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00005fff...
+Flash will be erased from 0x00010000 to 0x0014ffff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+Flash will be erased from 0x00009000 to 0x0000afff...
+SHA digest in image updated
+Compressed 21040 bytes to 13360...
+Writing at 0x00000000... (100 %)
+Wrote 21040 bytes (13360 compressed) at 0x00000000 in 0.7 seconds (effective 255.0 kbit/s)...
+Hash of data verified.
+Compressed 1307440 bytes to 802238...
+Writing at 0x00010000... (2 %)
+Writing at 0x0001ddb4... (4 %)
+Writing at 0x0002a4cc... (6 %)
+Writing at 0x000330d3... (8 %)
+Writing at 0x00037d73... (10 %)
+Writing at 0x0003cc3c... (12 %)
+Writing at 0x000422be... (14 %)
+Writing at 0x00049d15... (16 %)
+Writing at 0x000521e1... (18 %)
+Writing at 0x00058a5e... (20 %)
+Writing at 0x0005f7b8... (22 %)
+Writing at 0x0006715e... (24 %)
+Writing at 0x0006d838... (26 %)
+Writing at 0x00073c99... (28 %)
+Writing at 0x00079cc9... (30 %)
+Writing at 0x000809df... (32 %)
+Writing at 0x000881b9... (34 %)
+Writing at 0x0008e2f4... (36 %)
+Writing at 0x00094abf... (38 %)
+Writing at 0x0009adfd... (40 %)
+Writing at 0x000a1053... (42 %)
+Writing at 0x000a6a35... (44 %)
+Writing at 0x000aca21... (46 %)
+Writing at 0x000b29db... (48 %)
+Writing at 0x000b9106... (51 %)
+Writing at 0x000befa8... (53 %)
+Writing at 0x000c48b5... (55 %)
+Writing at 0x000ca59d... (57 %)
+Writing at 0x000d01e5... (59 %)
+Writing at 0x000d5de9... (61 %)
+Writing at 0x000db985... (63 %)
+Writing at 0x000e1677... (65 %)
+Writing at 0x000e7702... (67 %)
+Writing at 0x000ede41... (69 %)
+Writing at 0x000f3f89... (71 %)
+Writing at 0x000fa12a... (73 %)
+Writing at 0x001001a0... (75 %)
+Writing at 0x00105d03... (77 %)
+Writing at 0x0010b514... (79 %)
+Writing at 0x00110e5d... (81 %)
+Writing at 0x00116d38... (83 %)
+Writing at 0x0011cd07... (85 %)
+Writing at 0x001229fe... (87 %)
+Writing at 0x00129891... (89 %)
+Writing at 0x00131ba4... (91 %)
+Writing at 0x00137b60... (93 %)
+Writing at 0x0013dccc... (95 %)
+Writing at 0x00143920... (97 %)
+Writing at 0x0014961a... (100 %)
+Wrote 1307440 bytes (802238 compressed) at 0x00010000 in 22.8 seconds (effective 459.3 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 163...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (163 compressed) at 0x00008000 in 0.1 seconds (effective 419.3 kbit/s)...
+Hash of data verified.
+Compressed 8192 bytes to 31...
+Writing at 0x00009000... (100 %)
+Wrote 8192 bytes (31 compressed) at 0x00009000 in 0.1 seconds (effective 571.8 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
